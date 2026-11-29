@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070a12">
+<title>놀이 실험실 — 30초 미니게임 &amp; 생활 계산기</title>
+<meta name="description" content="설치 없이 바로 즐기는 30초 차트 생존 게임과 숨은 고정비 누수 계산기. 새 게임과 툴이 계속 추가됩니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="놀이 실험실 — 30초 미니게임 &amp; 생활 계산기">
+<meta property="og:description" content="30초 차트 생존 게임 · 숨은 고정비 누수 계산기. 설치 없이 브라우저에서 바로.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1626'/%3E%3Cpath d='M14 44l11-12 8 7 16-19' fill='none' stroke='%233ddc97' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#070a12;
+    --panel:#0f1626;
+    --panel2:#131c2e;
+    --line:rgba(255,255,255,.09);
+    --txt:#eef3ff;
+    --muted:#8b98b4;
+    --up:#3ddc97;
+    --gold:#ffc860;
+    --accent:#5b8cff;
+    --radius:20px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(120% 55% at 50% -12%, #17233f 0%, rgba(7,10,18,0) 62%),
+      radial-gradient(80% 40% at 100% 105%, #1b1430 0%, rgba(7,10,18,0) 58%),
+      var(--bg);
+    background-attachment:fixed;
+    color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Helvetica Neue",Arial,sans-serif;
+    letter-spacing:-.01em;
+    -webkit-font-smoothing:antialiased;
+    min-height:100dvh;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{
+    max-width:960px;margin:0 auto;
+    padding:26px 16px calc(30px + env(safe-area-inset-bottom));
+    display:flex;flex-direction:column;gap:22px;
+  }
+
+  /* ---------- header ---------- */
+  header{display:flex;flex-direction:column;gap:10px}
+  .brand{display:flex;align-items:center;gap:9px}
+  .brand-mark{
+    width:34px;height:34px;border-radius:11px;flex:0 0 auto;
+    background:linear-gradient(150deg,#1a2640,#0d1524);
+    border:1px solid var(--line);
+    display:grid;place-items:center;
+    box-shadow:0 8px 20px -14px #5b8cff;
+  }
+  .brand-mark svg{width:19px;height:19px;display:block}
+  .brand-name{font-size:15px;font-weight:800;letter-spacing:.14em;color:#c9d6f5}
+  .eyebrow{
+    align-self:flex-start;
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:12px;font-weight:700;color:var(--gold);
+    background:rgba(255,200,96,.1);border:1px solid rgba(255,200,96,.25);
+    padding:5px 11px;border-radius:999px;
+  }
+  h1{
+    margin:0;font-size:clamp(27px,7.2vw,40px);line-height:1.18;
+    font-weight:900;letter-spacing:-.03em;
+  }
+  h1 em{
+    font-style:normal;
+    background:linear-gradient(100deg,#5b8cff,#a78bfa 55%,#3ddc97);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .lede{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6;max-width:34em}
+
+  /* ---------- grid ---------- */
+  .grid{
+    display:grid;gap:14px;
+    grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));
+  }
+  .card{
+    position:relative;display:flex;flex-direction:column;gap:12px;
+    padding:20px 18px 18px;
+    border-radius:var(--radius);
+    background:linear-gradient(160deg,var(--panel2),var(--panel) 70%);
+    border:1px solid var(--line);
+    box-shadow:0 18px 40px -30px rgba(0,0,0,.9);
+    transition:transform .14s ease, border-color .18s ease, box-shadow .22s ease;
+    overflow:hidden;
+  }
+  .card::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:radial-gradient(130% 70% at 0% 0%, var(--glow,rgba(91,140,255,.12)), transparent 60%);
+    opacity:.85;transition:opacity .2s ease;
+  }
+  .card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.2);box-shadow:0 26px 48px -28px rgba(0,0,0,.95)}
+  .card:hover::after{opacity:1}
+  .card:active{transform:scale(.99)}
+  .card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
+  .icon{
+    width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+    font-size:23px;line-height:1;
+    background:rgba(255,255,255,.05);border:1px solid var(--line);
+  }
+  .num{
+    font-size:12px;font-weight:800;color:#7e8db0;letter-spacing:.1em;
+    font-variant-numeric:tabular-nums;
+  }
+  .card-body{display:flex;flex-direction:column;gap:6px;position:relative;z-index:1}
+  .card h2{margin:0;font-size:18.5px;line-height:1.32;font-weight:800;letter-spacing:-.02em}
+  .card p{margin:0;font-size:13.5px;line-height:1.58;color:var(--muted)}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+  .tag{
+    font-size:11.5px;font-weight:700;color:#b7c5e4;
+    background:rgba(255,255,255,.045);border:1px solid var(--line);
+    padding:4px 9px;border-radius:999px;
+  }
+  .go{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-top:auto;padding-top:14px;position:relative;z-index:1;
+    font-size:13.5px;font-weight:800;color:#dfe8ff;
+    border-top:1px solid var(--line);
+  }
+  .go span{color:var(--muted);font-weight:700;font-size:12.5px}
+  .go .arrow{
+    display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;
+    background:rgba(255,255,255,.07);transition:transform .16s ease, background .16s ease;
+  }
+  .card:hover .go .arrow{transform:translateX(3px);background:rgba(91,140,255,.28)}
+  .c-game{--glow:rgba(61,220,151,.13)}
+  .c-tool{--glow:rgba(15,157,118,.14)}
+
+  /* coming soon */
+  .card.soon{
+    background:linear-gradient(160deg,rgba(19,28,46,.55),rgba(15,22,38,.35));
+    border-style:dashed;border-color:rgba(255,255,255,.13);
+    align-items:center;justify-content:center;text-align:center;gap:8px;
+    min-height:150px;box-shadow:none;
+  }
+  .card.soon .icon{background:transparent;border-style:dashed;color:var(--muted);font-size:20px}
+  .card.soon h2{font-size:15px;color:#aebbd8}
+  .card.soon p{font-size:12.5px;max-width:22em}
+  .card.soon:hover{transform:none;border-color:rgba(255,255,255,.2)}
+
+  /* ---------- footer ---------- */
+  footer{
+    margin-top:6px;padding-top:16px;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;
+    font-size:12px;color:#6d7a97;
+  }
+  footer b{color:#93a2c2;font-weight:700}
+  footer .dot{opacity:.45;margin:0 6px}
+
+  @media (min-width:720px){
+    .wrap{padding-top:44px;gap:26px}
+    .card{padding:22px 20px 20px}
+    h1{letter-spacing:-.035em}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important}
+    .card:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#3ddc97" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 17l6-7 4 4 8-9"/>
+        </svg>
+      </div>
+      <div class="brand-name">PLAY LAB</div>
+    </div>
+
+    <span class="eyebrow">⚡ 설치 없이 바로 · 30초면 끝</span>
+
+    <h1>놀이 <em>실험실</em></h1>
+    <p class="lede">잠깐의 시간에 재미를 보는 미니게임과, 생활 속 돈을 계산해 주는 툴. 브라우저에서 바로 열리고, 새 앱이 계속 이 자리에 추가됩니다.</p>
+  </header>
+
+  <main class="grid">
+
+    <a class="card c-game" href="chart-survival.html" aria-label="30초 차트 생존 게임 하러 가기">
+      <div class="card-top">
+        <div class="icon" aria-hidden="true">📈</div>
+        <div class="num">01</div>
+      </div>
+      <div class="card-body">
+        <h2>30초 차트 생존 게임</h2>
+        <p>100만 원으로 30초. 매수·매도·×2 레버리지로 자산을 불려라. 급등 뉴스, 개미 털기, 서킷브레이커까지 — 자산이 0이면 강제청산.</p>
+        <div class="tags">
+          <span class="tag">실시간 캔들</span>
+          <span class="tag">레버리지 ×2</span>
+          <span class="tag">결과 공유</span>
+        </div>
+      </div>
+      <div class="go"><span>몇 등급까지 가나</span><span class="arrow" aria-hidden="true">→</span></div>
+    </a>
+
+    <a class="card c-tool" href="leak-calculator.html" aria-label="숨은 고정비 누수 계산기 하러 가기">
+      <div class="card-top">
+        <div class="icon" aria-hidden="true">💧</div>
+        <div class="num">02</div>
+      </div>
+      <div class="card-body">
+        <h2>숨은 고정비 누수 계산기</h2>
+        <p>넷플릭스·유튜브·커피·배달… 매달 조용히 새는 돈을 토글로 켜면 1년·10년 복리까지 한 번에 보여 줍니다.</p>
+        <div class="tags">
+          <span class="tag">9개 항목</span>
+          <span class="tag">10년 복리</span>
+          <span class="tag">비유 환산</span>
+        </div>
+      </div>
+      <div class="go"><span>1년이면 얼마가 새고 있나</span><span class="arrow" aria-hidden="true">→</span></div>
+    </a>
+
+    <div class="card soon" aria-hidden="true">
+      <div class="icon">＋</div>
+      <h2>3호 준비 중</h2>
+      <p>다음 게임과 툴도 여기에 카드로 추가됩니다.</p>
+    </div>
+
+  </main>
+
+  <footer>
+    <div><b>PLAY LAB</b> · 개인 실험실</div>
+    <div>설치·로그인 없이 이용<span class="dot">·</span>모바일 우선</div>
+  </footer>
+
+</div>
+</body>
+</html>
