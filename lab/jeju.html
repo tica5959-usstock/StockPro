@@ -83,8 +83,8 @@
     padding:5px 11px;border-radius:999px;
   }
   h1{
-    margin:9px 0 0;font-size:clamp(29px,8.4vw,44px);line-height:1.14;
-    font-weight:900;letter-spacing:-.045em;
+    margin:9px 0 0;font-size:clamp(28px,8.2vw,44px);line-height:1.14;
+    font-weight:900;letter-spacing:-.045em;word-break:keep-all;
   }
   h1 em{
     font-style:normal;
@@ -240,8 +240,13 @@
   .b-food{color:#b45309;background:#fdf0dc}
   .b-exp{color:#15803d;background:#e6f6ea}
   .s-slot{font-size:10.5px;font-weight:800;color:#a2968a}
-  .chev{color:#bdb2a5;font-size:11px;transition:transform .2s ease;text-align:center}
-  .spot.open .chev{transform:rotate(180deg)}
+  .chev{position:relative;width:16px;height:16px;flex:0 0 auto}
+  .chev::before{
+    content:"";position:absolute;left:4px;top:5px;width:6px;height:6px;
+    border-right:1.8px solid #c6b9a9;border-bottom:1.8px solid #c6b9a9;
+    transform:rotate(45deg);transition:transform .2s ease, top .2s ease;
+  }
+  .spot.open .chev::before{transform:rotate(-135deg);top:8px}
   .s-detail{padding:0 12px 12px 49px;display:flex;flex-direction:column;gap:9px}
   .s-detail[hidden]{display:none}
   .s-tip{margin:0;font-size:12.5px;line-height:1.6;color:#665c52;word-break:keep-all}
