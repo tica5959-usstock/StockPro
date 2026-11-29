@@ -112,8 +112,9 @@
   .ring-bg{fill:none;stroke:rgba(var(--accent-rgb),.13);stroke-width:9}
   .ring-fg{fill:none;stroke:url(#gradRing);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .55s cubic-bezier(.2,.8,.2,1)}
   .ringbox .pct{
-    position:absolute;inset:0;display:grid;place-items:center;
+    position:absolute;inset:0;display:flex;align-items:baseline;justify-content:center;
     font-size:20px;font-weight:900;letter-spacing:-.05em;font-variant-numeric:tabular-nums;
+    padding-top:31px;
   }
   .ringbox .pct small{font-size:10.5px;font-weight:800;margin-left:1px}
   .stamp-meta{display:flex;flex-direction:column;gap:3px;min-width:0}
@@ -320,7 +321,7 @@
     <div class="hero-inner">
       <div class="hero-copy">
         <span class="eyebrow" id="eyebrow">30초 플레이 · 04</span>
-        <h1 id="h1">🌊 부산 30초 도장깨기</h1>
+        <h1 id="h1">부산 30초 도장깨기</h1>
         <p class="lede" id="lede">광안리 야경부터 돼지국밥 한 그릇까지 12곳. 30초면 부산 동선이 나오고, 다녀온 곳은 도장으로 남습니다.</p>
         <div class="chips" id="chips"></div>
       </div>
@@ -430,7 +431,7 @@
     eyebrow:   { ko: "30초 플레이 · {n}", en: "30-SECOND PLAY · {n}", ja: "30秒プレイ · {n}", zh: "30秒玩樂 · {n}" },
     heroTail:  { ko: "30초 도장깨기", en: "in 30 Seconds", ja: "30秒スタンプラリー", zh: "30 秒集章挑戰" },
     qTitle:    { ko: "30초 맞춤 코스", en: "Your 30-Second Course", ja: "30秒・あなたのコース", zh: "30 秒專屬路線" },
-    qSub:      { ko: "세 가지만 고르면 이 도시에 맞는 동선이 바로 나옵니다.", en: "Pick three things and get a route built for this city.", ja: "3つ選ぶだけで、この街に合ったルートが出ます。", zh: "只要選三項，立刻給你这座城市的路線。" },
+    qSub:      { ko: "세 가지만 고르면 이 도시에 맞는 동선이 바로 나옵니다.", en: "Pick three things and get a route built for this city.", ja: "3つ選ぶだけで、この街に合ったルートが出ます。", zh: "只要選三項，立刻給你這座城市的路線。" },
     qWho:      { ko: "누구와 함께?", en: "Who's coming?", ja: "誰と行く？", zh: "和誰一起？" },
     whoSolo:   { ko: "혼자", en: "Solo", ja: "ひとり", zh: "獨旅" },
     whoCouple: { ko: "연인·친구", en: "Partner / friends", ja: "恋人・友達", zh: "情侶或朋友" },
@@ -559,9 +560,8 @@
     if (md) md.setAttribute("content", DESC[st.lang] || DESC.ko);
 
     $("backLab").textContent = t("back");
-    $("eyebrow").textContent = t("eyebrow").replace("{n}", CITY.num);
-    $("h1").innerHTML = '<span class="emj" aria-hidden="true">' + CITY.emoji + "</span> " +
-      escapeHtml(tr(CITY.name)) + " <em>" + escapeHtml(t("heroTail")) + "</em>";
+    $("eyebrow").textContent = CITY.emoji + " " + t("eyebrow").replace("{n}", CITY.num);
+    $("h1").innerHTML = escapeHtml(tr(CITY.name)) + " <em>" + escapeHtml(t("heroTail")) + "</em>";
     $("lede").textContent = tr(CITY.lede);
 
     var chips = S.chips[st.lang] || S.chips.en;
@@ -715,7 +715,8 @@
     }
 
     var order = { am: 0, pm: 1, sunset: 2, flex: 1.5, night: 3 };
-    chosen.sort(function (a, b) { return (order[a.slot] || 1.5) - (order[b.slot] || 1.5); });
+    function slotOrder(k) { return Object.prototype.hasOwnProperty.call(order, k) ? order[k] : 1.5; }
+    chosen.sort(function (a, b) { return slotOrder(a.slot) - slotOrder(b.slot); });
     st.course = chosen.map(function (s) { return s.id; });
     renderCourse();
   }
@@ -784,7 +785,7 @@
         '<span class="s-slot">' + escapeHtml(slotLabel(s.slot)) + "</span></span></span>" +
         '<span class="chev" aria-hidden="true">▾</span></button>' +
         '<div class="s-detail"' + (open ? "" : " hidden") + ">" +
-        '<p class="s-tip"><b>' + escapeHtml(t("tip")) + "</b>" + escapeHtml(tr(s.tip)) + "</p>" +
+        '<p class="s-tip"><b>' + escapeHtml(t("tip")) + "</b> " + escapeHtml(tr(s.tip)) + "</p>" +
         '<div class="maps">' + mapLinks(s) + "</div></div></li>";
     }).join("");
   }
