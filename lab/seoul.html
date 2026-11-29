@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>서울 30초 도장깨기 & 맞춤 코스 — 경복궁·북촌·광장시장 12곳</title>
+<meta name="description" content="서울 여행 12곳 도장깨기. 동행·일정·취향 3가지만 고르면 30초 만에 맞춤 동선, 정복률과 칭호, 구글·네이버 지도 링크, 4개 국어 지원.">
+<meta name="theme-color" content="#faf4ec">
+<link rel="canonical" href="https://tica5959-usstock.github.io/StockPro/lab/seoul.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23fffdfa'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23d9482f' stroke-width='5' stroke-dasharray='7 6'/%3E%3Cpath d='M23 33l6 6 13-14' fill='none' stroke='%23f0a24e' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="서울 30초 도장깨기 & 맞춤 코스 — 경복궁·북촌·광장시장 12곳">
+<meta property="og:description" content="서울 여행 12곳 도장깨기. 동행·일정·취향 3가지만 고르면 30초 만에 맞춤 동선, 정복률과 칭호, 구글·네이버 지도 링크, 4개 국어 지원.">
+<meta property="og:url" content="https://tica5959-usstock.github.io/StockPro/lab/seoul.html">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{
+    --accent:#d9482f;
+    --accent-2:#f0a24e;
+    --accent-rgb:217,72,47;
+    --accent2-rgb:240,162,78;
+    --ink:#221c17;
+    --muted:#7b7168;
+    --line:#eee0d2;
+    --card:#fffdfa;
+    --bg:#faf4ec;
+    --soft:#f8efe3;
+    --radius:24px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(100% 42% at 50% -10%, rgba(var(--accent-rgb),.20), rgba(250,245,237,0) 70%),
+      radial-gradient(70% 32% at 105% 102%, rgba(var(--accent2-rgb),.30), rgba(250,245,237,0) 68%),
+      var(--bg);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI","Hiragino Sans","Noto Sans JP","PingFang TC","Microsoft JhengHei","Noto Sans KR","Helvetica Neue",Arial,sans-serif;
+    letter-spacing:-.012em;
+    -webkit-font-smoothing:antialiased;
+    min-height:100dvh;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
+  .wrap{max-width:880px;margin:0 auto;padding:14px 15px calc(34px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:15px}
+
+  /* ---------- top bar ---------- */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .back{
+    display:inline-flex;align-items:center;gap:7px;
+    height:34px;padding:0 12px;border-radius:999px;
+    background:rgba(255,255,255,.72);border:1px solid var(--line);
+    font-size:12.5px;font-weight:800;color:#5d534a;
+    backdrop-filter:blur(8px);
+  }
+  .back:active{transform:scale(.97)}
+  .langs{
+    display:flex;gap:2px;padding:3px;border-radius:999px;
+    background:rgba(255,255,255,.7);border:1px solid var(--line);
+    backdrop-filter:blur(8px);
+  }
+  .langs button{
+    border:0;background:transparent;cursor:pointer;
+    height:28px;padding:0 9px;border-radius:999px;
+    font-size:12px;font-weight:800;color:#8a7f74;letter-spacing:-.02em;
+    transition:color .15s, background .15s, box-shadow .15s;
+  }
+  .langs button[aria-pressed="true"]{
+    background:#fff;color:var(--accent);
+    box-shadow:0 2px 8px -2px rgba(80,50,20,.22);
+  }
+
+  /* ---------- hero ---------- */
+  .hero{display:flex;flex-direction:column;gap:14px;padding-top:4px}
+  .hero-inner{display:grid;gap:14px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:6px;align-self:flex-start;
+    font-size:11.5px;font-weight:900;letter-spacing:.06em;
+    color:var(--accent);background:rgba(var(--accent-rgb),.11);
+    border:1px solid rgba(var(--accent-rgb),.22);
+    padding:5px 11px;border-radius:999px;
+  }
+  h1{
+    margin:9px 0 0;font-size:clamp(29px,8.4vw,44px);line-height:1.14;
+    font-weight:900;letter-spacing:-.045em;
+  }
+  h1 em{
+    font-style:normal;
+    background:linear-gradient(100deg,var(--accent),var(--accent-2) 92%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  h1 .emj{font-size:.9em;margin-right:2px}
+  .lede{margin:10px 0 0;font-size:14.5px;line-height:1.66;color:var(--muted);max-width:38em;word-break:keep-all}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .chips span{
+    font-size:11.5px;font-weight:800;color:#6f6459;
+    background:rgba(255,255,255,.66);border:1px solid var(--line);
+    padding:4px 9px;border-radius:999px;
+  }
+
+  /* stamp progress card */
+  .stampcard{
+    display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px;
+    padding:14px 15px;border-radius:22px;
+    background:var(--card);border:1px solid var(--line);
+    box-shadow:0 20px 44px -36px rgba(73,45,20,.6);
+  }
+  .ringbox{position:relative;width:86px;height:86px;flex:0 0 auto}
+  .ringbox svg{width:86px;height:86px;display:block;transform:rotate(-90deg)}
+  .ring-bg{fill:none;stroke:rgba(var(--accent-rgb),.13);stroke-width:9}
+  .ring-fg{fill:none;stroke:url(#gradRing);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .55s cubic-bezier(.2,.8,.2,1)}
+  .ringbox .pct{
+    position:absolute;inset:0;display:grid;place-items:center;
+    font-size:20px;font-weight:900;letter-spacing:-.05em;font-variant-numeric:tabular-nums;
+  }
+  .ringbox .pct small{font-size:10.5px;font-weight:800;margin-left:1px}
+  .stamp-meta{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .stamp-meta .kicker{font-size:10.5px;font-weight:900;letter-spacing:.1em;color:#a1968a}
+  .stamp-meta .rank{font-size:15.5px;font-weight:900;color:var(--accent);letter-spacing:-.03em}
+  .stamp-meta .cnt{font-size:12px;font-weight:700;color:var(--muted)}
+  .share{
+    grid-column:1 / -1;display:flex;align-items:center;justify-content:center;gap:7px;
+    height:40px;border-radius:13px;cursor:pointer;
+    background:rgba(var(--accent-rgb),.09);border:1px solid rgba(var(--accent-rgb),.24);
+    color:var(--accent);font-size:13px;font-weight:900;
+  }
+  .share:active{transform:scale(.985)}
+  .share svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- cards ---------- */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:17px 16px 16px;display:flex;flex-direction:column;gap:13px;
+    box-shadow:0 22px 50px -44px rgba(73,45,20,.7);
+  }
+  .card-head{display:flex;flex-direction:column;gap:5px}
+  .card-head .h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .card-head h2{margin:0;font-size:17.5px;font-weight:900;letter-spacing:-.03em}
+  .card-head .num{
+    font-size:10.5px;font-weight:900;letter-spacing:.1em;color:#b3a79a;
+  }
+  .card-head p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.55}
+
+  /* ---------- questions ---------- */
+  .qgroup{display:flex;flex-direction:column;gap:11px}
+  .q{display:flex;flex-direction:column;gap:7px}
+  .q-label{font-size:11.5px;font-weight:900;letter-spacing:.06em;color:#a1968a}
+  .opts{display:flex;flex-wrap:wrap;gap:6px}
+  .opt{
+    cursor:pointer;border:1px solid var(--line);background:#fff;
+    color:#5f554b;font-size:13.5px;font-weight:800;letter-spacing:-.02em;
+    padding:9px 13px;border-radius:999px;transition:all .14s ease;
+  }
+  .opt[aria-pressed="true"]{
+    background:rgba(var(--accent-rgb),.10);border-color:rgba(var(--accent-rgb),.55);
+    color:var(--accent);box-shadow:0 4px 12px -8px rgba(var(--accent-rgb),.9);
+  }
+  .opt:active{transform:scale(.97)}
+
+  .primary{
+    width:100%;height:53px;border:0;cursor:pointer;border-radius:16px;
+    background:linear-gradient(100deg,var(--accent),var(--accent-2));
+    color:#fff;font-size:16.5px;font-weight:900;letter-spacing:-.02em;
+    box-shadow:0 16px 30px -18px rgba(var(--accent-rgb),.95);
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    transition:transform .12s ease;
+  }
+  .primary:active{transform:scale(.986)}
+  .primary .arrow{font-size:15px;opacity:.9}
+
+  /* ---------- course result ---------- */
+  .course-out{display:flex;flex-direction:column;gap:11px;border-top:1px dashed var(--line);padding-top:14px}
+  .course-out[hidden]{display:none}
+  .course-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .course-head h3{margin:0;font-size:15px;font-weight:900;letter-spacing:-.02em}
+  .course-head .cmeta{font-size:11.5px;font-weight:800;color:var(--muted)}
+  ol.course{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  li.crs{
+    display:grid;grid-template-columns:28px 1fr;gap:11px;
+    padding:12px 12px 11px;border-radius:16px;
+    background:var(--soft);border:1px solid var(--line);
+    animation:pop .28s ease both;
+  }
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .cnum{
+    width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+    background:#fff;border:1.5px solid rgba(var(--accent-rgb),.35);
+    color:var(--accent);font-size:12.5px;font-weight:900;font-variant-numeric:tabular-nums;
+  }
+  .crow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .crow b{font-size:14.5px;font-weight:900;letter-spacing:-.02em}
+  .slot{font-size:10.5px;font-weight:800;color:#9b8f83;display:inline-flex;align-items:center;gap:3px}
+  .slot::before{content:"";width:4px;height:4px;border-radius:50%;background:#c8bcae}
+  .ctip{margin:5px 0 8px;font-size:12.5px;line-height:1.55;color:#6c6258;word-break:keep-all}
+  .cact{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .maplink{
+    display:inline-flex;align-items:center;gap:4px;
+    font-size:11px;font-weight:800;color:var(--accent);
+    background:#fff;border:1px solid rgba(var(--accent-rgb),.28);
+    padding:5px 9px;border-radius:999px;
+  }
+  .stampbtn{
+    margin-left:auto;cursor:pointer;border:1px solid var(--line);background:#fff;
+    color:#7b7168;font-size:11px;font-weight:900;padding:6px 11px;border-radius:999px;
+  }
+  .stampbtn[data-on="1"]{background:rgba(var(--accent-rgb),.12);border-color:rgba(var(--accent-rgb),.4);color:var(--accent)}
+  .again{
+    align-self:flex-start;cursor:pointer;border:1px solid rgba(var(--accent-rgb),.35);
+    background:#fff;color:var(--accent);font-size:12.5px;font-weight:900;
+    padding:9px 14px;border-radius:999px;
+  }
+
+  /* ---------- checklist ---------- */
+  .progline{display:flex;align-items:center;gap:10px}
+  .bar{flex:1;height:8px;border-radius:999px;background:#efe5d8;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .45s cubic-bezier(.2,.8,.2,1)}
+  .progline .pc{font-size:11.5px;font-weight:900;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+  ul.spots{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+  li.spot{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:border-color .18s, background .18s}
+  li.spot.done{background:rgba(var(--accent-rgb),.05);border-color:rgba(var(--accent-rgb),.28)}
+  .spot-main{
+    width:100%;display:grid;grid-template-columns:26px 1fr 16px;align-items:center;gap:11px;
+    padding:11px 12px;background:transparent;border:0;cursor:pointer;text-align:left;color:inherit;
+  }
+  .stampmark{
+    width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+    border:2px dashed #d9ccbc;color:transparent;font-size:12px;font-weight:900;
+    transition:all .2s ease;background:#fff;
+  }
+  .done .stampmark{background:var(--accent);border:2px solid var(--accent);color:#fff;transform:rotate(-8deg)}
+  .s-txt{min-width:0;display:flex;flex-direction:column;gap:3px}
+  .s-name{font-size:14.5px;font-weight:900;letter-spacing:-.025em;line-height:1.3}
+  .done .s-name{color:#7d7264}
+  .s-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .badge{font-size:10px;font-weight:900;padding:2px 6px;border-radius:5px;letter-spacing:.01em}
+  .b-sight{color:#1d63b8;background:#e8f1fd}
+  .b-food{color:#b45309;background:#fdf0dc}
+  .b-exp{color:#15803d;background:#e6f6ea}
+  .s-slot{font-size:10.5px;font-weight:800;color:#a2968a}
+  .chev{color:#bdb2a5;font-size:11px;transition:transform .2s ease;text-align:center}
+  .spot.open .chev{transform:rotate(180deg)}
+  .s-detail{padding:0 12px 12px 49px;display:flex;flex-direction:column;gap:9px}
+  .s-detail[hidden]{display:none}
+  .s-tip{margin:0;font-size:12.5px;line-height:1.6;color:#665c52;word-break:keep-all}
+  .s-tip b{color:var(--accent);font-size:10.5px;letter-spacing:.08em;margin-right:4px}
+  .maps{display:flex;gap:7px;flex-wrap:wrap}
+  .tools{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:2px}
+  .reset{border:0;background:transparent;color:#a89b8d;font-size:11.5px;font-weight:800;cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+  .done-banner{
+    display:none;align-items:center;gap:8px;
+    padding:11px 13px;border-radius:13px;
+    background:linear-gradient(100deg,rgba(var(--accent-rgb),.14),rgba(var(--accent2-rgb),.22));
+    border:1px solid rgba(var(--accent-rgb),.3);
+    font-size:12.5px;font-weight:900;color:var(--accent);
+  }
+  .done-banner.on{display:flex}
+
+  /* ---------- affiliate ---------- */
+  .aff{
+    border:1px dashed #ddd0bf;border-radius:20px;background:rgba(255,255,255,.5);
+    padding:14px 15px;display:flex;flex-direction:column;gap:5px;
+  }
+  .aff .eyebrow2{font-size:9.5px;font-weight:900;letter-spacing:.14em;color:#b3a595}
+  .aff b{font-size:13.5px;font-weight:900;color:#6a5f53}
+  .aff p{margin:0;font-size:11.5px;color:#9c9083;line-height:1.5}
+
+  /* ---------- footer nav ---------- */
+  .citynav{display:flex;flex-direction:column;gap:9px;padding-top:4px}
+  .citynav .lab{font-size:10.5px;font-weight:900;letter-spacing:.1em;color:#a89b8d}
+  .citynav .row{display:flex;gap:7px;flex-wrap:wrap}
+  .citylink{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:12.5px;font-weight:800;color:#5f554b;
+    background:rgba(255,255,255,.7);border:1px solid var(--line);
+    padding:7px 11px;border-radius:999px;
+  }
+  .citylink.here{background:rgba(var(--accent-rgb),.11);border-color:rgba(var(--accent-rgb),.35);color:var(--accent)}
+  footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;color:#a2968a}
+  footer b{color:#7d7166;font-weight:900;letter-spacing:.06em}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);
+    max-width:88vw;padding:11px 16px;border-radius:999px;
+    background:#2b231d;color:#fff;font-size:12.5px;font-weight:800;text-align:center;
+    opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;
+    box-shadow:0 14px 30px -12px rgba(0,0,0,.55);z-index:50;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (min-width:760px){
+    .wrap{padding:22px 20px 46px;gap:17px}
+    .hero-inner{grid-template-columns:1.45fr .95fr;align-items:end;gap:20px}
+    .stampcard{grid-template-columns:auto 1fr;padding:16px 17px}
+    .card{padding:20px 19px 18px}
+    .course-head h3{font-size:16px}
+    li.crs{padding:13px 14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="back" href="./index.html"><span aria-hidden="true">←</span> <span id="backLab">놀이 실험실</span></a>
+    <div class="langs" role="group" aria-label="Language" id="langs">
+      <button type="button" data-lang="ko">한국어</button>
+      <button type="button" data-lang="en">English</button>
+      <button type="button" data-lang="ja">日本語</button>
+      <button type="button" data-lang="zh">繁體中文</button>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow" id="eyebrow">30초 플레이 · 03</span>
+        <h1 id="h1">🏯 서울 30초 도장깨기</h1>
+        <p class="lede" id="lede">경복궁에서 한강 치맥까지 12곳. 세 가지만 고르면 30초 만에 서울 동선이 나오고, 다녀온 곳은 도장으로 쌓입니다.</p>
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <div class="stampcard">
+        <div class="ringbox">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <linearGradient id="gradRing" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#d9482f"/>
+                <stop offset="1" stop-color="#f0a24e"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring-bg" cx="50" cy="50" r="41"/>
+            <circle class="ring-fg" id="ringFg" cx="50" cy="50" r="41" stroke-dasharray="257.6" stroke-dashoffset="257.6"/>
+          </svg>
+          <div class="pct"><span id="pctNum">0</span><small>%</small></div>
+        </div>
+        <div class="stamp-meta">
+          <span class="kicker" id="ringKicker">정복률</span>
+          <span class="rank" id="rankTxt">여행 입문자</span>
+          <span class="cnt" id="cntTxt">12곳 중 0곳 완주</span>
+        </div>
+        <button class="share" id="shareBtn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M5 15v4a1 1 0 001 1h12a1 1 0 001-1v-4"/></svg>
+          <span id="shareLab">내 정복률 공유</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="card" id="courseCard">
+    <div class="card-head">
+      <div class="h"><span class="num">A</span><h2 id="qTitle">30초 맞춤 코스</h2></div>
+      <p id="qSub">세 가지만 고르면 이 도시에 맞는 동선이 바로 나옵니다.</p>
+    </div>
+    <div class="qgroup" id="qgroup"></div>
+    <button class="primary" id="courseBtn" type="button">
+      <span id="courseBtnLab">30초 코스 뽑기</span><span class="arrow" aria-hidden="true">→</span>
+    </button>
+    <div class="course-out" id="courseOut" hidden></div>
+  </section>
+
+  <section class="card" id="listCard">
+    <div class="card-head">
+      <div class="h"><span class="num">B</span><h2 id="listTitle">도장깨기 체크리스트</h2></div>
+      <p id="listSub">12곳 · 탭하면 방문 팁과 지도 링크가 펼쳐집니다.</p>
+    </div>
+    <div class="progline">
+      <div class="bar"><i id="barFill"></i></div>
+      <span class="pc" id="progTxt">0 / 12</span>
+    </div>
+    <div class="done-banner" id="doneBanner"></div>
+    <ul class="spots" id="spots"></ul>
+    <div class="tools">
+      <span></span>
+      <button class="reset" id="resetBtn" type="button">기록 지우기</button>
+    </div>
+  </section>
+
+  <!-- AD: 제휴 슬롯 (여행 패스·투어·eSIM 등) -->
+  <div class="aff">
+    <span class="eyebrow2">PARTNER</span>
+    <b id="affTitle">여행 패스 · 투어 예약</b>
+    <p id="affDesc">이 자리는 제휴 슬롯입니다. 도시 패스, 가이드 투어, eSIM 제휴를 넣을 수 있어요.</p>
+  </div>
+
+  <nav class="citynav" aria-label="Cities">
+    <span class="lab" id="otherLab">다른 도시</span>
+    <div class="row" id="cityRow"></div>
+  </nav>
+
+  <footer>
+    <div><b>PLAY LAB</b> · 30초 플레이 03</div>
+    <div id="footNote">설치·로그인 없이 · 모바일 우선</div>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ===== 도시 데이터 (빌드 시 주입) ===== */
+  var CITY = {"slug":"seoul","num":"03","emoji":"🏯","name":{"ko":"서울","en":"Seoul","ja":"ソウル","zh":"首爾"},"lede":{"ko":"경복궁에서 한강 치맥까지 12곳. 세 가지만 고르면 30초 만에 서울 동선이 나오고, 다녀온 곳은 도장으로 쌓입니다.","en":"Twelve Seoul spots, from Gyeongbokgung to chimaek by the Han River. Three taps give you a route in 30 seconds, and every visit becomes a stamp.","ja":"景福宮から漢江のチメクまで12か所。3つ選べば30秒でソウルのルートが出て、訪れた場所はスタンプに。","zh":"從景福宮到漢江炸雞啤酒，12 個首爾景點。選三項，30 秒生成路線；去過的地方都變成印章。"},"spots":[{"id":"gyeongbokgung","cat":"sight","slot":"am","tags":["history","tradition","photo","family"],"map":"경복궁 서울","name":{"ko":"경복궁","en":"Gyeongbokgung Palace","ja":"景福宮","zh":"景福宮"},"tip":{"ko":"오전 10시 수문장 교대식은 무료 볼거리. 한복을 입으면 입장료가 면제됩니다.","en":"The royal guard-changing ceremony at 10 a.m. is free; entry is free in hanbok.","ja":"午前10時の守門将交代式は無料。韓服を着れば入場無料になります。","zh":"上午 10 點的守門將交接儀式免費；穿韓服可免門票。"}},{"id":"bukchon","cat":"sight","slot":"am","tags":["tradition","photo","walk","history"],"map":"북촌한옥마을 서울","name":{"ko":"북촌한옥마을","en":"Bukchon Hanok Village","ja":"北村韓屋村","zh":"北村韓屋村"},"tip":{"ko":"주민이 사는 동네라 조용히. 북촌 8경 전망대와 골목 계단이 사진 명소입니다.","en":"A lived-in neighbourhood, so keep it quiet; the Bukchon 8-view point and alley stairs are the shots.","ja":"住民の暮らす町なので静かに。北村8景の展望台と坂道が撮影スポット。","zh":"這裡仍有居民，請輕聲；北村八景觀景台與巷弄階梯最好拍。"}},{"id":"gwangjang","cat":"food","slot":"pm","tags":["food","market","local","family"],"map":"광장시장 서울","name":{"ko":"광장시장","en":"Gwangjang Market","ja":"広蔵市場","zh":"廣藏市場"},"tip":{"ko":"빈대떡·마약김밥·육회를 한 번에. 11시나 3시가 덜 붐빕니다.","en":"Bindaetteok, mayak gimbap and yukhoe in one hall; 11 a.m. or 3 p.m. is calmer.","ja":"チヂミ・マヤクキンパ・ユッケを一度に。11時か15時が空いています。","zh":"綠豆煎餅、麻藥飯捲、生牛肉一次吃齊；11 點或 3 點最不擠。"}},{"id":"myeongdong","cat":"food","slot":"pm","tags":["food","shop","local","night","walk"],"map":"명동 을지로 서울","name":{"ko":"명동·을지로","en":"Myeongdong & Euljiro","ja":"明洞・乙支路","zh":"明洞・乙支路"},"tip":{"ko":"명동에서 길거리 음식, 을지로 골목에서 노포 한 잔. 노포 간판이 작으니 지도로 확인하세요.","en":"Street food in Myeongdong, then an old-school bar in the Euljiro alleys — the signs are tiny, so use the map.","ja":"明洞で屋台グルメ、乙支路の路地で老舗一杯。看板が小さいので地図で確認を。","zh":"明洞吃街頭小吃，乙支路巷弄喝老店一杯；招牌很小，先看地圖。"}},{"id":"seongsu","cat":"sight","slot":"pm","tags":["local","cafe","photo","shop"],"map":"성수동 서울","name":{"ko":"성수동","en":"Seongsu-dong","ja":"聖水洞","zh":"聖水洞"},"tip":{"ko":"폐공장을 고친 카페·편집숍 거리. 평일 오후가 사진 찍기 가장 좋습니다.","en":"Cafés and concept stores in old factories — weekday afternoons are calmest for photos.","ja":"廃工場をリノベしたカフェとセレクトショップの街。平日午後が撮影に最適。","zh":"舊工廠改建的咖啡與選物店聚落，平日下午最好拍。"}},{"id":"hongdae","cat":"sight","slot":"night","tags":["night","local","shop","photo"],"map":"홍대 서울","name":{"ko":"홍대","en":"Hongdae","ja":"弘大","zh":"弘大"},"tip":{"ko":"버스킹과 인디 신의 중심. 주말 밤 8시 이후가 가장 활기찹니다.","en":"Busking and indie music central — liveliest after 8 p.m. at weekends.","ja":"路上ライブとインディーズの中心。週末20時以降が一番賑やか。","zh":"街頭表演與獨立音樂重鎮，週末晚上 8 點後最熱鬧。"}},{"id":"nseoultower","cat":"sight","slot":"sunset","tags":["photo","night","romantic","walk"],"map":"N서울타워 남산","name":{"ko":"N서울타워","en":"N Seoul Tower","ja":"Nソウルタワー","zh":"N首爾塔"},"tip":{"ko":"남산 케이블카로 올라가 노을→야경을 한 번에. 줄이 길면 버스 02번이 빠릅니다.","en":"Cable car up for sunset and stay for the night view; if the queue is long, bus 02 is faster.","ja":"ケーブルカーで夕暮れ→夜景を一度に。行列が長ければバス02番が早い。","zh":"搭纜車上山，黃昏接著看夜景；排隊太長就搭 02 號公車。"}},{"id":"hanriver","cat":"food","slot":"sunset","tags":["food","romantic","night","family"],"map":"반포한강공원 서울","name":{"ko":"한강 치맥 (여의도·반포)","en":"Han River chimaek","ja":"漢江チメク","zh":"漢江炸雞啤酒"},"tip":{"ko":"치킨+맥주는 반포·여의도. 반포 달빛무지개분수 시간에 맞추면 좋습니다.","en":"Chicken and beer at Banpo or Yeouido; time it with the Banpo Moonlight Rainbow Fountain show.","ja":"チキン＆ビールは盤浦・汝矣島。盤浦の月光レインボー噴水の時間に合わせて。","zh":"炸雞配啤酒在盤浦或汝矣島；可配合盤浦月光彩虹噴泉時間。"}},{"id":"ikseondong","cat":"sight","slot":"pm","tags":["local","cafe","photo","food"],"map":"익선동 서울","name":{"ko":"익선동","en":"Ikseon-dong","ja":"益善洞","zh":"益善洞"},"tip":{"ko":"한옥을 고친 카페·식당 골목. 좁아서 저녁 대기가 길어요 — 오후 3~5시 추천.","en":"Hanok-turned cafés and eateries in tight alleys — go 3–5 p.m. to skip the dinner queue.","ja":"韓屋リノベのカフェと食堂が並ぶ細い路地。15〜17時が狙い目。","zh":"韓屋改建的咖啡與餐館巷弄，下午 3–5 點最不用排。"}},{"id":"lotteworldtower","cat":"sight","slot":"night","tags":["photo","night","family","shop"],"map":"롯데월드타워 서울스카이","name":{"ko":"롯데월드타워","en":"Lotte World Tower","ja":"ロッテワールドタワー","zh":"樂天世界塔"},"tip":{"ko":"117층 서울스카이. 일몰 30분 전에 올라가면 낮·노을·야경을 다 봅니다.","en":"Seoul Sky on floor 117 — go 30 minutes before sunset for day, dusk and night in one visit.","ja":"117階ソウルスカイ。日没30分前に上がれば昼・夕暮れ・夜景を全部。","zh":"117 樓首爾天空；日落前 30 分鐘上樓，白天、黃昏、夜景一次看完。"}},{"id":"itaewon","cat":"food","slot":"night","tags":["food","local","night","photo"],"map":"해방촌 서울","name":{"ko":"이태원·해방촌","en":"Itaewon & Haebangchon","ja":"梨泰院・解放村","zh":"梨泰院・解放村"},"tip":{"ko":"해방촌 언덕에서 남산타워를 배경으로 한 잔. 골목이 가파르니 편한 신발을.","en":"A drink on the Haebangchon hill with N Seoul Tower behind you — steep lanes, wear comfy shoes.","ja":"解放村の坂で南山タワーを眺めながら一杯。坂が急なので歩きやすい靴で。","zh":"在解放村坡上以南山塔為背景喝一杯；坡很陡，穿好走的鞋。"}},{"id":"cheonggyecheon","cat":"sight","slot":"night","tags":["walk","photo","night","romantic","family"],"map":"청계천 서울","name":{"ko":"청계천","en":"Cheonggyecheon Stream","ja":"清渓川","zh":"清溪川"},"tip":{"ko":"도심 물길 산책로. 조명이 켜진 뒤가 예쁘고 광장시장까지 걸어갈 수 있습니다.","en":"A stream walk through downtown — prettier after the lights come on, and a walk from Gwangjang Market.","ja":"都心の水辺の散歩道。ライトアップ後がきれいで広蔵市場まで歩けます。","zh":"市中心水岸步道，點燈後更美，也能一路走到廣藏市場。"}}]};
+
+  var CITIES = [
+    { slug: "seoul",   emoji: "🏯", ko: "서울", en: "Seoul",   ja: "ソウル",   zh: "首爾",   num: "03" },
+    { slug: "busan",   emoji: "🌊", ko: "부산", en: "Busan",   ja: "釜山",     zh: "釜山",   num: "04" },
+    { slug: "jeonju",  emoji: "🏮", ko: "전주", en: "Jeonju",  ja: "全州",     zh: "全州",   num: "05" },
+    { slug: "gyeongju",emoji: "🌙", ko: "경주", en: "Gyeongju",ja: "慶州",     zh: "慶州",   num: "06" },
+    { slug: "jeju",    emoji: "🍊", ko: "제주", en: "Jeju",    ja: "済州",     zh: "濟州",   num: "07" }
+  ];
+
+  /* ===== 공용 문구 ===== */
+  var S = {
+    back:      { ko: "놀이 실험실", en: "Play Lab", ja: "プレイラボ", zh: "玩樂實驗室" },
+    kicker:    { ko: "정복률", en: "Conquest", ja: "制覇率", zh: "征服率" },
+    rank1:     { ko: "여행 입문자", en: "Travel Rookie", ja: "旅の入門者", zh: "旅行新手" },
+    rank2:     { ko: "골목 탐험가", en: "Alley Explorer", ja: "路地の探検家", zh: "巷弄探險家" },
+    rank3:     { ko: "로컬 마스터", en: "Local Master", ja: "ローカルマスター", zh: "在地達人" },
+    rank4:     { ko: "도시 정복자", en: "City Conqueror", ja: "都市の征服者", zh: "城市征服者" },
+    cnt:       { ko: "12곳 중 {n}곳 완주", en: "{n} of 12 done", ja: "12か所中{n}か所クリア", zh: "12 個中完成 {n} 個" },
+    chips:     { ko: ["⏱ 30초 코스", "🗣 4개 국어", "💾 자동 저장"], en: ["⏱ 30-sec course", "🗣 4 languages", "💾 Auto-saved"], ja: ["⏱ 30秒コース", "🗣 4言語", "💾 自動保存"], zh: ["⏱ 30秒路線", "🗣 4 種語言", "💾 自動儲存"] },
+    eyebrow:   { ko: "30초 플레이 · {n}", en: "30-SECOND PLAY · {n}", ja: "30秒プレイ · {n}", zh: "30秒玩樂 · {n}" },
+    heroTail:  { ko: "30초 도장깨기", en: "in 30 Seconds", ja: "30秒スタンプラリー", zh: "30 秒集章挑戰" },
+    qTitle:    { ko: "30초 맞춤 코스", en: "Your 30-Second Course", ja: "30秒・あなたのコース", zh: "30 秒專屬路線" },
+    qSub:      { ko: "세 가지만 고르면 이 도시에 맞는 동선이 바로 나옵니다.", en: "Pick three things and get a route built for this city.", ja: "3つ選ぶだけで、この街に合ったルートが出ます。", zh: "只要選三項，立刻給你这座城市的路線。" },
+    qWho:      { ko: "누구와 함께?", en: "Who's coming?", ja: "誰と行く？", zh: "和誰一起？" },
+    whoSolo:   { ko: "혼자", en: "Solo", ja: "ひとり", zh: "獨旅" },
+    whoCouple: { ko: "연인·친구", en: "Partner / friends", ja: "恋人・友達", zh: "情侶或朋友" },
+    whoFamily: { ko: "가족", en: "Family", ja: "家族", zh: "家人" },
+    qWhen:     { ko: "얼마나 머물러?", en: "How long?", ja: "どれくらい？", zh: "停留多久？" },
+    whenHalf:  { ko: "반나절", en: "Half day", ja: "半日", zh: "半天" },
+    whenDay:   { ko: "하루", en: "Full day", ja: "1日", zh: "一天" },
+    whenTwo:   { ko: "1박 2일", en: "2 days", ja: "1泊2日", zh: "兩天一夜" },
+    qTaste:    { ko: "취향은?", en: "What do you love?", ja: "好きなこと", zh: "你的偏好" },
+    tFood:     { ko: "맛집", en: "Food", ja: "グルメ", zh: "美食" },
+    tPhoto:    { ko: "사진·야경", en: "Views & night", ja: "写真・夜景", zh: "拍照與夜景" },
+    tHeritage: { ko: "전통·역사", en: "Tradition", ja: "伝統・歴史", zh: "傳統歷史" },
+    tLocal:    { ko: "로컬 체험", en: "Local life", ja: "ローカル体験", zh: "在地體驗" },
+    btnCourse: { ko: "30초 코스 뽑기", en: "Get my 30-sec course", ja: "30秒コースを作る", zh: "30 秒生成路線" },
+    btnAgain:  { ko: "다시 뽑기", en: "Shuffle again", ja: "もう一度", zh: "再抽一次" },
+    courseH:   { ko: "추천 코스", en: "Your course", ja: "おすすめコース", zh: "推薦路線" },
+    courseMeta:{ ko: "{n}곳 · {d}", en: "{n} stops · {d}", ja: "{n}か所・{d}", zh: "{n} 個景點 · {d}" },
+    dHalf:     { ko: "약 4시간", en: "about 4 hrs", ja: "約4時間", zh: "約 4 小時" },
+    dDay:      { ko: "약 8시간", en: "about 8 hrs", ja: "約8時間", zh: "約 8 小時" },
+    dTwo:      { ko: "1박 2일", en: "2 days", ja: "1泊2日", zh: "兩天一夜" },
+    courseHint:{ ko: "시간대 순서로 묶었습니다. 도장을 찍으면 체크리스트에도 저장됩니다.", en: "Ordered by time of day. Stamping also saves it to your checklist.", ja: "時間帯の順に並べています。スタンプはチェックリストにも保存されます。", zh: "已按時段排序。蓋章也會同步到清單。" },
+    listTitle: { ko: "도장깨기 체크리스트", en: "Stamp Checklist", ja: "スタンプチェックリスト", zh: "集章清單" },
+    listSub:   { ko: "12곳 · 탭하면 방문 팁과 지도 링크가 펼쳐집니다.", en: "12 spots · tap a row for tips and map links.", ja: "12か所・タップでヒントと地図が開きます。", zh: "12 個景點・點開看提示與地圖。" },
+    tip:       { ko: "TIP", en: "TIP", ja: "TIP", zh: "TIP" },
+    gmap:      { ko: "구글맵", en: "Google Maps", ja: "Googleマップ", zh: "Google 地圖" },
+    nmap:      { ko: "네이버지도", en: "Naver Map", ja: "Naverマップ", zh: "Naver 地圖" },
+    stamp:     { ko: "도장 찍기", en: "Stamp it", ja: "スタンプ", zh: "蓋章" },
+    stamped:   { ko: "✓ 찍음", en: "✓ Stamped", ja: "✓ 済み", zh: "✓ 已蓋" },
+    share:     { ko: "내 정복률 공유", en: "Share my conquest", ja: "制覇率をシェア", zh: "分享我的征服率" },
+    copied:    { ko: "공유 문구를 복사했어요", en: "Share text copied", ja: "共有文をコピーしました", zh: "已複製分享文字" },
+    copyFail:  { ko: "복사가 안 되면 주소창 링크를 복사해 주세요", en: "If copying fails, copy the URL from the address bar", ja: "コピーできない場合はアドレスバーのURLをコピーしてください", zh: "無法複製時請複製網址列連結" },
+    reset:     { ko: "기록 지우기", en: "Reset stamps", ja: "記録を消す", zh: "清除紀錄" },
+    resetAsk:  { ko: "이 도시의 도장을 모두 지울까요?", en: "Clear every stamp for this city?", ja: "この街のスタンプをすべて消しますか？", zh: "要清除這座城市的全部印章嗎？" },
+    resetDone: { ko: "도장을 모두 지웠습니다", en: "All stamps cleared", ja: "スタンプを消しました", zh: "已清除全部印章" },
+    allDone:   { ko: "🎉 도시 정복 완료! 12곳을 모두 밟았습니다.", en: "🎉 City conquered! All 12 spots done.", ja: "🎉 制覇完了！12か所すべてクリア。", zh: "🎉 城市征服完成！12 個景點全數完成。" },
+    affTitle:  { ko: "여행 패스 · 투어 예약", en: "Travel pass & tours", ja: "旅行パス・ツアー", zh: "旅遊票券・行程" },
+    affDesc:   { ko: "이 자리는 제휴 슬롯입니다. 도시 패스, 가이드 투어, eSIM 제휴를 넣을 수 있어요.", en: "Partner slot — city passes, guided tours or eSIM offers fit here.", ja: "提携枠です。シティパス・ガイドツアー・eSIMなどを入れられます。", zh: "此為合作版位，可放置城市通行證、導覽行程或 eSIM。" },
+    other:     { ko: "다른 도시", en: "Other cities", ja: "他の都市", zh: "其他城市" },
+    foot:      { ko: "설치·로그인 없이 · 모바일 우선", en: "No install · no login · mobile first", ja: "インストール不要・ログイン不要・モバイル優先", zh: "免安裝・免登入・行動優先" },
+    catSight:  { ko: "명소", en: "Landmark", ja: "名所", zh: "景點" },
+    catFood:   { ko: "맛집", en: "Food", ja: "グルメ", zh: "美食" },
+    catExp:    { ko: "체험", en: "Experience", ja: "体験", zh: "體驗" },
+    slotAm:    { ko: "오전", en: "Morning", ja: "午前", zh: "上午" },
+    slotPm:    { ko: "오후", en: "Afternoon", ja: "午後", zh: "下午" },
+    slotSunset:{ ko: "노을", en: "Sunset", ja: "夕暮れ", zh: "黃昏" },
+    slotNight: { ko: "밤", en: "Night", ja: "夜", zh: "夜晚" },
+    slotFlex:  { ko: "언제든", en: "Anytime", ja: "いつでも", zh: "隨時" },
+    shareTxt:  { ko: "{city} 정복률 {p}% · {rank}\n12곳 중 {n}곳 완주! 나도 도전해 보기 👉 {url}", en: "{city} conquest {p}% · {rank}\n{n} of 12 spots done. Try it 👉 {url}", ja: "{city} 制覇率 {p}%・{rank}\n12か所中{n}か所クリア！👉 {url}", zh: "{city} 征服率 {p}%・{rank}\n12 個中完成 {n} 個！換你挑戰 👉 {url}" }
+  };
+
+  var TITLE = {
+    ko: "서울 30초 도장깨기 & 맞춤 코스 — 경복궁·북촌·광장시장 12곳", en: "Seoul in 30 Seconds — Stamp Rally & Custom Course (12 spots)", ja: "ソウル30秒スタンプラリー＆カスタムコース — 景福宮・北村・広蔵市場12か所", zh: "首爾 30 秒集章挑戰＆專屬路線 — 景福宮・北村・廣藏市場 12 個景點"
+  };
+  var DESC = {
+    ko: "서울 여행 12곳 도장깨기. 동행·일정·취향 3가지만 고르면 30초 만에 맞춤 동선, 정복률과 칭호, 구글·네이버 지도 링크, 4개 국어 지원.", en: "A 12-spot Seoul stamp rally. Pick company, time and taste for a custom route in 30 seconds, with conquest %, titles, map links and 4 languages.", ja: "ソウル12か所のスタンプラリー。同行者・時間・好みを選ぶだけで30秒でルート作成。制覇率と称号、地図リンク、4言語対応。", zh: "首爾 12 個景點集章。選好同伴、時間與偏好，30 秒生成專屬路線，附征服率、稱號、地圖連結與 4 種語言。"
+  };
+
+  /* ===== 상태 ===== */
+  var LANGS = ["ko", "en", "ja", "zh"];
+  var st = {
+    lang: "ko",
+    sel: { who: "couple", when: "day", taste: "food" },
+    visited: {},
+    open: {},
+    course: null,
+    seed: 1
+  };
+
+  var el = {};
+  function $(id) { return document.getElementById(id); }
+
+  function readLang() {
+    var q = new URLSearchParams(location.search).get("lang");
+    if (q && LANGS.indexOf(q) >= 0) return q;
+    try {
+      var saved = localStorage.getItem("korea30.lang");
+      if (saved && LANGS.indexOf(saved) >= 0) return saved;
+    } catch (e) {}
+    var nav = (navigator.language || "ko").toLowerCase();
+    if (nav.indexOf("ko") === 0) return "ko";
+    if (nav.indexOf("ja") === 0) return "ja";
+    if (nav.indexOf("zh") === 0) return "zh";
+    if (nav.indexOf("en") === 0) return "en";
+    return "ko";
+  }
+
+  function t(key) { return (S[key] && S[key][st.lang]) || (S[key] && S[key].en) || key; }
+  function tr(obj) { return (obj && (obj[st.lang] || obj.en)) || ""; }
+  function num(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+
+  /* ===== 저장 ===== */
+  function storeKey() { return "korea30.v1." + CITY.slug; }
+
+  function loadVisited() {
+    try {
+      var raw = localStorage.getItem(storeKey());
+      if (!raw) return {};
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== "object") return {};
+      var out = {};
+      CITY.spots.forEach(function (s) { if (o[s.id]) out[s.id] = true; });
+      return out;
+    } catch (e) { return {}; }
+  }
+
+  function saveVisited() {
+    try { localStorage.setItem(storeKey(), JSON.stringify(st.visited)); } catch (e) {}
+  }
+
+  function count() { return Object.keys(st.visited).length; }
+  function pct() { return Math.round(count() / CITY.spots.length * 100); }
+
+  function rankKey() {
+    var p = pct();
+    if (p <= 25) return "rank1";
+    if (p <= 50) return "rank2";
+    if (p <= 80) return "rank3";
+    return "rank4";
+  }
+
+  /* ===== 헤더 ===== */
+  function renderHead() {
+    document.documentElement.lang = (st.lang === "zh") ? "zh-Hant" : st.lang;
+    document.title = TITLE[st.lang] || TITLE.ko;
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute("content", DESC[st.lang] || DESC.ko);
+
+    $("backLab").textContent = t("back");
+    $("eyebrow").textContent = t("eyebrow").replace("{n}", CITY.num);
+    $("h1").innerHTML = '<span class="emj" aria-hidden="true">' + CITY.emoji + "</span> " +
+      escapeHtml(tr(CITY.name)) + " <em>" + escapeHtml(t("heroTail")) + "</em>";
+    $("lede").textContent = tr(CITY.lede);
+
+    var chips = S.chips[st.lang] || S.chips.en;
+    $("chips").innerHTML = chips.map(function (c) { return "<span>" + escapeHtml(c) + "</span>"; }).join("");
+
+    $("ringKicker").textContent = t("kicker");
+    $("shareLab").textContent = t("share");
+    $("qTitle").textContent = t("qTitle");
+    $("qSub").textContent = t("qSub");
+    $("listTitle").textContent = t("listTitle");
+    $("listSub").textContent = t("listSub");
+    $("affTitle").textContent = t("affTitle");
+    $("affDesc").textContent = t("affDesc");
+    $("otherLab").textContent = t("other");
+    $("footNote").textContent = t("foot");
+    $("resetBtn").textContent = t("reset");
+    $("doneBanner").textContent = t("allDone");
+    $("courseBtnLab").textContent = t("btnCourse");
+
+    Array.prototype.forEach.call($("langs").querySelectorAll("button"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === st.lang ? "true" : "false");
+    });
+    renderCityNav();
+  }
+
+  function renderCityNav() {
+    var row = $("cityRow");
+    row.innerHTML = CITIES.map(function (c) {
+      var here = c.slug === CITY.slug;
+      return '<a class="citylink' + (here ? " here" : "") + '" href="./' + c.slug + '.html"' +
+        (here ? ' aria-current="page"' : "") + "><span aria-hidden=\"true\">" + c.emoji + "</span> " +
+        escapeHtml(c[st.lang] || c.en) + "</a>";
+    }).join("");
+  }
+
+  /* ===== 진행률 ===== */
+  function renderProgress(animate) {
+    var n = count(), total = CITY.spots.length, p = Math.round(n / total * 100);
+    var C = 2 * Math.PI * 41;
+    $("ringFg").style.strokeDashoffset = String(C * (1 - p / 100));
+    $("pctNum").textContent = String(p);
+    $("rankTxt").textContent = t(rankKey());
+    $("cntTxt").textContent = t("cnt").replace("{n}", String(n));
+    $("barFill").style.width = p + "%";
+    $("progTxt").textContent = n + " / " + total;
+    $("doneBanner").classList.toggle("on", n === total);
+  }
+
+  /* ===== 질문 ===== */
+  var QUESTIONS = [
+    { key: "who", label: "qWho", opts: [["whoSolo", "solo"], ["whoCouple", "couple"], ["whoFamily", "family"]] },
+    { key: "when", label: "qWhen", opts: [["whenHalf", "half"], ["whenDay", "day"], ["whenTwo", "two"]] },
+    { key: "taste", label: "qTaste", opts: [["tFood", "food"], ["tPhoto", "photo"], ["tHeritage", "heritage"], ["tLocal", "local"]] }
+  ];
+
+  function renderQuestions() {
+    var box = $("qgroup");
+    box.innerHTML = QUESTIONS.map(function (q) {
+      var opts = q.opts.map(function (o) {
+        var on = st.sel[q.key] === o[1];
+        return '<button type="button" class="opt" data-q="' + q.key + '" data-v="' + o[1] + '" aria-pressed="' + on + '">' + escapeHtml(t(o[0])) + "</button>";
+      }).join("");
+      return '<div class="q"><span class="q-label">' + escapeHtml(t(q.label)) + '</span><div class="opts">' + opts + "</div></div>";
+    }).join("");
+  }
+
+  /* ===== 코스 생성 ===== */
+  function hash(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return ((h >>> 0) % 1000) / 1000;
+  }
+  function hasTag(s, tag) { return s.tags.indexOf(tag) >= 0; }
+
+  function scoreSpot(s) {
+    var sc = 0, sel = st.sel;
+    if (sel.taste === "food") {
+      if (s.cat === "food") sc += 3.2;
+      if (hasTag(s, "market")) sc += 1.0;
+      if (hasTag(s, "cafe")) sc += 0.4;
+    } else if (sel.taste === "photo") {
+      if (hasTag(s, "photo")) sc += 2.4;
+      if (hasTag(s, "night")) sc += 1.1;
+      if (hasTag(s, "nature")) sc += 0.4;
+    } else if (sel.taste === "heritage") {
+      if (hasTag(s, "history")) sc += 2.6;
+      if (hasTag(s, "tradition")) sc += 2.0;
+    } else {
+      if (hasTag(s, "local")) sc += 2.4;
+      if (hasTag(s, "market")) sc += 1.4;
+      if (hasTag(s, "cafe")) sc += 0.9;
+      if (s.cat === "exp") sc += 0.9;
+    }
+    if (sel.who === "family") {
+      if (hasTag(s, "family")) sc += 1.4;
+      if (hasTag(s, "hike")) sc += 0.4;
+      if (s.slot === "night") sc -= 0.7;
+    } else if (sel.who === "couple") {
+      if (hasTag(s, "romantic")) sc += 1.3;
+      if (hasTag(s, "photo")) sc += 0.9;
+      if (s.slot === "night" || s.slot === "sunset") sc += 0.5;
+    } else {
+      if (hasTag(s, "local")) sc += 1.1;
+      if (hasTag(s, "cafe")) sc += 1.0;
+      if (hasTag(s, "hike")) sc += 0.6;
+      if (hasTag(s, "family")) sc -= 0.6;
+    }
+    if (sel.when === "half") {
+      if (s.slot === "am" || s.slot === "pm") sc += 1.1;
+      if (s.slot === "night") sc -= 0.6;
+      if (hasTag(s, "hike")) sc -= 1.2;
+      if (hasTag(s, "nature")) sc -= 0.3;
+    } else if (sel.when === "day") {
+      sc += 0.5;
+    } else {
+      if (hasTag(s, "nature")) sc += 1.1;
+      if (hasTag(s, "hike")) sc += 0.8;
+      if (s.slot === "sunset" || s.slot === "night") sc += 0.4;
+    }
+    sc += hash(st.seed + ":" + s.id) * 1.7;
+    return sc;
+  }
+
+  function buildCourse() {
+    st.seed = (st.seed + 17) % 9973;
+    var want = st.sel.when === "half" ? 4 : st.sel.when === "day" ? 5 : 6;
+    var pool = CITY.spots.map(function (s) { return { s: s, sc: scoreSpot(s) }; });
+    pool.sort(function (a, b) { return b.sc - a.sc; });
+
+    var chosen = pool.slice(0, want).map(function (x) { return x.s; });
+
+    function swapIn(pred, keep) {
+      if (chosen.some(pred)) return;
+      var cand = pool.filter(function (x) { return pred(x.s) && chosen.indexOf(x.s) < 0; })[0];
+      if (!cand) return;
+      var idx = -1, worst = Infinity;
+      chosen.forEach(function (c, i) {
+        if (keep && keep(c)) return;
+        var sc = scoreSpot(c);
+        if (sc < worst) { worst = sc; idx = i; }
+      });
+      if (idx >= 0) chosen[idx] = cand.s;
+    }
+
+    swapIn(function (s) { return s.cat === "food"; }, function (s) { return s.cat === "food"; });
+    if (st.sel.taste === "local" || st.sel.who === "family") {
+      swapIn(function (s) { return s.cat === "exp"; }, null);
+    }
+    if (st.sel.when === "two") {
+      swapIn(function (s) { return hasTag(s, "nature") || hasTag(s, "hike"); }, null);
+    }
+
+    var order = { am: 0, pm: 1, sunset: 2, flex: 1.5, night: 3 };
+    chosen.sort(function (a, b) { return (order[a.slot] || 1.5) - (order[b.slot] || 1.5); });
+    st.course = chosen.map(function (s) { return s.id; });
+    renderCourse();
+  }
+
+  function slotLabel(slot) {
+    var map = { am: "slotAm", pm: "slotPm", sunset: "slotSunset", night: "slotNight", flex: "slotFlex" };
+    return t(map[slot] || "slotFlex");
+  }
+  function catLabel(cat) {
+    return t(cat === "food" ? "catFood" : cat === "exp" ? "catExp" : "catSight");
+  }
+  function catClass(cat) {
+    return cat === "food" ? "b-food" : cat === "exp" ? "b-exp" : "b-sight";
+  }
+  function mapLinks(s) {
+    var q = encodeURIComponent(s.map || tr(s.name));
+    return '<a class="maplink" href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(t("gmap")) + "</a>" +
+      '<a class="maplink" href="https://map.naver.com/p/search/' + q + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(t("nmap")) + "</a>";
+  }
+
+  function spotById(id) {
+    for (var i = 0; i < CITY.spots.length; i++) if (CITY.spots[i].id === id) return CITY.spots[i];
+    return null;
+  }
+
+  function renderCourse() {
+    var out = $("courseOut");
+    if (!st.course) { out.hidden = true; out.innerHTML = ""; return; }
+    var dur = st.sel.when === "half" ? t("dHalf") : st.sel.when === "day" ? t("dDay") : t("dTwo");
+    var items = st.course.map(function (id, i) {
+      var s = spotById(id);
+      if (!s) return "";
+      var on = st.visited[s.id];
+      return '<li class="crs" data-cat="' + s.cat + '" style="animation-delay:' + (i * 45) + 'ms">' +
+        '<span class="cnum">' + (i + 1) + "</span>" +
+        '<div><div class="crow"><b>' + escapeHtml(tr(s.name)) + '</b>' +
+        '<span class="badge ' + catClass(s.cat) + '">' + escapeHtml(catLabel(s.cat)) + "</span>" +
+        '<span class="slot">' + escapeHtml(slotLabel(s.slot)) + "</span></div>" +
+        '<p class="ctip">' + escapeHtml(tr(s.tip)) + "</p>" +
+        '<div class="cact">' + mapLinks(s) +
+        '<button type="button" class="stampbtn" data-stamp="' + s.id + '" data-on="' + (on ? "1" : "0") + '">' +
+        (on ? t("stamped") : t("stamp")) + "</button></div></div></li>";
+    }).join("");
+
+    out.innerHTML =
+      '<div class="course-head"><h3>' + escapeHtml(t("courseH")) + "</h3>" +
+      '<span class="cmeta">' + escapeHtml(t("courseMeta").replace("{n}", String(st.course.length)).replace("{d}", dur)) + "</span></div>" +
+      '<ol class="course">' + items + "</ol>" +
+      '<p class="s-tip" style="margin:0">' + escapeHtml(t("courseHint")) + "</p>" +
+      '<button type="button" class="again" id="againBtn">↻ ' + escapeHtml(t("btnAgain")) + "</button>";
+    out.hidden = false;
+    $("againBtn").addEventListener("click", function () { buildCourse(); });
+  }
+
+  /* ===== 체크리스트 ===== */
+  function renderList() {
+    var ul = $("spots");
+    ul.innerHTML = CITY.spots.map(function (s) {
+      var done = !!st.visited[s.id];
+      var open = !!st.open[s.id];
+      return '<li class="spot' + (done ? " done" : "") + (open ? " open" : "") + '" data-id="' + s.id + '" data-cat="' + s.cat + '">' +
+        '<button type="button" class="spot-main" aria-expanded="' + (open ? "true" : "false") + '" aria-label="' + escapeHtml(tr(s.name)) + '">' +
+        '<span class="stampmark" aria-hidden="true">✓</span>' +
+        '<span class="s-txt"><span class="s-name">' + escapeHtml(tr(s.name)) + "</span>" +
+        '<span class="s-meta"><span class="badge ' + catClass(s.cat) + '">' + escapeHtml(catLabel(s.cat)) + "</span>" +
+        '<span class="s-slot">' + escapeHtml(slotLabel(s.slot)) + "</span></span></span>" +
+        '<span class="chev" aria-hidden="true">▾</span></button>' +
+        '<div class="s-detail"' + (open ? "" : " hidden") + ">" +
+        '<p class="s-tip"><b>' + escapeHtml(t("tip")) + "</b>" + escapeHtml(tr(s.tip)) + "</p>" +
+        '<div class="maps">' + mapLinks(s) + "</div></div></li>";
+    }).join("");
+  }
+
+  function toggleVisit(id) {
+    if (st.visited[id]) delete st.visited[id]; else st.visited[id] = true;
+    saveVisited();
+    var li = document.querySelector('li.spot[data-id="' + id + '"]');
+    if (li) li.classList.toggle("done", !!st.visited[id]);
+    renderProgress(true);
+    var btn = document.querySelector('.stampbtn[data-stamp="' + id + '"]');
+    if (btn) {
+      var on = !!st.visited[id];
+      btn.setAttribute("data-on", on ? "1" : "0");
+      btn.textContent = on ? t("stamped") : t("stamp");
+    }
+    if (count() === CITY.spots.length) toast(t("allDone"));
+  }
+
+  /* ===== 공유 ===== */
+  function shareUrl() {
+    var base = location.origin + location.pathname;
+    if (!/^https?:/.test(location.protocol)) return "";
+    return base + "?city=" + CITY.slug;
+  }
+
+  function shareText() {
+    var txt = t("shareTxt")
+      .replace("{city}", tr(CITY.name))
+      .replace("{p}", String(pct()))
+      .replace("{rank}", t(rankKey()))
+      .replace("{n}", String(count()))
+      .replace("{url}", shareUrl());
+    return txt.replace(/\n?👉\s*$/, "").trim();
+  }
+
+  function doShare() {
+    var text = shareText();
+    var url = shareUrl();
+    if (navigator.share && /^https?:/.test(location.protocol)) {
+      navigator.share({ title: TITLE[st.lang] || TITLE.ko, text: text }).catch(function () {});
+      return;
+    }
+    copyText(text).then(function (ok) {
+      toast(ok ? t("copied") : t("copyFail"));
+    });
+  }
+
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { resolve(true); }, function () { resolve(fallbackCopy(text)); });
+          return;
+        }
+      } catch (e) {}
+      resolve(fallbackCopy(text));
+    });
+  }
+
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var box = $("toast");
+    box.textContent = msg;
+    box.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { box.classList.remove("on"); }, 2400);
+  }
+
+  /* ===== 유틸 ===== */
+  function escapeHtml(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  /* ===== 이벤트 ===== */
+  function bind() {
+    $("langs").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-lang]");
+      if (!b) return;
+      st.lang = b.getAttribute("data-lang");
+      try { localStorage.setItem("korea30.lang", st.lang); } catch (err) {}
+      renderHead(); renderQuestions(); renderList(); renderProgress(); renderCourse();
+    });
+
+    $("qgroup").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-q]");
+      if (!b) return;
+      st.sel[b.getAttribute("data-q")] = b.getAttribute("data-v");
+      renderQuestions();
+    });
+
+    $("courseBtn").addEventListener("click", buildCourse);
+
+    $("spots").addEventListener("click", function (e) {
+      var stamp = e.target.closest(".stampmark");
+      if (stamp) {
+        var own = stamp.closest("li.spot");
+        if (own) { toggleVisit(own.getAttribute("data-id")); return; }
+      }
+      var stbtn = e.target.closest("[data-stamp]");
+      if (stbtn) { toggleVisit(stbtn.getAttribute("data-stamp")); return; }
+      var main = e.target.closest(".spot-main");
+      if (main) {
+        var li = main.closest("li.spot");
+        var id = li.getAttribute("data-id");
+        var willOpen = !li.classList.contains("open");
+        st.open[id] = willOpen;
+        li.classList.toggle("open", willOpen);
+        main.setAttribute("aria-expanded", willOpen ? "true" : "false");
+        var d = li.querySelector(".s-detail");
+        if (d) d.hidden = !willOpen;
+      }
+    });
+
+    $("courseOut").addEventListener("click", function (e) {
+      var stbtn = e.target.closest("[data-stamp]");
+      if (stbtn) toggleVisit(stbtn.getAttribute("data-stamp"));
+    });
+
+    $("shareBtn").addEventListener("click", doShare);
+
+    $("resetBtn").addEventListener("click", function () {
+      if (!count()) { toast(t("resetDone")); return; }
+      if (!window.confirm(t("resetAsk"))) return;
+      st.visited = {};
+      saveVisited();
+      renderList(); renderProgress(true); renderCourse();
+      toast(t("resetDone"));
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { st.open = {}; renderList(); }
+    });
+  }
+
+  /* ===== 시작 ===== */
+  function init() {
+    st.lang = readLang();
+    st.visited = loadVisited();
+    renderHead();
+    renderQuestions();
+    renderList();
+    renderProgress(false);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { bind(); init(); });
+  } else { bind(); init(); }
+})();
+</script>
+</body>
+</html>

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070a12">
-<title>놀이 실험실 — 30초 미니게임 &amp; 생활 계산기</title>
-<meta name="description" content="설치 없이 바로 즐기는 30초 차트 생존 게임과 숨은 고정비 누수 계산기. 새 게임과 툴이 계속 추가됩니다.">
+<title>놀이 실험실 — 30초 미니게임 · 생활 계산기 · 한국 여행 도장깨기</title>
+<meta name="description" content="설치 없이 바로 즐기는 30초 차트 생존 게임, 숨은 고정비 누수 계산기, 그리고 서울·부산·전주·경주·제주 30초 도장깨기 여행 코스. 새 앱이 계속 추가됩니다.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="놀이 실험실 — 30초 미니게임 &amp; 생활 계산기">
-<meta property="og:description" content="30초 차트 생존 게임 · 숨은 고정비 누수 계산기. 설치 없이 브라우저에서 바로.">
+<meta property="og:title" content="놀이 실험실 — 30초 미니게임 · 생활 계산기 · 한국 여행 도장깨기">
+<meta property="og:description" content="30초 차트 생존 게임 · 숨은 고정비 누수 계산기 · 서울·부산·전주·경주·제주 여행 도장깨기. 설치 없이 브라우저에서 바로.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1626'/%3E%3Cpath d='M14 44l11-12 8 7 16-19' fill='none' stroke='%233ddc97' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
   :root{
@@ -132,6 +132,12 @@
   .card:hover .go .arrow{transform:translateX(3px);background:rgba(91,140,255,.28)}
   .c-game{--glow:rgba(61,220,151,.13)}
   .c-tool{--glow:rgba(15,157,118,.14)}
+  .gridlabel{
+    grid-column:1 / -1;display:flex;align-items:center;gap:9px;
+    margin-top:4px;font-size:12px;font-weight:900;letter-spacing:.06em;color:#8b98b4;
+  }
+  .gridlabel::after{content:"";flex:1;height:1px;background:var(--line)}
+  .gridlabel .flag{font-size:13px}
 
   /* coming soon */
   .card.soon{
@@ -181,7 +187,7 @@
     <span class="eyebrow">⚡ 설치 없이 바로 · 30초면 끝</span>
 
     <h1>놀이 <em>실험실</em></h1>
-    <p class="lede">잠깐의 시간에 재미를 보는 미니게임과, 생활 속 돈을 계산해 주는 툴. 브라우저에서 바로 열리고, 새 앱이 계속 이 자리에 추가됩니다.</p>
+    <p class="lede">잠깐의 시간에 재미를 보는 미니게임과, 생활 속 돈을 계산해 주는 툴, 그리고 30초면 끝나는 여행 코스까지. 브라우저에서 바로 열리고, 새 앱이 계속 이 자리에 추가됩니다.</p>
   </header>
 
   <main class="grid">
@@ -220,10 +226,97 @@
       <div class="go"><span>1년이면 얼마가 새고 있나</span><span class="arrow" aria-hidden="true">→</span></div>
     </a>
 
+    <div class="gridlabel"><span class="flag" aria-hidden="true">🇰🇷</span> 한국 여행 · 30초 도장깨기 <span class="tag" style="font-size:10.5px;padding:2px 7px">서울·부산·전주·경주·제주</span></div>
+
+    <a class="card c-city" href="seoul.html" style="--glow:rgba(217,72,47,.17)" aria-label="서울 30초 도장깨기 열기">
+      <div class="card-top">
+        <div class="icon" aria-hidden="true">🏯</div>
+        <div class="num">03</div>
+      </div>
+      <div class="card-body">
+        <h2>서울 30초 도장깨기</h2>
+        <p>경복궁·북촌·광장시장·한강 치맥까지 12곳. 세 가지만 고르면 30초 만에 서울 동선이 나옵니다.</p>
+        <div class="tags">
+          <span class="tag">12곳 체크</span>
+          <span class="tag">30초 코스</span>
+          <span class="tag">4개 국어</span>
+        </div>
+      </div>
+      <div class="go"><span>얼마나 정복했나</span><span class="arrow" aria-hidden="true">→</span></div>
+    </a>
+
+    <a class="card c-city" href="busan.html" style="--glow:rgba(26,111,208,.17)" aria-label="부산 30초 도장깨기 열기">
+      <div class="card-top">
+        <div class="icon" aria-hidden="true">🌊</div>
+        <div class="num">04</div>
+      </div>
+      <div class="card-body">
+        <h2>부산 30초 도장깨기</h2>
+        <p>광안리 야경·감천문화마을·돼지국밥까지 12곳. 30초 맞춤 코스와 도장깨기 체크리스트.</p>
+        <div class="tags">
+          <span class="tag">12곳 체크</span>
+          <span class="tag">30초 코스</span>
+          <span class="tag">4개 국어</span>
+        </div>
+      </div>
+      <div class="go"><span>바다 도시 정복하기</span><span class="arrow" aria-hidden="true">→</span></div>
+    </a>
+
+    <a class="card c-city" href="jeonju.html" style="--glow:rgba(138,90,36,.17)" aria-label="전주 30초 도장깨기 열기">
+      <div class="card-top">
+        <div class="icon" aria-hidden="true">🏮</div>
+        <div class="num">05</div>
+      </div>
+      <div class="card-body">
+        <h2>전주 30초 도장깨기</h2>
+        <p>한옥마을·비빔밥·남부시장 야시장까지 12곳. 한복 체험까지 한 번에 정리했습니다.</p>
+        <div class="tags">
+          <span class="tag">12곳 체크</span>
+          <span class="tag">30초 코스</span>
+          <span class="tag">4개 국어</span>
+        </div>
+      </div>
+      <div class="go"><span>한옥 골목 도장깨기</span><span class="arrow" aria-hidden="true">→</span></div>
+    </a>
+
+    <a class="card c-city" href="gyeongju.html" style="--glow:rgba(75,79,196,.17)" aria-label="경주 30초 도장깨기 열기">
+      <div class="card-top">
+        <div class="icon" aria-hidden="true">🌙</div>
+        <div class="num">06</div>
+      </div>
+      <div class="card-body">
+        <h2>경주 30초 도장깨기</h2>
+        <p>불국사·대릉원·동궁과 월지 야경까지 12곳. 천년 고도의 밤 동선까지 30초에.</p>
+        <div class="tags">
+          <span class="tag">12곳 체크</span>
+          <span class="tag">30초 코스</span>
+          <span class="tag">4개 국어</span>
+        </div>
+      </div>
+      <div class="go"><span>천년 고도 정복하기</span><span class="arrow" aria-hidden="true">→</span></div>
+    </a>
+
+    <a class="card c-city" href="jeju.html" style="--glow:rgba(232,115,15,.17)" aria-label="제주 30초 도장깨기 열기">
+      <div class="card-top">
+        <div class="icon" aria-hidden="true">🍊</div>
+        <div class="num">07</div>
+      </div>
+      <div class="card-body">
+        <h2>제주 30초 도장깨기</h2>
+        <p>성산일출봉·협재·올레시장까지 12곳. 렌터카 동선 짜기 전에 30초 코스부터.</p>
+        <div class="tags">
+          <span class="tag">12곳 체크</span>
+          <span class="tag">30초 코스</span>
+          <span class="tag">4개 국어</span>
+        </div>
+      </div>
+      <div class="go"><span>섬 정복률 확인하기</span><span class="arrow" aria-hidden="true">→</span></div>
+    </a>
+
     <div class="card soon" aria-hidden="true">
       <div class="icon">＋</div>
-      <h2>3호 준비 중</h2>
-      <p>다음 게임과 툴도 여기에 카드로 추가됩니다.</p>
+      <h2>다음 편 준비 중</h2>
+      <p>새 게임과 툴도 여기에 카드로 추가됩니다.</p>
     </div>
 
   </main>
