@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>후쿠오카 30초 도장깨기 & 맞춤 코스 — 하카타·텐진·야타이 12곳</title>
+<meta name="description" content="후쿠오카 여행 12곳 도장깨기. 동행·일정·취향 3가지만 고르면 30초 만에 맞춤 동선, 정복률과 칭호, 야타이·돈코츠 라멘 팁, 지도 링크.">
+<meta name="theme-color" content="#f3f9f5">
+<link rel="canonical" href="https://tica5959-usstock.github.io/StockPro/lab/fukuoka.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23fffdfa'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%231f7a5c' stroke-width='5' stroke-dasharray='7 6'/%3E%3Cpath d='M23 33l6 6 13-14' fill='none' stroke='%23e2a33c' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="후쿠오카 30초 도장깨기 & 맞춤 코스 — 하카타·텐진·야타이 12곳">
+<meta property="og:description" content="후쿠오카 여행 12곳 도장깨기. 동행·일정·취향 3가지만 고르면 30초 만에 맞춤 동선, 정복률과 칭호, 야타이·돈코츠 라멘 팁, 지도 링크.">
+<meta property="og:url" content="https://tica5959-usstock.github.io/StockPro/lab/fukuoka.html">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{
+    --accent:#1f7a5c;
+    --accent-2:#e2a33c;
+    --accent-rgb:31,122,92;
+    --accent2-rgb:226,163,60;
+    --ink:#221c17;
+    --muted:#7b7168;
+    --line:#dcebe3;
+    --card:#fffdfa;
+    --bg:#f3f9f5;
+    --soft:#eef7f2;
+    --radius:24px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(100% 42% at 50% -10%, rgba(var(--accent-rgb),.20), rgba(250,245,237,0) 70%),
+      radial-gradient(70% 32% at 105% 102%, rgba(var(--accent2-rgb),.30), rgba(250,245,237,0) 68%),
+      var(--bg);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI","Hiragino Sans","Noto Sans JP","PingFang TC","Microsoft JhengHei","Noto Sans KR","Helvetica Neue",Arial,sans-serif;
+    letter-spacing:-.012em;
+    -webkit-font-smoothing:antialiased;
+    min-height:100dvh;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
+  .wrap{max-width:880px;margin:0 auto;padding:14px 15px calc(34px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:15px}
+
+  /* ---------- top bar ---------- */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .back{
+    display:inline-flex;align-items:center;gap:7px;
+    height:34px;padding:0 12px;border-radius:999px;
+    background:rgba(255,255,255,.72);border:1px solid var(--line);
+    font-size:12.5px;font-weight:800;color:#5d534a;
+    backdrop-filter:blur(8px);
+  }
+  .back:active{transform:scale(.97)}
+  .topnote{
+    display:inline-flex;align-items:center;gap:6px;
+    height:32px;padding:0 11px;border-radius:999px;
+    background:rgba(var(--accent-rgb),.09);border:1px solid rgba(var(--accent-rgb),.22);
+    font-size:11.5px;font-weight:900;letter-spacing:.02em;color:var(--accent);
+  }
+
+  /* ---------- hero ---------- */
+  .hero{display:flex;flex-direction:column;gap:14px;padding-top:4px}
+  .hero-inner{display:grid;gap:14px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:6px;align-self:flex-start;
+    font-size:11.5px;font-weight:900;letter-spacing:.06em;
+    color:var(--accent);background:rgba(var(--accent-rgb),.11);
+    border:1px solid rgba(var(--accent-rgb),.22);
+    padding:5px 11px;border-radius:999px;
+  }
+  h1{
+    margin:9px 0 0;font-size:clamp(28px,8.2vw,44px);line-height:1.14;
+    font-weight:900;letter-spacing:-.045em;word-break:keep-all;
+  }
+  h1 em{
+    font-style:normal;
+    background:linear-gradient(100deg,var(--accent),var(--accent-2) 92%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .lede{margin:10px 0 0;font-size:14.5px;line-height:1.66;color:var(--muted);max-width:38em;word-break:keep-all}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .chips span{
+    font-size:11.5px;font-weight:800;color:#6f6459;
+    background:rgba(255,255,255,.66);border:1px solid var(--line);
+    padding:4px 9px;border-radius:999px;
+  }
+
+  /* stamp progress card */
+  .stampcard{
+    display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px;
+    padding:14px 15px;border-radius:22px;
+    background:var(--card);border:1px solid var(--line);
+    box-shadow:0 20px 44px -36px rgba(73,45,20,.6);
+  }
+  .ringbox{position:relative;width:86px;height:86px;flex:0 0 auto}
+  .ringbox svg{width:86px;height:86px;display:block;transform:rotate(-90deg)}
+  .ring-bg{fill:none;stroke:rgba(var(--accent-rgb),.13);stroke-width:9}
+  .ring-fg{fill:none;stroke:url(#gradRing);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .55s cubic-bezier(.2,.8,.2,1)}
+  .ringbox .pct{
+    position:absolute;inset:0;display:flex;align-items:baseline;justify-content:center;
+    font-size:20px;font-weight:900;letter-spacing:-.05em;font-variant-numeric:tabular-nums;
+    padding-top:31px;
+  }
+  .ringbox .pct small{font-size:10.5px;font-weight:800;margin-left:1px}
+  .stamp-meta{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .stamp-meta .kicker{font-size:10.5px;font-weight:900;letter-spacing:.1em;color:#a1968a}
+  .stamp-meta .rank{font-size:15.5px;font-weight:900;color:var(--accent);letter-spacing:-.03em}
+  .stamp-meta .cnt{font-size:12px;font-weight:700;color:var(--muted)}
+  .share{
+    grid-column:1 / -1;display:flex;align-items:center;justify-content:center;gap:7px;
+    height:40px;border-radius:13px;cursor:pointer;
+    background:rgba(var(--accent-rgb),.09);border:1px solid rgba(var(--accent-rgb),.24);
+    color:var(--accent);font-size:13px;font-weight:900;
+  }
+  .share:active{transform:scale(.985)}
+  .share svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- cards ---------- */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:17px 16px 16px;display:flex;flex-direction:column;gap:13px;
+    box-shadow:0 22px 50px -44px rgba(73,45,20,.7);
+  }
+  .card-head{display:flex;flex-direction:column;gap:5px}
+  .card-head .h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .card-head h2{margin:0;font-size:17.5px;font-weight:900;letter-spacing:-.03em}
+  .card-head .num{
+    font-size:10.5px;font-weight:900;letter-spacing:.1em;color:#b3a79a;
+  }
+  .card-head p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.55}
+
+  /* ---------- questions ---------- */
+  .qgroup{display:flex;flex-direction:column;gap:11px}
+  .q{display:flex;flex-direction:column;gap:7px}
+  .q-label{font-size:11.5px;font-weight:900;letter-spacing:.06em;color:#a1968a}
+  .opts{display:flex;flex-wrap:wrap;gap:6px}
+  .opt{
+    cursor:pointer;border:1px solid var(--line);background:#fff;
+    color:#5f554b;font-size:13.5px;font-weight:800;letter-spacing:-.02em;
+    padding:9px 13px;border-radius:999px;transition:all .14s ease;
+  }
+  .opt[aria-pressed="true"]{
+    background:rgba(var(--accent-rgb),.10);border-color:rgba(var(--accent-rgb),.55);
+    color:var(--accent);box-shadow:0 4px 12px -8px rgba(var(--accent-rgb),.9);
+  }
+  .opt:active{transform:scale(.97)}
+
+  .primary{
+    width:100%;height:53px;border:0;cursor:pointer;border-radius:16px;
+    background:linear-gradient(100deg,var(--accent) 0%,var(--accent) 58%,var(--accent-2) 100%);
+    color:#fff;font-size:16.5px;font-weight:900;letter-spacing:-.02em;
+    text-shadow:0 1px 2px rgba(60,30,10,.18);
+    box-shadow:0 16px 30px -18px rgba(var(--accent-rgb),.95);
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    transition:transform .12s ease;
+  }
+  .primary:active{transform:scale(.986)}
+  .primary .arrow{font-size:15px;opacity:.9}
+
+  /* ---------- course result ---------- */
+  .course-out{display:flex;flex-direction:column;gap:11px;border-top:1px dashed var(--line);padding-top:14px}
+  .course-out[hidden]{display:none}
+  .course-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .course-head h3{margin:0;font-size:15px;font-weight:900;letter-spacing:-.02em}
+  .course-head .cmeta{font-size:11.5px;font-weight:800;color:var(--muted)}
+  ol.course{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  li.crs{
+    display:grid;grid-template-columns:28px 1fr;gap:11px;
+    padding:12px 12px 11px;border-radius:16px;
+    background:var(--soft);border:1px solid var(--line);
+    animation:pop .28s ease both;
+  }
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .cnum{
+    width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+    background:#fff;border:1.5px solid rgba(var(--accent-rgb),.35);
+    color:var(--accent);font-size:12.5px;font-weight:900;font-variant-numeric:tabular-nums;
+  }
+  .crow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .crow b{font-size:14.5px;font-weight:900;letter-spacing:-.02em}
+  .loc{font-size:11px;font-weight:700;color:#a89b8d;letter-spacing:0}
+  .s-name .loc{margin-left:5px}
+  .slot{font-size:10.5px;font-weight:800;color:#9b8f83;display:inline-flex;align-items:center;gap:3px}
+  .slot::before{content:"";width:4px;height:4px;border-radius:50%;background:#c8bcae}
+  .ctip{margin:5px 0 8px;font-size:12.5px;line-height:1.55;color:#6c6258;word-break:keep-all}
+  .cpay{
+    display:inline-flex;align-items:center;gap:4px;margin:0 0 8px;
+    font-size:10.5px;font-weight:900;color:#7c6a55;
+    background:rgba(255,255,255,.85);border:1px dashed #e2d3bf;
+    padding:3px 8px;border-radius:8px;
+  }
+  .cact{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .maplink{
+    display:inline-flex;align-items:center;gap:4px;
+    font-size:11px;font-weight:800;color:var(--accent);
+    background:#fff;border:1px solid rgba(var(--accent-rgb),.28);
+    padding:5px 9px;border-radius:999px;
+  }
+  .stampbtn{
+    margin-left:auto;cursor:pointer;border:1px solid var(--line);background:#fff;
+    color:#7b7168;font-size:11px;font-weight:900;padding:6px 11px;border-radius:999px;
+  }
+  .stampbtn[data-on="1"]{background:rgba(var(--accent-rgb),.12);border-color:rgba(var(--accent-rgb),.4);color:var(--accent)}
+  .again{
+    align-self:flex-start;cursor:pointer;border:1px solid rgba(var(--accent-rgb),.35);
+    background:#fff;color:var(--accent);font-size:12.5px;font-weight:900;
+    padding:9px 14px;border-radius:999px;
+  }
+
+  /* ---------- checklist ---------- */
+  .progline{display:flex;align-items:center;gap:10px}
+  .bar{flex:1;height:8px;border-radius:999px;background:#efe5d8;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .45s cubic-bezier(.2,.8,.2,1)}
+  .progline .pc{font-size:11.5px;font-weight:900;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+  ul.spots{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+  li.spot{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:border-color .18s, background .18s}
+  li.spot.done{background:rgba(var(--accent-rgb),.05);border-color:rgba(var(--accent-rgb),.28)}
+  .spot-main{
+    width:100%;display:grid;grid-template-columns:26px 1fr 16px;align-items:center;gap:11px;
+    padding:11px 12px;background:transparent;border:0;cursor:pointer;text-align:left;color:inherit;
+  }
+  .stampmark{
+    width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+    border:2px dashed #d9ccbc;color:transparent;font-size:12px;font-weight:900;
+    transition:all .2s ease;background:#fff;
+  }
+  .done .stampmark{background:var(--accent);border:2px solid var(--accent);color:#fff;transform:rotate(-8deg)}
+  .s-txt{min-width:0;display:flex;flex-direction:column;gap:3px}
+  .s-name{font-size:14.5px;font-weight:900;letter-spacing:-.025em;line-height:1.3}
+  .done .s-name{color:#7d7264}
+  .s-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .badge{font-size:10px;font-weight:900;padding:2px 6px;border-radius:5px;letter-spacing:.01em}
+  .b-sight{color:#1d63b8;background:#e8f1fd}
+  .b-food{color:#b45309;background:#fdf0dc}
+  .b-exp{color:#15803d;background:#e6f6ea}
+  .s-slot{font-size:10.5px;font-weight:800;color:#a2968a}
+  .chev{position:relative;width:16px;height:16px;flex:0 0 auto}
+  .chev::before{
+    content:"";position:absolute;left:4px;top:5px;width:6px;height:6px;
+    border-right:1.8px solid #c6b9a9;border-bottom:1.8px solid #c6b9a9;
+    transform:rotate(45deg);transition:transform .2s ease, top .2s ease;
+  }
+  .spot.open .chev::before{transform:rotate(-135deg);top:8px}
+  .s-detail{padding:0 12px 12px 49px;display:flex;flex-direction:column;gap:9px}
+  .s-detail[hidden]{display:none}
+  .s-tip{margin:0;font-size:12.5px;line-height:1.6;color:#665c52;word-break:keep-all}
+  .s-tip b{color:var(--accent);font-size:10.5px;letter-spacing:.08em;margin-right:4px}
+  .s-pay{
+    margin:0;display:inline-flex;align-items:flex-start;gap:5px;
+    font-size:11.5px;line-height:1.5;font-weight:800;color:#7c6a55;
+    background:rgba(255,255,255,.9);border:1px dashed #e2d3bf;
+    padding:6px 9px;border-radius:10px;align-self:flex-start;
+  }
+  .maps{display:flex;gap:7px;flex-wrap:wrap}
+  .tools{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:2px}
+  .reset{border:0;background:transparent;color:#a89b8d;font-size:11.5px;font-weight:800;cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+  .done-banner{
+    display:none;align-items:center;gap:8px;
+    padding:11px 13px;border-radius:13px;
+    background:linear-gradient(100deg,rgba(var(--accent-rgb),.14),rgba(var(--accent2-rgb),.22));
+    border:1px solid rgba(var(--accent-rgb),.3);
+    font-size:12.5px;font-weight:900;color:var(--accent);
+  }
+  .done-banner.on{display:flex}
+
+  /* ---------- payment / transit card ---------- */
+  ul.paylist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  li.payitem{
+    display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;
+    padding:11px 12px;border-radius:15px;
+    background:var(--soft);border:1px solid var(--line);
+  }
+  li.payitem .ic{font-size:14px;line-height:1.5;text-align:center}
+  li.payitem b{display:block;font-size:13px;font-weight:900;letter-spacing:-.02em;margin-bottom:2px}
+  li.payitem span{font-size:12.5px;line-height:1.6;color:#665c52;word-break:keep-all}
+
+  /* ---------- affiliate ---------- */
+  .aff{
+    border:1px dashed #ddd0bf;border-radius:20px;background:rgba(255,255,255,.5);
+    padding:14px 15px;display:flex;flex-direction:column;gap:5px;
+  }
+  .aff .eyebrow2{font-size:9.5px;font-weight:900;letter-spacing:.14em;color:#b3a595}
+  .aff b{font-size:13.5px;font-weight:900;color:#6a5f53}
+  .aff p{margin:0;font-size:11.5px;color:#9c9083;line-height:1.5}
+
+  /* ---------- footer nav ---------- */
+  .citynav{display:flex;flex-direction:column;gap:9px;padding-top:4px}
+  .citynav .lab{font-size:10.5px;font-weight:900;letter-spacing:.1em;color:#a89b8d}
+  .citynav .row{display:flex;gap:7px;flex-wrap:wrap}
+  .citylink{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:12.5px;font-weight:800;color:#5f554b;
+    background:rgba(255,255,255,.7);border:1px solid var(--line);
+    padding:7px 11px;border-radius:999px;
+  }
+  .citylink.here{background:rgba(var(--accent-rgb),.11);border-color:rgba(var(--accent-rgb),.35);color:var(--accent)}
+  footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;color:#a2968a}
+  footer b{color:#7d7166;font-weight:900;letter-spacing:.06em}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);
+    max-width:88vw;padding:11px 16px;border-radius:999px;
+    background:#2b231d;color:#fff;font-size:12.5px;font-weight:800;text-align:center;
+    opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;
+    box-shadow:0 14px 30px -12px rgba(0,0,0,.55);z-index:50;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (min-width:760px){
+    .wrap{padding:22px 20px 46px;gap:17px}
+    .hero-inner{grid-template-columns:1.45fr .95fr;align-items:end;gap:20px}
+    .stampcard{grid-template-columns:auto 1fr;padding:16px 17px}
+    .card{padding:20px 19px 18px}
+    .course-head h3{font-size:16px}
+    li.crs{padding:13px 14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="back" href="./index.html"><span aria-hidden="true">←</span> 놀이 실험실</a>
+    <span class="topnote">🌏 해외 인기 도시</span>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow" id="eyebrow">30초 플레이 · 10</span>
+        <h1 id="h1">후쿠오카 30초 도장깨기</h1>
+        <p class="lede" id="lede">하카타 라멘 한 그릇부터 나카스 야타이까지 12곳. 30초면 후쿠오카 동선이 나오고, 다녀온 곳은 도장으로 남습니다.</p>
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <div class="stampcard">
+        <div class="ringbox">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <linearGradient id="gradRing" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#1f7a5c"/>
+                <stop offset="1" stop-color="#e2a33c"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring-bg" cx="50" cy="50" r="41"/>
+            <circle class="ring-fg" id="ringFg" cx="50" cy="50" r="41" stroke-dasharray="257.6" stroke-dashoffset="257.6"/>
+          </svg>
+          <div class="pct"><span id="pctNum">0</span><small>%</small></div>
+        </div>
+        <div class="stamp-meta">
+          <span class="kicker" id="ringKicker">정복률</span>
+          <span class="rank" id="rankTxt">여행 입문자</span>
+          <span class="cnt" id="cntTxt">12곳 중 0곳 완주</span>
+        </div>
+        <button class="share" id="shareBtn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M5 15v4a1 1 0 001 1h12a1 1 0 001-1v-4"/></svg>
+          <span id="shareLab">내 정복률 공유</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="card" id="courseCard">
+    <div class="card-head">
+      <div class="h"><span class="num">A</span><h2 id="qTitle">30초 맞춤 코스</h2></div>
+      <p id="qSub">세 가지만 고르면 이 도시에 맞는 동선이 바로 나옵니다.</p>
+    </div>
+    <div class="qgroup" id="qgroup"></div>
+    <button class="primary" id="courseBtn" type="button">
+      <span id="courseBtnLab">30초 코스 뽑기</span><span class="arrow" aria-hidden="true">→</span>
+    </button>
+    <div class="course-out" id="courseOut" hidden></div>
+  </section>
+
+  <section class="card" id="listCard">
+    <div class="card-head">
+      <div class="h"><span class="num">B</span><h2 id="listTitle">도장깨기 체크리스트</h2></div>
+      <p id="listSub">12곳 · 탭하면 방문 팁과 지도 링크가 펼쳐집니다.</p>
+    </div>
+    <div class="progline">
+      <div class="bar"><i id="barFill"></i></div>
+      <span class="pc" id="progTxt">0 / 12</span>
+    </div>
+    <div class="done-banner" id="doneBanner"></div>
+    <ul class="spots" id="spots"></ul>
+    <div class="tools">
+      <span></span>
+      <button class="reset" id="resetBtn" type="button">기록 지우기</button>
+    </div>
+  </section>
+
+  <section class="card" id="payCard">
+    <div class="card-head">
+      <div class="h"><span class="num">C</span><h2 id="payTitle">현지 결제·교통</h2></div>
+      <p id="paySub">이 도시에서 돈 내고 움직이는 방법만 짧게 정리했습니다.</p>
+    </div>
+    <ul class="paylist" id="payList"></ul>
+  </section>
+
+  <!-- AD: 제휴 슬롯 (항공·패스·eSIM) -->
+  <div class="aff">
+    <span class="eyebrow2">PARTNER</span>
+    <b id="affTitle">규슈 패스 · eSIM</b>
+    <p id="affDesc">유후인·벳푸 기차 패스와 규슈 eSIM을 이 자리에 제휴로 넣을 수 있어요.</p>
+  </div>
+
+  <nav class="citynav" aria-label="Cities">
+    <span class="lab" id="otherLab">다른 해외 도시</span>
+    <div class="row" id="cityRow"></div>
+  </nav>
+
+  <footer>
+    <div><b>PLAY LAB</b> · 30초 플레이 10</div>
+    <div id="footNote">설치·로그인 없이 · 모바일 우선</div>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ===== 도시 데이터 (빌드 시 주입) ===== */
+  var CITY = {"slug":"fukuoka","num":"10","emoji":"🍜","name":"후쿠오카","local":"博多 / Fukuoka","lede":"하카타 라멘 한 그릇부터 나카스 야타이까지 12곳. 30초면 후쿠오카 동선이 나오고, 다녀온 곳은 도장으로 남습니다.","payTag":"💳 하야카켄·IC","cjk":false,"pay":[{"ic":"🚇","t":"지하철·IC 카드","d":"하카타→텐진이 5분, 공항→하카타가 5분입니다. 스이카·하야카켄 모두 사용할 수 있어요."},{"ic":"🎫","t":"시내 1일권","d":"지하철 1일권이 620엔 안팎. 시내 이동이 많으면 이득이고 버스는 별도입니다."},{"ic":"💴","t":"야타이는 현금","d":"포장마차는 현금이 기본입니다. 1인 2,000~3,000엔 예산, 1음료+1안주가 관례예요."},{"ic":"🍜","t":"라멘 예절","d":"하카타 라멘은 면 리필(카에다마)이 문화입니다. 국물을 다 마시지 않아도 됩니다."}],"spots":[{"id":"hakatastation","cat":"sight","slot":"am","tags":["shop","food","walk","local"],"map":"博多駅 福岡","name":"하카타역","local":"博多駅","pay":"카드·IC OK","tip":"신칸센·지하철·버스가 한 건물에서 갈아타집니다. 아뮤플라자와 하카타시티에서 명란 기념품을 마지막 날 한 번에 사기 좋아요."},{"id":"tenjin","cat":"food","slot":"pm","tags":["shop","food","local","night"],"map":"天神地下街 福岡","name":"텐진 지하상가","local":"天神地下街","pay":"카드·IC OK","tip":"비 오는 날 그대로 쓸 수 있는 지하 상가. 이와타야 백화점과 다이묘 골목의 카페·옷가게로 이어집니다."},{"id":"yatai","cat":"food","slot":"night","tags":["food","night","local","romantic"],"map":"中洲屋台 福岡","name":"나카스 포장마차(야타이)","local":"中洲屋台","pay":"현금","tip":"6시 이후 하카타강변에 하나둘 문을 엽니다. 자리값은 없고 1음료+1안주가 관례. 라멘 반 그릇(한뗀) 문화도 있어요."},{"id":"ohori","cat":"sight","slot":"am","tags":["nature","walk","photo","family"],"map":"大濠公園 福岡","name":"오호리공원","local":"大濠公園","pay":"무료","tip":"호수 한 바퀴가 2km, 산책과 조깅에 좋습니다. 벚꽃 시즌엔 하나미 자리가 일찍 차요. 옆 후쿠오카성 터도 함께 둘러보세요."},{"id":"momochi","cat":"sight","slot":"sunset","tags":["photo","beach","romantic","family"],"map":"ももち浜 福岡タワー 福岡","name":"모모치 해변·후쿠오카타워","local":"ももち浜・福岡タワー","pay":"카드·IC OK","tip":"해변 모래사장에서 타워를 올려다보는 각도가 사진 명소. 노을 시간에 맞추고, 옆 팀랩 포레스트는 예약제입니다."},{"id":"canalcity","cat":"sight","slot":"pm","tags":["shop","family","photo"],"map":"キャナルシティ博多 福岡","name":"캐널시티 하카타","local":"キャナルシティ博多","pay":"카드·IC OK","tip":"분수 쇼 시간을 먼저 확인하고 동선을 잡으세요. 라멘 스타디움에 전국 라멘집이 모여 있습니다."},{"id":"dazaifu","cat":"sight","slot":"am","tags":["history","tradition","photo","walk"],"map":"太宰府天満宮 福岡","name":"다자이후 텐만구","local":"太宰府天満宮","pay":"현금·IC · 참배 무료","tip":"지쿠젠다자이후역에서 도보 5분. 참배 후 우메가에모치(매화 모양 떡)와 이토이아 식당의 스타벅스가 유명합니다."},{"id":"motsunabe","cat":"food","slot":"night","tags":["food","local","night"],"map":"もつ鍋 博多 福岡","name":"모츠나베","local":"もつ鍋","pay":"카드 OK","tip":"곱창 전골. 2인부터 주문하는 집이 많고, 마무리는 짬뽕면이나 잡죽으로. 하카타·텐진 골목에 노포가 많아요."},{"id":"ramen","cat":"food","slot":"night","tags":["food","local","night"],"map":"博多豚骨ラーメン 福岡","name":"하카타 돈코츠 라멘","local":"博多豚骨ラーメン","pay":"현금·식권기","tip":"이치란·신신·잇푸도 모두 하카타 발. 식권기를 먼저 사는 집이 많고, 면 리필은 현금으로 말합니다."},{"id":"mentaiko","cat":"food","slot":"am","tags":["food","local"],"map":"明太子 博多 福岡","name":"명란덮밥","local":"明太子","pay":"카드·IC OK","tip":"아침 명란덮밥 정식이 후쿠오카식 아침. 하카타역 이치반가이와 텐진 지하에 전문점이 모여 있습니다."},{"id":"yufuin","cat":"sight","slot":"pm","tags":["nature","romantic","walk","cafe"],"map":"由布院 大分","name":"유후인 근교","local":"由布院","pay":"카드·IC OK","tip":"특급 유후로 약 2시간 10분. 유노쓰보 가로수길과 기린호수, 유후인노모리까지 반나절 코스. 기차는 지정석 예약이 안전합니다."},{"id":"lalaport","cat":"sight","slot":"pm","tags":["family","shop","photo"],"map":"ららぽーと福岡 福岡","name":"라라포트 후쿠오카","local":"ららぽーと福岡","pay":"카드·IC OK","tip":"1:1 건담 입상이 무료 볼거리. 하카타역에서 버스 15분, 비 오는 날 가족 동선으로 좋습니다."}]};
+
+  var CITIES = [
+    { slug: "tokyo",    emoji: "🗼", ko: "도쿄" },
+    { slug: "osaka",    emoji: "🐙", ko: "오사카" },
+    { slug: "fukuoka",  emoji: "🍜", ko: "후쿠오카" },
+    { slug: "shanghai", emoji: "🏙", ko: "상하이" },
+    { slug: "qingdao",  emoji: "🍺", ko: "칭다오" },
+    { slug: "taipei",   emoji: "🧋", ko: "타이베이" },
+    { slug: "hongkong", emoji: "🌃", ko: "홍콩" }
+  ];
+
+  /* ===== 문구 ===== */
+  var S = {
+    kicker:    "정복률",
+    rank1:     "여행 입문자",
+    rank2:     "골목 탐험가",
+    rank3:     "로컬 마스터",
+    rank4:     "도시 정복자",
+    cnt:       "12곳 중 {n}곳 완주",
+    eyebrow:   "30초 플레이 · {n}",
+    heroTail:  "30초 도장깨기",
+    qTitle:    "30초 맞춤 코스",
+    qSub:      "세 가지만 고르면 이 도시에 맞는 동선이 바로 나옵니다.",
+    qWho:      "누구와 함께?",
+    whoSolo:   "혼자",
+    whoCouple: "연인·친구",
+    whoFamily: "가족",
+    qWhen:     "얼마나 머물러?",
+    whenHalf:  "반나절",
+    whenDay:   "하루",
+    whenTwo:   "1박 2일",
+    qTaste:    "취향은?",
+    tFood:     "맛집",
+    tPhoto:    "사진·야경",
+    tHeritage: "전통·역사",
+    tLocal:    "로컬 체험",
+    btnCourse: "30초 코스 뽑기",
+    btnAgain:  "다시 뽑기",
+    courseH:   "추천 코스",
+    courseMeta:"{n}곳 · {d}",
+    dHalf:     "약 4시간",
+    dDay:      "약 8시간",
+    dTwo:      "1박 2일",
+    courseHint:"시간대 순서로 묶었습니다. 도장을 찍으면 체크리스트에도 저장됩니다.",
+    listTitle: "도장깨기 체크리스트",
+    listSub:   "12곳 · 탭하면 방문 팁과 지도 링크가 펼쳐집니다.",
+    tip:       "TIP",
+    gmap:      "구글맵",
+    amap:      "고덕지도",
+    apple:     "애플지도",
+    stamp:     "도장 찍기",
+    stamped:   "✓ 찍음",
+    share:     "내 정복률 공유",
+    copied:    "공유 문구를 복사했어요",
+    copyFail:  "복사가 안 되면 주소창 링크를 복사해 주세요",
+    reset:     "기록 지우기",
+    resetAsk:  "이 도시의 도장을 모두 지울까요?",
+    resetDone: "도장을 모두 지웠습니다",
+    allDone:   "🎉 도시 정복 완료! 12곳을 모두 밟았습니다.",
+    payTitle:  "현지 결제·교통",
+    paySub:    "이 도시에서 돈 내고 움직이는 방법만 짧게 정리했습니다.",
+    other:     "다른 해외 도시",
+    foot:      "설치·로그인 없이 · 모바일 우선",
+    catSight:  "명소",
+    catFood:   "맛집",
+    catExp:    "체험",
+    slotAm:    "오전",
+    slotPm:    "오후",
+    slotSunset:"노을",
+    slotNight: "밤",
+    slotFlex:  "언제든"
+  };
+
+  /* ===== 상태 ===== */
+  var st = {
+    sel: { who: "couple", when: "day", taste: "food" },
+    visited: {},
+    open: {},
+    course: null,
+    seed: 1
+  };
+
+  function $(id) { return document.getElementById(id); }
+
+  /* ===== 저장 ===== */
+  function storeKey() { return "global30.v1." + CITY.slug; }
+
+  function loadVisited() {
+    try {
+      var raw = localStorage.getItem(storeKey());
+      if (!raw) return {};
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== "object") return {};
+      var out = {};
+      CITY.spots.forEach(function (s) { if (o[s.id]) out[s.id] = true; });
+      return out;
+    } catch (e) { return {}; }
+  }
+
+  function saveVisited() {
+    try { localStorage.setItem(storeKey(), JSON.stringify(st.visited)); } catch (e) {}
+  }
+
+  function count() { return Object.keys(st.visited).length; }
+  function pct() { return Math.round(count() / CITY.spots.length * 100); }
+
+  function rankKey() {
+    var p = pct();
+    if (p <= 25) return "rank1";
+    if (p <= 50) return "rank2";
+    if (p <= 80) return "rank3";
+    return "rank4";
+  }
+
+  /* ===== 헤더 ===== */
+  function renderHead() {
+    $("eyebrow").textContent = CITY.emoji + " " + S.eyebrow.replace("{n}", CITY.num) + " · " + CITY.local;
+    $("h1").innerHTML = escapeHtml(CITY.name) + " <em>" + escapeHtml(S.heroTail) + "</em>";
+    $("lede").textContent = CITY.lede;
+
+    $("chips").innerHTML = ["⏱ 30초 코스", CITY.payTag, "💾 자동 저장"].map(function (c) {
+      return "<span>" + escapeHtml(c) + "</span>";
+    }).join("");
+
+    $("ringKicker").textContent = S.kicker;
+    $("shareLab").textContent = S.share;
+    $("qTitle").textContent = S.qTitle;
+    $("qSub").textContent = S.qSub;
+    $("listTitle").textContent = S.listTitle;
+    $("listSub").textContent = S.listSub;
+    $("payTitle").textContent = S.payTitle;
+    $("paySub").textContent = S.paySub;
+    $("otherLab").textContent = S.other;
+    $("footNote").textContent = S.foot;
+    $("resetBtn").textContent = S.reset;
+    $("doneBanner").textContent = S.allDone;
+    $("courseBtnLab").textContent = S.btnCourse;
+    renderCityNav();
+    renderPay();
+  }
+
+  function renderCityNav() {
+    $("cityRow").innerHTML = CITIES.map(function (c) {
+      var here = c.slug === CITY.slug;
+      return '<a class="citylink' + (here ? " here" : "") + '" href="./' + c.slug + '.html"' +
+        (here ? ' aria-current="page"' : "") + '><span aria-hidden="true">' + c.emoji + "</span> " +
+        escapeHtml(c.ko) + "</a>";
+    }).join("");
+  }
+
+  function renderPay() {
+    $("payList").innerHTML = CITY.pay.map(function (p) {
+      return '<li class="payitem"><span class="ic" aria-hidden="true">' + p.ic + "</span><div><b>" +
+        escapeHtml(p.t) + "</b><span>" + escapeHtml(p.d) + "</span></div></li>";
+    }).join("");
+  }
+
+  /* ===== 진행률 ===== */
+  function renderProgress() {
+    var n = count(), total = CITY.spots.length, p = Math.round(n / total * 100);
+    var C = 2 * Math.PI * 41;
+    $("ringFg").style.strokeDashoffset = String(C * (1 - p / 100));
+    $("pctNum").textContent = String(p);
+    $("rankTxt").textContent = S[rankKey()];
+    $("cntTxt").textContent = S.cnt.replace("{n}", String(n));
+    $("barFill").style.width = p + "%";
+    $("progTxt").textContent = n + " / " + total;
+    $("doneBanner").classList.toggle("on", n === total);
+  }
+
+  /* ===== 질문 ===== */
+  var QUESTIONS = [
+    { key: "who", label: "qWho", opts: [["whoSolo", "solo"], ["whoCouple", "couple"], ["whoFamily", "family"]] },
+    { key: "when", label: "qWhen", opts: [["whenHalf", "half"], ["whenDay", "day"], ["whenTwo", "two"]] },
+    { key: "taste", label: "qTaste", opts: [["tFood", "food"], ["tPhoto", "photo"], ["tHeritage", "heritage"], ["tLocal", "local"]] }
+  ];
+
+  function renderQuestions() {
+    $("qgroup").innerHTML = QUESTIONS.map(function (q) {
+      var opts = q.opts.map(function (o) {
+        var on = st.sel[q.key] === o[1];
+        return '<button type="button" class="opt" data-q="' + q.key + '" data-v="' + o[1] + '" aria-pressed="' + on + '">' + escapeHtml(S[o[0]]) + "</button>";
+      }).join("");
+      return '<div class="q"><span class="q-label">' + escapeHtml(S[q.label]) + '</span><div class="opts">' + opts + "</div></div>";
+    }).join("");
+  }
+
+  /* ===== 코스 생성 ===== */
+  function hash(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return ((h >>> 0) % 1000) / 1000;
+  }
+  function hasTag(s, tag) { return s.tags.indexOf(tag) >= 0; }
+
+  function scoreSpot(s) {
+    var sc = 0, sel = st.sel;
+    if (sel.taste === "food") {
+      if (s.cat === "food") sc += 3.2;
+      if (hasTag(s, "market")) sc += 1.0;
+      if (hasTag(s, "cafe")) sc += 0.4;
+    } else if (sel.taste === "photo") {
+      if (hasTag(s, "photo")) sc += 2.4;
+      if (hasTag(s, "night")) sc += 1.1;
+      if (hasTag(s, "nature")) sc += 0.4;
+    } else if (sel.taste === "heritage") {
+      if (hasTag(s, "history")) sc += 2.6;
+      if (hasTag(s, "tradition")) sc += 2.0;
+    } else {
+      if (hasTag(s, "local")) sc += 2.4;
+      if (hasTag(s, "market")) sc += 1.4;
+      if (hasTag(s, "cafe")) sc += 0.9;
+      if (s.cat === "exp") sc += 0.9;
+    }
+    if (sel.who === "family") {
+      if (hasTag(s, "family")) sc += 1.4;
+      if (hasTag(s, "hike")) sc += 0.4;
+      if (s.slot === "night") sc -= 0.7;
+    } else if (sel.who === "couple") {
+      if (hasTag(s, "romantic")) sc += 1.3;
+      if (hasTag(s, "photo")) sc += 0.9;
+      if (s.slot === "night" || s.slot === "sunset") sc += 0.5;
+    } else {
+      if (hasTag(s, "local")) sc += 1.1;
+      if (hasTag(s, "cafe")) sc += 1.0;
+      if (hasTag(s, "hike")) sc += 0.6;
+      if (hasTag(s, "family")) sc -= 0.6;
+    }
+    if (sel.when === "half") {
+      if (s.slot === "am" || s.slot === "pm") sc += 1.1;
+      if (s.slot === "night") sc -= 0.6;
+      if (hasTag(s, "hike")) sc -= 1.2;
+      if (hasTag(s, "nature")) sc -= 0.3;
+    } else if (sel.when === "day") {
+      sc += 0.5;
+    } else {
+      if (hasTag(s, "nature")) sc += 1.1;
+      if (hasTag(s, "hike")) sc += 0.8;
+      if (s.slot === "sunset" || s.slot === "night") sc += 0.4;
+    }
+    sc += hash(st.seed + ":" + s.id) * 1.7;
+    return sc;
+  }
+
+  function buildCourse() {
+    st.seed = (st.seed + 17) % 9973;
+    var want = st.sel.when === "half" ? 4 : st.sel.when === "day" ? 5 : 6;
+    var pool = CITY.spots.map(function (s) { return { s: s, sc: scoreSpot(s) }; });
+    pool.sort(function (a, b) { return b.sc - a.sc; });
+
+    var chosen = pool.slice(0, want).map(function (x) { return x.s; });
+
+    function swapIn(pred, keep) {
+      if (chosen.some(pred)) return;
+      var cand = pool.filter(function (x) { return pred(x.s) && chosen.indexOf(x.s) < 0; })[0];
+      if (!cand) return;
+      var idx = -1, worst = Infinity;
+      chosen.forEach(function (c, i) {
+        if (keep && keep(c)) return;
+        var sc = scoreSpot(c);
+        if (sc < worst) { worst = sc; idx = i; }
+      });
+      if (idx >= 0) chosen[idx] = cand.s;
+    }
+
+    swapIn(function (s) { return s.cat === "food"; }, function (s) { return s.cat === "food"; });
+    if (st.sel.taste === "local" || st.sel.who === "family") {
+      swapIn(function (s) { return s.cat === "exp"; }, null);
+    }
+    if (st.sel.when === "two") {
+      swapIn(function (s) { return hasTag(s, "nature") || hasTag(s, "hike"); }, null);
+    }
+
+    var order = { am: 0, pm: 1, sunset: 2, flex: 1.5, night: 3 };
+    function slotOrder(k) { return Object.prototype.hasOwnProperty.call(order, k) ? order[k] : 1.5; }
+    chosen.sort(function (a, b) { return slotOrder(a.slot) - slotOrder(b.slot); });
+    st.course = chosen.map(function (s) { return s.id; });
+    renderCourse();
+  }
+
+  function slotLabel(slot) {
+    var map = { am: "slotAm", pm: "slotPm", sunset: "slotSunset", night: "slotNight", flex: "slotFlex" };
+    return S[map[slot] || "slotFlex"];
+  }
+  function catLabel(cat) {
+    return cat === "food" ? S.catFood : cat === "exp" ? S.catExp : S.catSight;
+  }
+  function catClass(cat) {
+    return cat === "food" ? "b-food" : cat === "exp" ? "b-exp" : "b-sight";
+  }
+  function nameHtml(s) {
+    return escapeHtml(s.name) + (s.local ? ' <span class="loc">' + escapeHtml(s.local) + "</span>" : "");
+  }
+  function mapLinks(s) {
+    var q = encodeURIComponent(s.map || s.name);
+    var out = '<a class="maplink" href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener noreferrer">' + S.gmap + "</a>";
+    if (CITY.cjk) {
+      out += '<a class="maplink" href="https://www.amap.com/search?query=' + q + '" target="_blank" rel="noopener noreferrer">' + S.amap + "</a>";
+    }
+    out += '<a class="maplink" href="https://maps.apple.com/?q=' + q + '" target="_blank" rel="noopener noreferrer">' + S.apple + "</a>";
+    return out;
+  }
+
+  function spotById(id) {
+    for (var i = 0; i < CITY.spots.length; i++) if (CITY.spots[i].id === id) return CITY.spots[i];
+    return null;
+  }
+
+  function renderCourse() {
+    var out = $("courseOut");
+    if (!st.course) { out.hidden = true; out.innerHTML = ""; return; }
+    var dur = st.sel.when === "half" ? S.dHalf : st.sel.when === "day" ? S.dDay : S.dTwo;
+    var items = st.course.map(function (id, i) {
+      var s = spotById(id);
+      if (!s) return "";
+      var on = st.visited[s.id];
+      return '<li class="crs" data-cat="' + s.cat + '" style="animation-delay:' + (i * 45) + 'ms">' +
+        '<span class="cnum">' + (i + 1) + "</span>" +
+        '<div><div class="crow"><b>' + nameHtml(s) + "</b>" +
+        '<span class="badge ' + catClass(s.cat) + '">' + catLabel(s.cat) + "</span>" +
+        '<span class="slot">' + slotLabel(s.slot) + "</span></div>" +
+        '<p class="ctip">' + escapeHtml(s.tip) + "</p>" +
+        '<span class="cpay">💳 ' + escapeHtml(s.pay) + "</span>" +
+        '<div class="cact">' + mapLinks(s) +
+        '<button type="button" class="stampbtn" data-stamp="' + s.id + '" data-on="' + (on ? "1" : "0") + '">' +
+        (on ? S.stamped : S.stamp) + "</button></div></div></li>";
+    }).join("");
+
+    out.innerHTML =
+      '<div class="course-head"><h3>' + S.courseH + "</h3>" +
+      '<span class="cmeta">' + S.courseMeta.replace("{n}", String(st.course.length)).replace("{d}", dur) + "</span></div>" +
+      '<ol class="course">' + items + "</ol>" +
+      '<p class="s-tip" style="margin:0">' + S.courseHint + "</p>" +
+      '<button type="button" class="again" id="againBtn">↻ ' + S.btnAgain + "</button>";
+    out.hidden = false;
+    $("againBtn").addEventListener("click", function () { buildCourse(); });
+  }
+
+  /* ===== 체크리스트 ===== */
+  function renderList() {
+    $("spots").innerHTML = CITY.spots.map(function (s) {
+      var done = !!st.visited[s.id];
+      var open = !!st.open[s.id];
+      return '<li class="spot' + (done ? " done" : "") + (open ? " open" : "") + '" data-id="' + s.id + '" data-cat="' + s.cat + '">' +
+        '<button type="button" class="spot-main" aria-expanded="' + (open ? "true" : "false") + '" aria-label="' + escapeHtml(s.name) + '">' +
+        '<span class="stampmark" aria-hidden="true">✓</span>' +
+        '<span class="s-txt"><span class="s-name">' + nameHtml(s) + "</span>" +
+        '<span class="s-meta"><span class="badge ' + catClass(s.cat) + '">' + catLabel(s.cat) + "</span>" +
+        '<span class="s-slot">' + slotLabel(s.slot) + "</span></span></span>" +
+        '<span class="chev" aria-hidden="true">▾</span></button>' +
+        '<div class="s-detail"' + (open ? "" : " hidden") + ">" +
+        '<p class="s-tip"><b>' + S.tip + "</b> " + escapeHtml(s.tip) + "</p>" +
+        '<p class="s-pay">💳 ' + escapeHtml(s.pay) + "</p>" +
+        '<div class="maps">' + mapLinks(s) + "</div></div></li>";
+    }).join("");
+  }
+
+  function toggleVisit(id) {
+    if (st.visited[id]) delete st.visited[id]; else st.visited[id] = true;
+    saveVisited();
+    var li = document.querySelector('li.spot[data-id="' + id + '"]');
+    if (li) li.classList.toggle("done", !!st.visited[id]);
+    renderProgress();
+    var btn = document.querySelector('.stampbtn[data-stamp="' + id + '"]');
+    if (btn) {
+      var on = !!st.visited[id];
+      btn.setAttribute("data-on", on ? "1" : "0");
+      btn.textContent = on ? S.stamped : S.stamp;
+    }
+    if (count() === CITY.spots.length) toast(S.allDone);
+  }
+
+  /* ===== 공유 ===== */
+  function shareUrl() {
+    if (!/^https?:/.test(location.protocol)) return "";
+    return location.origin + location.pathname + "?city=" + CITY.slug;
+  }
+
+  function shareText() {
+    var txt = "{city} 정복률 {p}% · {rank}\n12곳 중 {n}곳 완주! 나도 도전해 보기 👉 {url}"
+      .replace("{city}", CITY.name)
+      .replace("{p}", String(pct()))
+      .replace("{rank}", S[rankKey()])
+      .replace("{n}", String(count()))
+      .replace("{url}", shareUrl());
+    return txt.replace(/\n?👉\s*$/, "").trim();
+  }
+
+  function doShare() {
+    var text = shareText();
+    if (navigator.share && /^https?:/.test(location.protocol)) {
+      navigator.share({ title: document.title, text: text }).catch(function () {});
+      return;
+    }
+    copyText(text).then(function (ok) { toast(ok ? S.copied : S.copyFail); });
+  }
+
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { resolve(true); }, function () { resolve(fallbackCopy(text)); });
+          return;
+        }
+      } catch (e) {}
+      resolve(fallbackCopy(text));
+    });
+  }
+
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var box = $("toast");
+    box.textContent = msg;
+    box.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { box.classList.remove("on"); }, 2400);
+  }
+
+  /* ===== 유틸 ===== */
+  function escapeHtml(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  /* ===== 이벤트 ===== */
+  function bind() {
+    $("qgroup").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-q]");
+      if (!b) return;
+      st.sel[b.getAttribute("data-q")] = b.getAttribute("data-v");
+      renderQuestions();
+    });
+
+    $("courseBtn").addEventListener("click", buildCourse);
+
+    $("spots").addEventListener("click", function (e) {
+      var stamp = e.target.closest(".stampmark");
+      if (stamp) {
+        var own = stamp.closest("li.spot");
+        if (own) { toggleVisit(own.getAttribute("data-id")); return; }
+      }
+      var main = e.target.closest(".spot-main");
+      if (main) {
+        var li = main.closest("li.spot");
+        var id = li.getAttribute("data-id");
+        var willOpen = !li.classList.contains("open");
+        st.open[id] = willOpen;
+        li.classList.toggle("open", willOpen);
+        main.setAttribute("aria-expanded", willOpen ? "true" : "false");
+        var d = li.querySelector(".s-detail");
+        if (d) d.hidden = !willOpen;
+      }
+    });
+
+    $("courseOut").addEventListener("click", function (e) {
+      var stbtn = e.target.closest("[data-stamp]");
+      if (stbtn) toggleVisit(stbtn.getAttribute("data-stamp"));
+    });
+
+    $("shareBtn").addEventListener("click", doShare);
+
+    $("resetBtn").addEventListener("click", function () {
+      if (!count()) { toast(S.resetDone); return; }
+      if (!window.confirm(S.resetAsk)) return;
+      st.visited = {};
+      saveVisited();
+      renderList(); renderProgress(); renderCourse();
+      toast(S.resetDone);
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { st.open = {}; renderList(); }
+    });
+  }
+
+  /* ===== 시작 ===== */
+  function init() {
+    st.visited = loadVisited();
+    renderHead();
+    renderQuestions();
+    renderList();
+    renderProgress();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { bind(); init(); });
+  } else { bind(); init(); }
+})();
+</script>
+</body>
+</html>
