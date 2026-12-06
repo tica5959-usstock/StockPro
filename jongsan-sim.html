@@ -22,6 +22,22 @@
   .chartbar .zbtn{padding:4px 10px;font-size:12px;border-radius:7px}
   .chartbar .zbars{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums;min-width:44px;text-align:right}
   .chartbar .zhint{font-size:11px;color:#5f6b7c;margin-left:auto}
+  .chartbar .pickbtn{background:#1d2534}
+  .chartbar .pickbtn.on{background:#3b2f0d;border-color:#8a6d1e;color:#ffd979}
+  .detailbar{border:1px solid var(--line);border-radius:9px;background:#111620;padding:8px 10px;margin:0 0 8px;font-size:12px}
+  .detailbar.empty{color:#5f6b7c;display:flex;align-items:center;min-height:36px;line-height:1.45}
+  .db-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .db-date{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+  .db-pct{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+  .db-sp{flex:1}
+  .db-start{background:#1f6feb;border-color:#1f6feb;padding:4px 10px;font-size:12px;font-weight:700;border-radius:7px;white-space:nowrap}
+  .db-start:hover{background:#2b7bf5}
+  .db-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 10px;margin-top:6px;color:#a9b3c2;font-size:12px}
+  .db-grid span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .db-grid b{color:var(--txt);font-weight:600;font-variant-numeric:tabular-nums}
+  @media(min-width:900px){.db-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(10px);background:#20283a;border:1px solid #3a4557;color:var(--txt);font-size:12px;padding:8px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:300;max-width:88vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   .bsbtn{background:#2a2113;border:1px solid #7a6220;color:#f5d78e;border-radius:7px;padding:3px 9px;font-size:11px;font-weight:600;cursor:pointer;margin-left:6px;vertical-align:1px}
   .bsbtn:hover{border-color:#a8862e}
   body.bsopen{overflow:hidden}
@@ -63,32 +79,32 @@
   <h1>종산TV 실차트 모의거래 <span class="tag" id="bstag" title="종산이 유튜브에 올린 12/04 매매일지 B/S 캡쳐 보기" style="cursor:pointer">📷 2026-12-04 매매일지 실데이터</span></h1>
   <div class="row" style="margin-left:auto">
     <select id="ticker"></select>
+    <button class="bsbtn" id="bsbtn" title="종산이 유튜브 커뮤니티에 올린 12/04 매매일지 B/S 차트 캡쳐">📷 종산 B/S 캡쳐 보기</button>
     <button id="step" class="primary">+1일 진행</button>
     <button id="reset">처음부터</button>
   </div>
 </header>
 <main>
   <section class="card">
-    <h2>일봉 차트 · 3/5/20선 · 엔벨로프(20,20%) · 일목기준선(120) · 거래대금 500억선</h2>
+    <h2>일봉 차트 · 엔벨로프(20,20%) · 일목균형표 120 · 거래대금 500억선</h2>
     <div class="chartbar">
       <span class="zbars" id="zbars">–</span>
       <button class="zbtn" id="zout" title="축소">−</button>
       <button class="zbtn" id="zin" title="확대">+</button>
       <button class="zbtn" id="zall">전체</button>
-      <span class="zhint">핀치·휠로 확대/축소 · 드래그로 좌우 이동</span>
+      <button class="zbtn pickbtn" id="pickbtn" title="전체 봉을 열어 시작일로 쓸 날짜를 고릅니다">🗓 시작일 고르기</button>
+      <span class="zhint">핀치·휠 확대/축소 · 드래그 이동 · 봉 탭 상세</span>
     </div>
+    <div class="detailbar empty" id="detailbar">봉을 탭하면 그날 시가·고가·저가·종가·등락률·거래량·거래대금이 표시됩니다.</div>
     <canvas id="chart"></canvas>
     <div class="legend">
       <span><i style="background:#e5484d"></i>양봉</span>
       <span><i style="background:#2f7cf6"></i>음봉</span>
-      <span><i style="background:#f5c542"></i>3선</span>
-      <span><i style="background:#7dd3a0"></i>5선</span>
-      <span><i style="background:#c084fc"></i>20선</span>
       <span><i style="background:#94a3b8"></i>엔벨로프 상·하</span>
-      <span><i style="background:#fb923c"></i>일목기준선(120)</span>
+      <span><i style="background:#ff4d4f"></i>일목균형표 120</span>
       <span><i style="background:#38bdf8"></i>거래대금 500억선</span>
     </div>
-    <div class="note">미래 봉은 회색 점선 자리만 보이고 값은 가려집니다. <b>+1일 진행</b>을 누르면 그날 봉이 확정되고 체결됩니다.</div>
+    <div class="note">봉을 탭하면 그날 상세가 위에 뜹니다. 과거 봉을 골라 <b>이 날부터 시작</b>을 누르면 그 날을 시작 기준일로 계좌가 리셋되고(현금 1,000만원·보유 0주) 이후 봉이 다시 가려집니다. <b>🗓 시작일 고르기</b>를 누르면 전체 봉이 열려 어느 날이든 시작일로 고를 수 있습니다. 공개되지 않은 봉은 값이 가려집니다.</div>
   </section>
 
   <aside style="display:flex;flex-direction:column;gap:16px">
@@ -105,20 +121,10 @@
         <button id="half">절반</button>
       </div>
       <div class="row" style="margin-top:8px">
-        <button id="tp">익절 +10%</button>
-        <button id="sl">손절 -5%</button>
+        <button id="tp">익절 +4%</button>
+        <button id="sl">손절 -4%</button>
       </div>
       <div class="note">주문은 다음 봉 시가에 체결됩니다(+1일 진행 로직과 동일).</div>
-    </div>
-
-    <div class="card">
-      <h2>종산 실제 매매와 1:1 비교<button class="bsbtn" id="bsbtn" title="종산이 유튜브 커뮤니티에 올린 12/04 매매일지 B/S 차트 캡쳐">📷 종산 B/S 캡쳐 보기</button></h2>
-      <table>
-        <thead><tr><th>항목</th><th>종산</th><th>나</th></tr></thead>
-        <tbody id="cmp"></tbody>
-      </table>
-      <div class="note" id="cmpnote"></div>
-      <div class="note">📷 캡쳐에는 종산의 실제 매수(B)·매도(S) 시점과 그 이후 흐름이 담겨 있어 결과 스포일러가 될 수 있습니다. 원할 때만 열어 보세요.</div>
     </div>
 
     <div class="card">
@@ -127,6 +133,8 @@
     </div>
   </aside>
 </main>
+
+<div class="toast" id="toast"></div>
 
 <div class="modal" id="bsmodal" role="dialog" aria-modal="true" aria-labelledby="bstitle">
   <div class="modal-head">
@@ -154,6 +162,9 @@ const START_CASH = 10_000_000;
 let cur = TRADES[0].ticker;
 let cursor = 0;
 let cash, hold, avg, log, pending;
+let selIdx = null;      // 봉 상세로 선택된 봉 인덱스(절대)
+let pickMode = false;   // 시작일 고르기 모드 — 전체 봉을 열어 둔다
+const startIdx = {};    // 종목별 사용자가 고른 시작 기준일 인덱스
 
 /* 화면에 보이는 봉 수(viewBars)와 오른쪽 끝 위치(viewEnd) */
 const MIN_BARS = 25, MAX_BARS = 300;
@@ -166,9 +177,39 @@ function initTicker(tk){
   const t = TRADES.find(x=>x.ticker===tk);
   const s = OHLCV[tk];
   const bi = s.findIndex(b=>b.date===t.buy_date);
-  cursor = Math.max(120, (bi>=0 ? bi-1 : s.length-10));
-  viewEnd = null;
+  const def = Math.max(120, (bi>=0 ? bi-1 : s.length-10));
+  cursor = (startIdx[tk]!=null && startIdx[tk]<s.length) ? startIdx[tk] : def;
+  viewEnd = null; selIdx = null; pickMode = false;
+  syncPickBtn();
   render();
+}
+/* 고른 봉을 시작 기준일로 삼아 계좌를 리셋한다 */
+function startFrom(i){
+  const s = series();
+  if(i==null || i<0 || i>s.length-2) return;
+  startIdx[cur] = i;
+  cursor = i; cash = START_CASH; hold = 0; avg = 0; log = []; pending = null;
+  selIdx = i; pickMode = false; viewEnd = null;
+  syncPickBtn(); render();
+  flash(`${s[i].date}부터 모의거래를 시작합니다`);
+}
+function setPickMode(on){
+  const s = series();
+  pickMode = !!on;
+  if(pickMode){
+    viewBars = Math.min(MAX_BARS, Math.max(MIN_BARS, s.length));
+    viewEnd = s.length;
+  } else {
+    viewEnd = null;
+    if(selIdx!=null && selIdx>cursor) selIdx = null;
+  }
+  syncPickBtn(); render();
+}
+function syncPickBtn(){
+  const b = document.getElementById('pickbtn');
+  if(!b) return;
+  b.textContent = pickMode ? '✕ 시작일 선택 취소' : '🗓 시작일 고르기';
+  b.classList.toggle('on', pickMode);
 }
 function series(){ return OHLCV[cur]; }
 function price(){ const s=series(); return s[Math.min(cursor,s.length-1)].close; }
@@ -195,12 +236,14 @@ function draw(){
   geo.padL=padL; geo.padR=padR; geo.cw=cw; geo.from=from; geo.view=slice.length; geo.W=W;
   const zb = document.getElementById('zbars');
   if(zb) zb.textContent = slice.length + '봉';
-  const visible = slice.slice(0, Math.max(1, Math.min(slice.length, cursor-from+1)));
+  /* 공개 범위: 시작일 고르기 모드에서는 전체 봉을 그대로 보여준다 */
+  const revealTo = pickMode ? slice.length-1 : cursor-from;
+  const shown = slice.slice(0, Math.max(1, Math.min(slice.length, revealTo+1)));
 
   let hi=-1e9, lo=1e9;
-  for(const b of visible){ hi=Math.max(hi,b.high); lo=Math.min(lo,b.low); }
-  const ma20 = visible.map((_,i)=>ma(s, from+i, 20)).filter(v=>v!=null);
-  const base = visible.map((_,i)=>ma(s, from+i, 120)).filter(v=>v!=null);
+  for(const b of shown){ hi=Math.max(hi,b.high); lo=Math.min(lo,b.low); }
+  const ma20 = shown.map((_,i)=>ma(s, from+i, 20)).filter(v=>v!=null);
+  const base = shown.map((_,i)=>ma(s, from+i, 120)).filter(v=>v!=null);
   const envU = ma20.map(v=>v*1.2), envD = ma20.map(v=>v*0.8);
   hi = Math.max(hi, ...ma20, ...base, ...envU);
   lo = Math.min(lo, ...ma20, ...base, ...envD);
@@ -214,15 +257,15 @@ function draw(){
     g.beginPath(); g.moveTo(padL,yy); g.lineTo(W-padR,yy); g.stroke();
     g.fillText(Math.round(p).toLocaleString(), W-padR+6, yy+4);
   }
-  const futStart = x(cursor-from+1);
-  if(futStart < W-padR && cursor+1 < end){
+  const futStart = x(revealTo+1);
+  if(!pickMode && futStart < W-padR && revealTo+1 < slice.length){
     g.fillStyle='rgba(255,255,255,0.03)'; g.fillRect(futStart,padT,W-padR-futStart,H-padT-padB);
   }
 
   slice.forEach((b,i)=>{
-    if(from+i > cursor){
+    if(from+i > revealTo){
       g.strokeStyle='#2a3342'; g.setLineDash([2,3]);
-      g.beginPath(); g.moveTo(x(i),y(visible[visible.length-1].close)-4); g.lineTo(x(i),y(visible[visible.length-1].close)+4); g.stroke();
+      g.beginPath(); g.moveTo(x(i),y(shown[shown.length-1].close)-4); g.lineTo(x(i),y(shown[shown.length-1].close)+4); g.stroke();
       g.setLineDash([]);
       return;
     }
@@ -234,33 +277,32 @@ function draw(){
     g.fillRect(x(i)-cw*0.35, Math.min(y(b.open),y(b.close)), cw*0.7, bh);
   });
 
-  const line=(vals,color,dash=[])=>{
-    g.strokeStyle=color; g.lineWidth=1.4; g.setLineDash(dash); g.beginPath();
+  const line=(vals,color,dash=[],width=1.4)=>{
+    g.strokeStyle=color; g.lineWidth=width; g.setLineDash(dash); g.beginPath();
     let started=false;
-    vals.forEach((v,i)=>{ if(v==null || from+i>cursor) return; const yy=y(v), xx=x(i);
+    vals.forEach((v,i)=>{ if(v==null || from+i>revealTo) return; const yy=y(v), xx=x(i);
       started? g.lineTo(xx,yy): g.moveTo(xx,yy); started=true; });
     g.stroke(); g.setLineDash([]);
   };
-  line(slice.map((_,i)=>ma(s,from+i,3)), '#f5c542');
-  line(slice.map((_,i)=>ma(s,from+i,5)), '#7dd3a0');
-  line(slice.map((_,i)=>ma(s,from+i,20)), '#c084fc');
+  /* 이동평균선(3·5·20)은 사용하지 않는다. 엔벨로프는 20일선 기준으로 계산만 한다. */
   line(slice.map((_,i)=>{const m=ma(s,from+i,20); return m?m*1.2:null;}), '#94a3b8',[4,3]);
   line(slice.map((_,i)=>{const m=ma(s,from+i,20); return m?m*0.8:null;}), '#94a3b8',[4,3]);
-  line(slice.map((_,i)=>ma(s,from+i,120)), '#fb923c');
+  /* 일목균형표 120 — 빨간 실선으로 굵게 */
+  line(slice.map((_,i)=>ma(s,from+i,120)), '#ff4d4f', [], 2.4);
 
   const volTop = padT + (H-padT-padB)*0.86;
-  const maxV = Math.max(...visible.map(b=>b.value_krw), 5e10);
+  const maxV = Math.max(...shown.map(b=>b.value_krw), 5e10);
   const vy = v => (H-padB) - (v/maxV)*(H-padB-volTop);
   g.strokeStyle='rgba(56,189,248,0.9)'; g.setLineDash([5,4]);
   g.beginPath(); g.moveTo(padL,vy(5e10)); g.lineTo(W-padR,vy(5e10)); g.stroke(); g.setLineDash([]);
   g.fillStyle='#38bdf8'; g.fillText('500억', padL+2, vy(5e10)-4);
-  visible.forEach((b,i)=>{
+  shown.forEach((b,i)=>{
     g.fillStyle='rgba(139,149,165,0.35)';
     g.fillRect(x(i)-cw*0.3, vy(b.value_krw), cw*0.6, (H-padB)-vy(b.value_krw));
   });
 
   const mk=(date,kind)=>{
-    const i = slice.findIndex(b=>b.date===date); if(i<0 || from+i>cursor) return;
+    const i = slice.findIndex(b=>b.date===date); if(i<0 || from+i>revealTo) return;
     const b = slice[i];
     g.fillStyle = kind==='buy' ? '#ff5d5d' : '#5da2ff';
     g.beginPath();
@@ -269,10 +311,26 @@ function draw(){
     g.fill();
   };
   const t = trade(); mk(t.buy_date,'buy'); mk(t.sell_date,'sell');
+
+  /* 선택한 봉 세로 하이라이트 */
+  if(selIdx!=null && selIdx>=from && selIdx<end){
+    const hx = Math.round(x(selIdx-from))+0.5;
+    g.strokeStyle='rgba(255,255,255,0.6)'; g.lineWidth=1; g.setLineDash([3,3]);
+    g.beginPath(); g.moveTo(hx, padT); g.lineTo(hx, H-padB); g.stroke(); g.setLineDash([]);
+    const hb = s[selIdx];
+    if(hb){ g.fillStyle='#ffffff'; g.fillRect(hx-2, y(hb.close)-2, 4, 4); }
+  }
+  /* 시작일 고르기 중에는 지금의 시작 기준일을 표시 */
+  if(pickMode && cursor>=from && cursor<end){
+    const cx = Math.round(x(cursor-from))+0.5;
+    g.strokeStyle='rgba(245,197,66,0.95)'; g.lineWidth=1.5;
+    g.beginPath(); g.moveTo(cx, padT); g.lineTo(cx, H-padB); g.stroke();
+    g.fillStyle='#f5c542'; g.font='10px sans-serif'; g.fillText('현재 시작', cx+3, padT+10);
+  }
 }
 
 function render(){
-  const s=series(), t=trade(), p=price();
+  const s=series(), p=price();
   const eq = cash + hold*p;
   document.getElementById('cash').textContent = Math.round(cash).toLocaleString()+'원';
   document.getElementById('hold').textContent = hold? `${hold}주 · 평균 ${Math.round(avg).toLocaleString()}원` : '0주';
@@ -282,20 +340,58 @@ function render(){
   el.textContent=(r>=0?'+':'')+r.toFixed(2)+'%';
   el.className = r>=0?'pos':'neg';
 
-  const myRet = (eq/START_CASH-1)*100;
-  const myBuy = log.find(l=>l.kind==='매수'), mySell = [...log].reverse().find(l=>l.kind==='매도');
-  const cell = l => l ? `${l.date}<br>${l.price.toLocaleString()}원` : '—';
-  document.getElementById('cmp').innerHTML = `
-    <tr><td>매수</td><td>${t.buy_date}<br>${t.buy_price.toLocaleString()}원</td><td>${cell(myBuy)}</td></tr>
-    <tr><td>매도</td><td>${cursor>=s.findIndex(b=>b.date===t.sell_date)?t.sell_date+'<br>'+t.sell_price.toLocaleString()+'원':'—'}</td><td>${cell(mySell)}</td></tr>
-    <tr><td>수익률</td><td class="${t.return_pct>=0?'pos':'neg'}">${t.return_pct>=0?'+':''}${t.return_pct}%</td><td class="${myRet>=0?'pos':'neg'}">${myRet>=0?'+':''}${myRet.toFixed(2)}%</td></tr>`;
-  document.getElementById('cmpnote').textContent = `종산 메모: ${t.note} · 차이 ${(myRet-t.return_pct).toFixed(2)}%p`;
-
   document.getElementById('log').innerHTML = log.slice(-8).reverse().map(l=>
     `<tr><td>${l.date}</td><td>${l.kind}</td><td>${l.qty}</td><td>${l.price.toLocaleString()}</td></tr>`).join('') || '<tr><td colspan="4" style="text-align:left;color:#8b95a5">아직 없음</td></tr>';
 
   document.getElementById('step').disabled = cursor>=s.length-1;
+  renderDetail();
   draw();
+}
+
+const WEEK = ['일','월','화','수','목','금','토'];
+function fmtVol(v){ return Math.round(v||0).toLocaleString(); }
+function fmtEok(v){
+  const e = (v||0)/1e8;
+  if(e>=1000) return Math.round(e).toLocaleString()+'억';
+  if(e>=10) return e.toFixed(0)+'억';
+  return e.toFixed(1)+'억';
+}
+function renderDetail(){
+  const el = document.getElementById('detailbar');
+  if(!el) return;
+  const s = series();
+  const ok = selIdx!=null && selIdx>=0 && selIdx<s.length && (pickMode || selIdx<=cursor);
+  if(!ok){
+    el.className = 'detailbar empty';
+    el.innerHTML = pickMode
+      ? '전체 봉이 열려 있습니다. 시작일로 삼을 봉을 탭하세요. (확정하면 그날 이후 봉은 다시 가려집니다)'
+      : '봉을 탭하면 그날 시가·고가·저가·종가·등락률·거래량·거래대금이 표시됩니다.';
+    return;
+  }
+  const b = s[selIdx];
+  const prev = selIdx>0 ? s[selIdx-1].close : null;
+  const pct = prev ? (b.close/prev-1)*100 : 0;
+  const cls = pct>0 ? 'pos' : (pct<0 ? 'neg' : '');
+  const wd = WEEK[new Date(b.date+'T00:00:00').getDay()] || '';
+  const canStart = selIdx <= s.length-2;
+  el.className = 'detailbar';
+  el.innerHTML = `
+    <div class="db-head">
+      <span class="db-date">${b.date} (${wd})</span>
+      <span class="db-pct ${cls}">전일대비 ${pct>=0?'+':''}${pct.toFixed(2)}%</span>
+      <span class="db-sp"></span>
+      <button class="db-start" id="startbtn"${canStart?'':' disabled'} title="이 봉을 시작 기준일로 삼아 현금 1,000만원·보유 0주로 리셋합니다">${pickMode?'이 날부터 모의거래 시작':'이 날부터 시작'}</button>
+    </div>
+    <div class="db-grid">
+      <span>시가 <b>${b.open.toLocaleString()}</b></span>
+      <span>고가 <b>${b.high.toLocaleString()}</b></span>
+      <span>저가 <b>${b.low.toLocaleString()}</b></span>
+      <span>종가 <b class="${cls}">${b.close.toLocaleString()}</b></span>
+      <span>거래량 <b>${fmtVol(b.volume)}</b></span>
+      <span>거래대금 <b>${fmtEok(b.value_krw)}</b></span>
+    </div>`;
+  const sb = document.getElementById('startbtn');
+  if(sb) sb.onclick = ()=>startFrom(selIdx);
 }
 
 function order(kind, qty){
@@ -324,11 +420,14 @@ function step(){
   render();
 }
 
+let flashTimer = null;
 function flash(msg){
-  const n=document.getElementById('cmpnote');
-  n.dataset.prev = n.dataset.prev || n.textContent;
+  const n = document.getElementById('toast');
+  if(!n) return;
   n.textContent = msg;
-  setTimeout(()=>{ n.textContent = n.dataset.prev; delete n.dataset.prev; }, 1600);
+  n.classList.add('show');
+  clearTimeout(flashTimer);
+  flashTimer = setTimeout(()=>n.classList.remove('show'), 2000);
 }
 
 const sel=document.getElementById('ticker');
@@ -336,19 +435,20 @@ for(const t of TRADES){ const o=document.createElement('option'); o.value=t.tick
 sel.onchange=()=>initTicker(sel.value);
 document.getElementById('step').onclick=step;
 document.getElementById('reset').onclick=()=>initTicker(cur);
+document.getElementById('pickbtn').onclick=()=>setPickMode(!pickMode);
 const q=()=>+document.getElementById('qty').value;
 function act(kind, qty){ if(order(kind, qty)) step(); }
 document.getElementById('buy').onclick=()=>act('buy',q());
 document.getElementById('sell').onclick=()=>act('sell',q());
 document.getElementById('half').onclick=()=>act('sell',Math.floor(hold/2));
-document.getElementById('tp').onclick=()=>{ if(hold && price()>=avg*1.10){ act('sell',hold); } else { flash('익절 조건(+10%) 아직 아님'); } };
-document.getElementById('sl').onclick=()=>{ if(hold && price()<=avg*0.95){ act('sell',hold); } else { flash('손절 조건(-5%) 아직 아님'); } };
+document.getElementById('tp').onclick=()=>{ if(hold && price()>=avg*1.04){ act('sell',hold); } else { flash('익절 조건(+4%) 아직 아님'); } };
+document.getElementById('sl').onclick=()=>{ if(hold && price()<=avg*0.96){ act('sell',hold); } else { flash('손절 조건(-4%) 아직 아님'); } };
 window.addEventListener('resize',()=>draw());
 
 /* ── 차트 확대·축소(핀치/휠) · 좌우 이동(드래그) ───────────── */
 const cv = document.getElementById('chart');
 
-function maxEnd(){ return Math.min(series().length, cursor+1+15); }
+function maxEnd(){ return pickMode ? series().length : Math.min(series().length, cursor+1+15); }
 function clampView(){
   const me = maxEnd();
   if(!isFinite(viewBars)) viewBars = 140;
@@ -378,7 +478,26 @@ if(zin)  zin.onclick  = ()=>zoomTo(viewBars/1.6, centerX());
 if(zout) zout.onclick = ()=>zoomTo(viewBars*1.6, centerX());
 if(zall) zall.onclick = ()=>{ const me=maxEnd(); viewBars=Math.min(MAX_BARS, Math.max(MIN_BARS, me)); viewEnd=me; draw(); };
 
-let ptrs = new Map(), dragState = null, pinchState = null;
+let ptrs = new Map(), dragState = null, pinchState = null, tapState = null;
+
+/* 탭한 봉을 골라 상세를 띄운다. 가려진 미래 봉은 정보를 노출하지 않는다. */
+function handleTap(clientX){
+  const r = cv.getBoundingClientRect();
+  if(clientX - r.left > geo.W - geo.padR) return;      // 가격축 영역
+  const info = pointInfo(clientX);
+  let rel = Math.min(geo.view-1, Math.floor(info.frac*geo.view));
+  if(rel < 0) rel = 0;
+  const idx = geo.from + rel;
+  const s = series();
+  if(idx<0 || idx>=s.length) return;
+  if(!pickMode && idx > cursor){
+    selIdx = null; renderDetail(); draw();
+    flash('아직 공개되지 않은 봉입니다. +1일 진행하거나 🗓 시작일 고르기로 확인하세요.');
+    return;
+  }
+  selIdx = idx;
+  renderDetail(); draw();
+}
 
 cv.addEventListener('pointerdown', e=>{
   ptrs.set(e.pointerId, {x:e.clientX, y:e.clientY});
@@ -386,15 +505,19 @@ cv.addEventListener('pointerdown', e=>{
   if(ptrs.size===1){
     pinchState = null;
     dragState = {x:e.clientX, end:(viewEnd==null?maxEnd():viewEnd), cw:geo.cw||1};
+    tapState = {moved:0, multi:false};
     cv.classList.add('dragging');
   } else if(ptrs.size===2){
     const [a,b] = [...ptrs.values()];
     pinchState = {d0: Math.hypot(a.x-b.x, a.y-b.y)||1, bars0: viewBars};
     dragState = null;
+    if(tapState) tapState.multi = true;
   }
 });
 cv.addEventListener('pointermove', e=>{
   if(!ptrs.has(e.pointerId)) return;
+  const p0 = ptrs.get(e.pointerId);
+  if(tapState) tapState.moved += Math.hypot(e.clientX-p0.x, e.clientY-p0.y);
   ptrs.set(e.pointerId, {x:e.clientX, y:e.clientY});
   if(pinchState && ptrs.size>=2){
     const [a,b] = [...ptrs.values()];
@@ -418,11 +541,15 @@ function endPointer(e){
     pinchState = null;
     dragState = {x:p.x, end:viewEnd, cw:geo.cw||1};
   } else if(ptrs.size===0){
-    pinchState = null; dragState = null;
+    pinchState = null; dragState = null; tapState = null;
     cv.classList.remove('dragging');
   }
 }
-cv.addEventListener('pointerup', endPointer);
+cv.addEventListener('pointerup', e=>{
+  const tap = tapState;
+  endPointer(e);
+  if(tap && !tap.multi && tap.moved < 9) handleTap(e.clientX);
+});
 cv.addEventListener('pointercancel', endPointer);
 cv.addEventListener('lostpointercapture', endPointer);
 cv.addEventListener('wheel', e=>{
