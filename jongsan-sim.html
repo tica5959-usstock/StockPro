@@ -179,8 +179,8 @@ function initTicker(tk){
   const bi = s.findIndex(b=>b.date===t.buy_date);
   const def = Math.max(120, (bi>=0 ? bi-1 : s.length-10));
   cursor = (startIdx[tk]!=null && startIdx[tk]<s.length) ? startIdx[tk] : def;
-  viewEnd = null; selIdx = null; pickMode = false;
-  syncPickBtn();
+  selIdx = null;
+  exitPick();
   render();
 }
 /* 고른 봉을 시작 기준일로 삼아 계좌를 리셋한다 */
@@ -189,21 +189,31 @@ function startFrom(i){
   if(i==null || i<0 || i>s.length-2) return;
   startIdx[cur] = i;
   cursor = i; cash = START_CASH; hold = 0; avg = 0; log = []; pending = null;
-  selIdx = i; pickMode = false; viewEnd = null;
-  syncPickBtn(); render();
+  exitPick();
+  selIdx = i;
+  render();
   flash(`${s[i].date}부터 모의거래를 시작합니다`);
 }
+let prePickBars = null;
 function setPickMode(on){
   const s = series();
-  pickMode = !!on;
-  if(pickMode){
+  if(on){
+    if(!pickMode) prePickBars = viewBars;
+    pickMode = true;
     viewBars = Math.min(MAX_BARS, Math.max(MIN_BARS, s.length));
     viewEnd = s.length;
+    syncPickBtn(); render();
   } else {
-    viewEnd = null;
-    if(selIdx!=null && selIdx>cursor) selIdx = null;
+    exitPick(); render();
   }
-  syncPickBtn(); render();
+}
+/* 시작일 고르기를 끝내면 보던 배율로 되돌리고 최신 봉을 따라간다 */
+function exitPick(){
+  pickMode = false;
+  if(prePickBars!=null){ viewBars = prePickBars; prePickBars = null; }
+  viewEnd = null;
+  if(selIdx!=null && selIdx>cursor) selIdx = null;
+  syncPickBtn();
 }
 function syncPickBtn(){
   const b = document.getElementById('pickbtn');
