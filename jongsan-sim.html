@@ -237,8 +237,8 @@ function draw(){
   const zb = document.getElementById('zbars');
   if(zb) zb.textContent = slice.length + '봉';
   /* 공개 범위: 시작일 고르기 모드에서는 전체 봉을 그대로 보여준다 */
-  const revealTo = pickMode ? slice.length-1 : cursor-from;
-  const shown = slice.slice(0, Math.max(1, Math.min(slice.length, revealTo+1)));
+  const revealAbs = pickMode ? (end-1) : cursor;   // 공개된 마지막 봉의 절대 인덱스
+  const shown = slice.slice(0, Math.max(1, Math.min(slice.length, revealAbs - from + 1)));
 
   let hi=-1e9, lo=1e9;
   for(const b of shown){ hi=Math.max(hi,b.high); lo=Math.min(lo,b.low); }
@@ -257,13 +257,13 @@ function draw(){
     g.beginPath(); g.moveTo(padL,yy); g.lineTo(W-padR,yy); g.stroke();
     g.fillText(Math.round(p).toLocaleString(), W-padR+6, yy+4);
   }
-  const futStart = x(revealTo+1);
-  if(!pickMode && futStart < W-padR && revealTo+1 < slice.length){
+  const futStart = x(revealAbs+1-from);
+  if(!pickMode && futStart < W-padR && revealAbs+1-from < slice.length){
     g.fillStyle='rgba(255,255,255,0.03)'; g.fillRect(futStart,padT,W-padR-futStart,H-padT-padB);
   }
 
   slice.forEach((b,i)=>{
-    if(from+i > revealTo){
+    if(from+i > revealAbs){
       g.strokeStyle='#2a3342'; g.setLineDash([2,3]);
       g.beginPath(); g.moveTo(x(i),y(shown[shown.length-1].close)-4); g.lineTo(x(i),y(shown[shown.length-1].close)+4); g.stroke();
       g.setLineDash([]);
@@ -280,7 +280,7 @@ function draw(){
   const line=(vals,color,dash=[],width=1.4)=>{
     g.strokeStyle=color; g.lineWidth=width; g.setLineDash(dash); g.beginPath();
     let started=false;
-    vals.forEach((v,i)=>{ if(v==null || from+i>revealTo) return; const yy=y(v), xx=x(i);
+    vals.forEach((v,i)=>{ if(v==null || from+i>revealAbs) return; const yy=y(v), xx=x(i);
       started? g.lineTo(xx,yy): g.moveTo(xx,yy); started=true; });
     g.stroke(); g.setLineDash([]);
   };
@@ -302,7 +302,7 @@ function draw(){
   });
 
   const mk=(date,kind)=>{
-    const i = slice.findIndex(b=>b.date===date); if(i<0 || from+i>revealTo) return;
+    const i = slice.findIndex(b=>b.date===date); if(i<0 || from+i>revealAbs) return;
     const b = slice[i];
     g.fillStyle = kind==='buy' ? '#ff5d5d' : '#5da2ff';
     g.beginPath();
