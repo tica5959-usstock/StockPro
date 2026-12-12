@@ -261,9 +261,16 @@
       );
       filters.innerHTML = btns.map(function (t, i) {
         return '<button class="filter-btn' + (i === 0 ? ' active' : '') + '" data-filter="' + esc(t.id) + '"' +
-          (t.color ? ' style="color:' + t.color + '"' : '') + '>' +
+          (t.color ? ' data-color="' + t.color + '"' : '') + '>' +
           (t.color ? '<span class="dot"></span>' : '') + esc(t.name) + '</button>';
       }).join('');
+
+      function paintColors() {
+        filters.querySelectorAll('.filter-btn').forEach(function (b) {
+          b.style.color = (!b.classList.contains('active') && b.dataset.color) ? b.dataset.color : '';
+        });
+      }
+      paintColors();
 
       var sections = feed.querySelectorAll('.blog');
       filters.addEventListener('click', function (e) {
@@ -272,6 +279,7 @@
         var f = btn.dataset.filter;
         filters.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('active'); });
         btn.classList.add('active');
+        paintColors();
         sections.forEach(function (s) {
           s.classList.toggle('hidden', f !== 'all' && s.dataset.id !== f);
         });
