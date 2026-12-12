@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>간밤 뉴욕증시 · 환율 브리핑</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --surface: #ffffff;
+      --surface-sub: #f0f2f5;
+      --border: #e2e5ea;
+      --text: #111827;
+      --text-sub: #4b5563;
+      --text-muted: #6b7280;
+      --up: #d92d20;
+      --up-bg: rgba(217, 45, 32, 0.1);
+      --down: #1570ef;
+      --down-bg: rgba(21, 112, 239, 0.1);
+      --accent: #0f172a;
+      --accent-text: #ffffff;
+      --high-bg: rgba(217, 45, 32, 0.12);
+      --high-text: #b42318;
+      --med-bg: rgba(245, 158, 11, 0.14);
+      --med-text: #b45309;
+      --radius: 14px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0e14;
+        --surface: #141923;
+        --surface-sub: #1c2331;
+        --border: #252e3f;
+        --text: #f3f4f6;
+        --text-sub: #cbd5e1;
+        --text-muted: #94a3b8;
+        --up: #ff5c5c;
+        --up-bg: rgba(255, 92, 92, 0.15);
+        --down: #4da3ff;
+        --down-bg: rgba(77, 163, 255, 0.15);
+        --accent: #e2e8f0;
+        --accent-text: #0f172a;
+        --high-bg: rgba(255, 92, 92, 0.18);
+        --high-text: #ff8585;
+        --med-bg: rgba(251, 191, 36, 0.18);
+        --med-text: #fcd34d;
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+    }
+    .container { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+    header { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+    .date-badge { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: var(--text-muted); background: var(--surface-sub); padding: 4px 9px; border-radius: 6px; letter-spacing: 0.02em; }
+    h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .summary-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--surface-sub); color: var(--text-sub); }
+    .pill.up { background: var(--up-bg); color: var(--up); }
+    .pill.down { background: var(--down-bg); color: var(--down); }
+
+    section { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 0 2px; flex-wrap: wrap; }
+    .section-title { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .section-sub { font-size: 12px; color: var(--text-muted); }
+
+    .grid-indices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (min-width: 680px) { .grid-indices { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .card-label { font-size: 12px; font-weight: 600; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; }
+    .ticker { font-family: 'JetBrains Mono', monospace; font-size: 11px; opacity: 0.75; }
+    .card-val { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+    .card-chg { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 6px; width: fit-content; }
+    .chg-up { color: var(--up); background: var(--up-bg); }
+    .chg-down { color: var(--down); background: var(--down-bg); }
+
+    .drivers { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .driver-item { font-size: 13.5px; color: var(--text-sub); display: flex; gap: 8px; align-items: flex-start; }
+    .driver-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--text-muted); margin-top: 7px; flex-shrink: 0; }
+
+    .grid-fx { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 680px) { .grid-fx { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .fx-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .range-wrap { margin-top: 6px; display: flex; flex-direction: column; gap: 4px; }
+    .range-bar { height: 5px; background: var(--surface-sub); border-radius: 999px; position: relative; overflow: hidden; }
+    .range-fill { position: absolute; top: 0; bottom: 0; background: var(--text-muted); border-radius: 999px; }
+    .range-labels { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted); }
+
+    .filter-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .filter-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text-sub); font-family: inherit; font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+    .filter-btn.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+
+    .econ-list { display: flex; flex-direction: column; gap: 8px; }
+    .day-group { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .day-header { background: var(--surface-sub); padding: 9px 14px; font-size: 13px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
+    .econ-row { padding: 11px 14px; display: flex; align-items: flex-start; gap: 10px; border-bottom: 1px solid var(--border); cursor: pointer; user-select: none; }
+    .econ-row:last-child { border-bottom: none; }
+    .econ-row.checked { background: var(--surface-sub); }
+    .chk-box { width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--text-muted); margin-top: 2px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: #fff; }
+    .econ-row.checked .chk-box { background: var(--down); border-color: var(--down); }
+    .econ-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+    .econ-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .econ-time { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--text-muted); }
+    .imp-badge { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 4px; }
+    .imp-high { background: var(--high-bg); color: var(--high-text); }
+    .imp-med { background: var(--med-bg); color: var(--med-text); }
+    .econ-title { font-size: 14px; font-weight: 600; color: var(--text); }
+    .econ-desc { font-size: 12.5px; color: var(--text-muted); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <div><h1>📊 간밤 뉴욕증시 · 환율 브리핑</h1></div>
+        <span class="date-badge" id="date-badge"></span>
+      </div>
+      <div class="summary-pills" id="summary-pills"></div>
+    </header>
+
+    <section>
+      <div class="section-head">
+        <div class="section-title">🇺🇸 뉴욕 증시 마감</div>
+        <span class="section-sub" id="indices-sub"></span>
+      </div>
+      <div class="grid-indices" id="grid-indices"></div>
+      <div class="drivers" id="drivers-box"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div class="section-title">💱 주요 환율</div>
+        <span class="section-sub" id="fx-sub"></span>
+      </div>
+      <div class="grid-fx" id="grid-fx"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div class="section-title" id="weekly-recap-title"></div>
+        <span class="section-sub">Weekly Recap</span>
+      </div>
+      <div class="drivers" id="weekly-recap-box"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div class="section-title">📅 주요 경제지표 및 다음 주 일정</div>
+        <span class="section-sub">체크하면 저장돼요 · 한국시간(KST)</span>
+      </div>
+      <div class="filter-row">
+        <button class="filter-btn active" data-filter="all">다가오는 일정</button>
+        <button class="filter-btn" data-filter="past">지난 일정 (발표 결과)</button>
+        <button class="filter-btn" data-filter="us">미국 지표</button>
+        <button class="filter-btn" data-filter="cb">중앙은행 (ECB·BoE·BOJ)</button>
+      </div>
+      <div class="econ-list" id="econ-list"></div>
+    </section>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    const D = window.NY_MARKET_DATA;
+    document.getElementById('date-badge').textContent = D.dateBadge;
+    document.getElementById('summary-pills').innerHTML = D.pills.map((p) => `<span class="pill ${p.cls}">${p.text}</span>`).join('');
+    document.getElementById('indices-sub').textContent = D.indicesSub;
+    document.getElementById('grid-indices').innerHTML = D.indices.map((i) => `
+      <div class="card">
+        <div class="card-label"><span>${i.name}</span><span class="ticker">${i.ticker}</span></div>
+        <div class="card-val">${i.val}</div>
+        <div class="card-chg chg-${i.dir}">${i.chg}</div>
+      </div>
+    `).join('');
+    document.getElementById('drivers-box').innerHTML = D.drivers.map((d) => `
+      <div class="driver-item"><span class="driver-dot"></span><span><strong>${d.title}</strong> — ${d.desc}</span></div>
+    `).join('');
+    document.getElementById('fx-sub').textContent = D.fxSub;
+    document.getElementById('grid-fx').innerHTML = D.fx.map((f) => `
+      <div class="card">
+        <div class="card-label"><span>${f.name}</span><span class="ticker">${f.ticker}</span></div>
+        <div class="card-val">${f.val}</div>
+        <div class="card-chg chg-${f.dir}">${f.chg}</div>
+        <div class="fx-meta">${f.meta}</div>
+        <div class="range-wrap">
+          <div class="range-bar"><div class="range-fill" style="left:${f.left};width:${f.width};"></div></div>
+          <div class="range-labels"><span>${f.min}</span><span>${f.max}</span></div>
+        </div>
+      </div>
+    `).join('');
+    document.getElementById('weekly-recap-title').textContent = D.weeklyRecapTitle;
+    document.getElementById('weekly-recap-box').innerHTML = D.weeklyRecap.map((w) => `
+      <div class="driver-item"><span class="driver-dot"></span><span><strong>${w.title}</strong> — ${w.desc}</span></div>
+    `).join('');
+
+    document.getElementById('econ-list').innerHTML = D.econGroups.map((g) => `
+      <div class="day-group">
+        <div class="day-header"><span>${g.headerLeft}</span><span>${g.headerRight}</span></div>
+        ${g.events.map((e) => `
+          <div class="econ-row" data-key="${e.key}" data-cat="${e.cat}">
+            <div class="chk-box"></div>
+            <div class="econ-body">
+              <div class="econ-top">
+                <span class="imp-badge imp-${e.imp}">${e.impLabel}</span>
+                <span class="econ-time">${e.time}</span>
+              </div>
+              <div class="econ-title">${e.title}</div>
+              <div class="econ-desc">${e.desc}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `).join('');
+
+    const rows = document.querySelectorAll('.econ-row');
+    rows.forEach((row) => {
+      const key = row.dataset.key;
+      const box = row.querySelector('.chk-box');
+      if (localStorage.getItem(key) === '1') { row.classList.add('checked'); box.textContent = '✓'; }
+      row.addEventListener('click', () => {
+        const next = !row.classList.contains('checked');
+        row.classList.toggle('checked', next);
+        box.textContent = next ? '✓' : '';
+        localStorage.setItem(key, next ? '1' : '0');
+      });
+    });
+
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const dayGroups = document.querySelectorAll('.day-group');
+    function applyFilter(filter) {
+      dayGroups.forEach((group) => {
+        let visibleCount = 0;
+        group.querySelectorAll('.econ-row').forEach((r) => {
+          const cats = (r.dataset.cat || '').split(' ');
+          const isPast = cats.includes('past');
+          const show = filter === 'all' ? !isPast : filter === 'past' ? isPast : cats.includes(filter);
+          r.classList.toggle('hidden', !show);
+          if (show) visibleCount += 1;
+        });
+        group.classList.toggle('hidden', visibleCount === 0);
+      });
+    }
+    applyFilter('all');
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyFilter(btn.dataset.filter);
+      });
+    });
+  </script>
+</body>
+</html>

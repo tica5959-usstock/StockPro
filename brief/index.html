@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)" />
+  <title>증시 브리핑 · StockPro</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --surface: #ffffff;
+      --surface-sub: #f0f2f5;
+      --border: #e2e5ea;
+      --text: #111827;
+      --text-sub: #4b5563;
+      --accent: #0f172a;
+      --accent-text: #ffffff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0e14;
+        --surface: #141923;
+        --surface-sub: #1c2331;
+        --border: #252e3f;
+        --text: #f3f4f6;
+        --text-sub: #cbd5e1;
+        --accent: #e2e8f0;
+        --accent-text: #0f172a;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* 상단 고정 탭 바 (라이트/다크 자동, 모바일 가로 스크롤) */
+    .tabbar {
+      flex: 0 0 auto;
+      position: relative;
+      z-index: 10;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .tabbar-inner {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 9px 12px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .tabbar-inner::-webkit-scrollbar { display: none; }
+
+    .tab {
+      flex: 0 0 auto;
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-sub);
+      color: var(--text-sub);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.2;
+      padding: 9px 15px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tab:hover { color: var(--text); }
+    .tab:focus-visible { outline: 2px solid var(--text-sub); outline-offset: 2px; }
+    .tab[aria-selected="true"] {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    /* 본문: 선택된 탭 페이지를 전체 높이 iframe으로 표시 */
+    main {
+      flex: 1 1 auto;
+      position: relative;
+      min-height: 0;
+      background: var(--bg);
+    }
+
+    .frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: var(--bg);
+      display: block;
+    }
+    .frame[hidden] { display: none; }
+
+    .note {
+      margin: 0;
+      padding: 24px 16px;
+      color: var(--text-sub);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    @media (min-width: 760px) {
+      .tabbar-inner { padding: 12px 24px; gap: 8px; }
+      .tab { font-size: 15px; padding: 10px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="tabbar">
+    <div class="tabbar-inner" id="tabs" role="tablist" aria-label="증시 브리핑 페이지"></div>
+  </header>
+
+  <main id="views"></main>
+
+  <script src="tabs.js"></script>
+  <script>
+    (function () {
+      var tabs = window.BRIEF_TABS || [];
+      var bar = document.getElementById('tabs');
+      var views = document.getElementById('views');
+
+      if (!tabs.length) {
+        views.innerHTML = '<p class="note">탭 목록(brief/tabs.js)이 비어 있습니다. window.BRIEF_TABS 배열에 항목을 추가해 주세요.</p>';
+        return;
+      }
+
+      var frames = {};
+      var current = null;
+
+      function hashId() {
+        return decodeURIComponent(location.hash.replace(/^#\/?/, '')).trim();
+      }
+
+      function indexOfId(id) {
+        for (var i = 0; i < tabs.length; i++) {
+          if (tabs[i].id === id) return i;
+        }
+        return -1;
+      }
+
+      tabs.forEach(function (t) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tab';
+        b.textContent = t.label;
+        b.setAttribute('role', 'tab');
+        b.setAttribute('aria-selected', 'false');
+        b.setAttribute('aria-controls', 'view-' + t.id);
+        b.dataset.id = t.id;
+        b.addEventListener('click', function () {
+          select(t.id, true);
+        });
+        bar.appendChild(b);
+      });
+
+      function select(id, updateHash) {
+        var i = indexOfId(id);
+        if (i < 0) i = 0;
+        var t = tabs[i];
+
+        if (!frames[t.id]) {
+          var f = document.createElement('iframe');
+          f.className = 'frame';
+          f.id = 'view-' + t.id;
+          f.title = t.label;
+          f.src = t.href;
+          views.appendChild(f);
+          frames[t.id] = f;
+        }
+
+        Object.keys(frames).forEach(function (k) {
+          frames[k].hidden = (k !== t.id);
+        });
+        current = t.id;
+
+        Array.prototype.forEach.call(bar.children, function (b) {
+          var on = (b.dataset.id === t.id);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+          if (on && b.scrollIntoView) {
+            b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          }
+        });
+
+        document.title = t.label + ' · StockPro';
+        if (updateHash && hashId() !== t.id) {
+          history.replaceState(null, '', '#' + t.id);
+        }
+      }
+
+      var start = hashId();
+      if (indexOfId(start) < 0) {
+        start = tabs[0].id;
+        history.replaceState(null, '', '#' + start);
+      }
+      select(start, false);
+
+      window.addEventListener('hashchange', function () {
+        var id = hashId();
+        if (id !== current) select(id, false);
+      });
+    })();
+  </script>
+</body>
+</html>

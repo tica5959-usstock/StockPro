@@ -1,0 +1,747 @@
+window.KR_MARKET_DATA = {
+  headerDate: "2026.12.11 (금) 마감 · 10월~누적",
+  topStocksTime: "12/11 14:56 기준",
+  kpis: [
+    { label: "코스피 (KOSPI)", val: "5,064.32", sub: "🔵 -5.36% (-286.77p)", cls: "down" },
+    { label: "코스닥 (KOSDAQ)", val: "707.88", sub: "🔵 -3.53% (-25.90p)", cls: "down" },
+    { label: "코스피 수급", val: "-2조 6,909억", valCls: "down", sub: "외인 6일째 순매도 · 기관 -5,391억", cls: "" },
+    { label: "시장 모드", val: "방어 모드", sub: "매도 사이드카 · 코스피 거래 12.9조", cls: "" }
+  ]
+};
+
+const MONTHS = [
+  {
+    id: '2026-12',
+    label: '2026년 12월',
+    daysCountText: '9거래일 (진행 중)',
+    summary: '12월 초(12/1~3) 외국인 순매수로 코스피 5,500선을 되찾았으나, 12/4 오픈AI 쇼크와 12/11 엔스케일 자금난·CPI 경계감으로 방어 모드가 이어졌습니다. 지수 변동성 속에서도 정보보안·로봇·전력기기·반도체 기판 순환매가 강했습니다.',
+    themeStats: [
+      { name: '🔐 정보보안 · 양자보안', days: 9, metric: '9일 / 9일', leadStocks: '지니언스, 아톤, 엑스게이트, 안랩, 엔키화이트햇' },
+      { name: '🤖 피지컬 AI · 로봇·휴머노이드', days: 7, metric: '7일 / 9일', leadStocks: '한국피아이엠, 에이엘로봇, 레인보우로보틱스, 로보티즈' },
+      { name: '💾 AI 반도체 · 메모리', days: 4, metric: '4일 / 9일', leadStocks: 'SK하이닉스, 삼성전자, 한미반도체' },
+      { name: '🧩 반도체 기판 (PCB)', days: 4, metric: '4일 / 9일', leadStocks: '삼성전기, 심텍, 대덕전자, LG이노텍' },
+      { name: '⚡ 전력기기 · 전선', days: 3, metric: '3일 / 9일', leadStocks: 'LS ELECTRIC, 가온전선, 대원전선, 효성중공업' },
+      { name: '🔋 2차전지 · 소재', days: 2, metric: '2일 / 9일', leadStocks: '삼성SDI, LG에너지솔루션, 포스코퓨처엠' }
+    ]
+  },
+  {
+    id: '2026-11',
+    label: '2026년 11월',
+    daysCountText: '21거래일 (전체 마감)',
+    summary: '한 달 내내 반도체 밸류체인(64.8조)과 전자부품·기판(9.2조)이 중심을 잡았고, 하순(11/23~30)에는 젠슨 황 복귀·증안펀드 기대 속에 로봇(휴림로봇·레인보우로보틱스)과 보안주(안랩·지니언스)가 급등했습니다.',
+    themeStats: [
+      { name: '💾 반도체 (메모리·장비·HBM)', days: 17, metric: '64.8조 · 17일', leadStocks: 'SK하이닉스, 삼성전자, 주성엔지니어링, 한미반도체' },
+      { name: '🧩 전자부품 · 반도체 기판', days: 18, metric: '9.2조 · 18일', leadStocks: '삼성전기, 이수페타시스, 코리아써키트, 심텍, LG이노텍' },
+      { name: '🔐 소프트웨어 · 정보보안', days: 21, metric: '7.1조 · 21일', leadStocks: '지니언스, 안랩, 라온시큐어, 삼성에스디에스, LG씨엔에스' },
+      { name: '🧬 제약 · 바이오', days: 21, metric: '6.2조 · 21일', leadStocks: '한미약품, 에이비엘바이오, 셀트리온, 삼성바이오로직스' },
+      { name: '🔋 2차전지 · ESS', days: 11, metric: '5.0조 · 11일', leadStocks: '삼성SDI, 에코프로, 에코프로비엠, 금양그린파워' },
+      { name: '🤖 AI로봇 · 휴머노이드', days: 15, metric: '3.8조 · 15일', leadStocks: '빅웨이브로보틱스, 삼현, 로보티즈, 레인보우로보틱스' },
+      { name: '⚡ 전력 · 에너지장비', days: 14, metric: '3.4조 · 14일', leadStocks: '효성중공업, HD현대일렉트릭, LS ELECTRIC, 가온전선' }
+    ]
+  },
+  {
+    id: '2026-10',
+    label: '2026년 10월',
+    daysCountText: '20거래일 (전체 마감)',
+    summary: '10월 20거래일 동안 거래대금 합계 1위는 반도체(61.0조·19일 등장)였고, 전자부품·2차전지·제약바이오·소프트웨어가 뒤를 이었습니다. 월중 10/15 급락(-7.57%) 후 하순에는 반도체·제약바이오 중심으로 회복했습니다.',
+    themeStats: [
+      { name: '💾 반도체', days: 19, metric: '61.0조 · 19일', leadStocks: '삼성전자, SK하이닉스, 한미반도체 (74종목)' },
+      { name: '🧩 전자부품 · 기판', days: 16, metric: '8.2조 · 16일', leadStocks: '삼성전기, 금호전기, 성호전자, 이수페타시스, 코리아써키트' },
+      { name: '🔋 2차전지', days: 16, metric: '7.4조 · 16일', leadStocks: '삼성SDI, LG에너지솔루션, 에코프로, 에코프로비엠' },
+      { name: '🧬 제약 · 바이오', days: 19, metric: '5.9조 · 19일', leadStocks: '한미약품, 로킷헬스케어, 메쥬' },
+      { name: '💻 소프트웨어', days: 19, metric: '5.6조 · 19일', leadStocks: '보안·AI 소프트웨어 주요주' },
+      { name: '🤖 AI로봇', days: 12, metric: '3.3조 · 12일', leadStocks: '로봇·자동화 주요주' },
+      { name: '🏗️ 건설 · 건자재', days: 13, metric: '3.2조 · 13일', leadStocks: '삼성E&A, 삼표시멘트, 금호건설, 현대건설' }
+    ]
+  }
+];
+
+const WEEKS = [
+  {
+    id: '2026-12-W1',
+    month: '2026-12',
+    label: '12월 1주 (12/07~11)',
+    kospiRange: '5,223.94 → 5,064.32 (-3.06%)',
+    kosdaqRange: '707.27 → 707.88 (+0.09%)',
+    summary: '목요일(12/10)까지 FOMC를 소화하며 반등했으나, 금요일(12/11) 미 엔스케일 AI 데이터센터 자금난 여파로 외국인 -2.69조 투매가 나오며 매도 사이드카가 발동했습니다. 주간 주도 축은 정보보안(5일 연속 등장)·로봇·2차전지 순환매였습니다.',
+    themeStats: [
+      { name: '🔐 정보보안 · 양자보안', days: 5, leadStocks: '지니언스, 아톤, 안랩, 엔키화이트햇, 한국정보인증' },
+      { name: '🤖 로봇 · 휴머노이드', days: 3, leadStocks: '에이엘로봇, 한국피아이엠, 로보티즈, 레인보우로보틱스' },
+      { name: '🔋 2차전지 · 소재', days: 2, leadStocks: '삼성SDI, LG에너지솔루션, 포스코퓨처엠' },
+      { name: '💾 AI 반도체 · 메모리', days: 2, leadStocks: '삼성전자, SK하이닉스' }
+    ]
+  },
+  {
+    id: '2026-11-W5',
+    month: '2026-12',
+    label: '11월 5주 (11/30~12/04)',
+    kospiRange: '5,221.17 → 5,241.55 (+0.39%)',
+    kosdaqRange: '736.55 → 711.39 (-3.42%)',
+    summary: '11/30 외국인 +2.89조 매수로 5,500선까지 올랐으나 12/04 오픈AI 쇼크(-5.01%)로 방어모드로 전환했습니다. 정보보안(엑스게이트 상한가)·로봇·전력기기(BAAJA 법안·구글 협의)가 주도했습니다.',
+    themeStats: [
+      { name: '🔐 정보보안 · 양자보안', days: 5, leadStocks: '엑스게이트, 안랩, 지니언스, 아이씨티케이' },
+      { name: '🤖 로봇 · 휴머노이드', days: 5, leadStocks: '레인보우로보틱스, 로보티즈, 삼현, 클로봇' },
+      { name: '⚡ 전력기기 · 전선', days: 4, leadStocks: 'LS ELECTRIC, 대원전선, 가온전선, 효성중공업' },
+      { name: '🧩 반도체 기판 · 소부장', days: 3, leadStocks: '삼성전기, 심텍, 주성엔지니어링' },
+      { name: '🔥 연료전지 · SOFC', days: 2, leadStocks: '비나텍, 두산퓨얼셀' }
+    ]
+  },
+  {
+    id: '2026-11-W4',
+    month: '2026-11',
+    label: '11월 4주 (11/23~27)',
+    kospiRange: '4,708.54 → 4,915.68 (+4.40%)',
+    kosdaqRange: '635.45 → 708.99 (+11.57%)',
+    summary: '엔비디아 젠슨 황 복귀(+6.32%)와 증안펀드 기대(+4.34%), 미 반도체 급락(-6.16%)으로 사이드카가 세 차례 발동한 변동성 주간입니다. 로봇·지주(한진칼)·정보보안·K뷰티가 강세였습니다.',
+    themeStats: [
+      { name: '🤖 로봇 · 휴머노이드', days: 5, leadStocks: '휴림로봇, 레인보우로보틱스, 로보티즈, 빅웨이브로보틱스' },
+      { name: '🏛️ 지주 · 지배구조', days: 5, leadStocks: '한진칼, 한진칼우' },
+      { name: '🔐 정보보안 · 양자보안', days: 4, leadStocks: '안랩, 지니언스, 라온시큐어, 파수AI' },
+      { name: '💄 K뷰티 · 화장품', days: 3, leadStocks: '에이피알, 코스맥스, 마녀공장' },
+      { name: '🧩 반도체 기판 · 소부장', days: 2, leadStocks: '삼성전기, 심텍, SFA반도체' }
+    ]
+  },
+  {
+    id: '2026-11-W3',
+    month: '2026-11',
+    label: '11월 3주 (11/16~20)',
+    kospiRange: '주간 기록 (KOSTOCK 기준)',
+    kosdaqRange: '전자부품·반도체·AI로봇 순환매',
+    summary: '전자부품(11/16)·반도체(11/17, 19)·AI로봇(11/18)·운송물류(11/20)가 번갈아 주도했습니다. 11/19에는 화장품(본느·삐아)도 +16.8% 급등했습니다.',
+    themeStats: [
+      { name: '💾 반도체 · 소부장', days: 3, leadStocks: '삼성전자, SK하이닉스, 반도체 장비' },
+      { name: '🧩 전자부품 · 기판', days: 2, leadStocks: '삼성전기, 이수페타시스, 덕산하이메탈' },
+      { name: '🤖 AI로봇', days: 2, leadStocks: '로봇 자동화 관련주' },
+      { name: '🚢 운송 · 물류', days: 1, leadStocks: '해운·물류 주요주' }
+    ]
+  },
+  {
+    id: '2026-11-W2',
+    month: '2026-11',
+    label: '11월 2주 (11/09~13)',
+    kospiRange: '주간 기록 (KOSTOCK 기준)',
+    kosdaqRange: '11/11 반도체 기판·HBM 월중 최고 강세',
+    summary: '11/11 코어위브·앤트로픽 훈풍으로 SK하이닉스(4.3조)·삼성전자(3.29조)와 반도체 기판(코리아써키트 +25.6%, 이수페타시스 +19.4%, 심텍 +14.1%)이 월중 최대 강세를 보였습니다.',
+    themeStats: [
+      { name: '💾 반도체 · HBM · 장비', days: 4, leadStocks: 'SK하이닉스, 삼성전자, 주성엔지니어링, 디아이, 테크윙' },
+      { name: '🧩 반도체 기판 (SOCAMM/PCB)', days: 3, leadStocks: '코리아써키트, 심텍, 이수페타시스, 대덕전자' },
+      { name: '🧬 제약 · 바이오', days: 2, leadStocks: '한미약품 등 바이오' },
+      { name: '💻 소프트웨어 · 보안', days: 2, leadStocks: '안랩 등 소프트웨어' }
+    ]
+  },
+  {
+    id: '2026-11-W1',
+    month: '2026-11',
+    label: '11월 1주 (11/02~06)',
+    kospiRange: '11/02 코스피 5,859.08 (+2.24%)',
+    kosdaqRange: '기관 1.2조 매수 · 반도체·조선·전력 반등',
+    summary: '인텔 쇼크를 딛고 기관 매수세로 반등한 첫 주입니다. 반도체·소프트웨어·2차전지·제약바이오·운송물류가 하루씩 순환하며 시장을 받쳤습니다.',
+    themeStats: [
+      { name: '💾 반도체 · 전력기기', days: 2, leadStocks: 'SK하이닉스, 삼성전자, LS일렉트릭, 효성중공업' },
+      { name: '💻 소프트웨어', days: 1, leadStocks: '소프트웨어 주요주' },
+      { name: '🔋 2차전지', days: 1, leadStocks: '2차전지 주요주' },
+      { name: '🧬 제약 · 바이오', days: 1, leadStocks: '바이오 주요주' },
+      { name: '🚢 운송 · 조선', days: 2, leadStocks: '조선·해운·항공' }
+    ]
+  },
+  {
+    id: '2026-10-W5',
+    month: '2026-10',
+    label: '10월 5주 (10/26~30)',
+    kospiRange: '10/29 코스피 5,937.66 (-1.24%)',
+    kosdaqRange: '10/28 135종목 (10월 최다 활발일)',
+    summary: '반도체(10/27~28)에 135종목이 몰리며 10월 중 가장 활발한 장세를 보였고, 제약·바이오(10/26, 29)와 소프트웨어(10/30)가 뒤를 이었습니다.',
+    themeStats: [
+      { name: '💾 반도체', days: 3, leadStocks: '삼성전자, SK하이닉스' },
+      { name: '🧬 제약 · 바이오', days: 2, leadStocks: '로킷헬스케어, 메쥬, 한미약품' },
+      { name: '💻 소프트웨어', days: 1, leadStocks: '소프트웨어 주요주' }
+    ]
+  },
+  {
+    id: '2026-10-W4',
+    month: '2026-10',
+    label: '10월 4주 (10/19~23)',
+    kospiRange: '주간 기록 (KOSTOCK 기준)',
+    kosdaqRange: '2차전지·반도체·전자부품 순환',
+    summary: '주초 2차전지(83종목) 강세 이후 제약바이오·반도체(87종목)·소프트웨어·전자부품이 고르게 움직였습니다.',
+    themeStats: [
+      { name: '🔋 2차전지', days: 1, leadStocks: 'LG에너지솔루션, 삼성SDI, 에코프로' },
+      { name: '💾 반도체', days: 1, leadStocks: '반도체 주요주' },
+      { name: '🧩 전자부품', days: 1, leadStocks: '삼성전기, 이수페타시스' },
+      { name: '🧬 제약 · 바이오', days: 1, leadStocks: '바이오 주요주' },
+      { name: '💻 소프트웨어', days: 1, leadStocks: '소프트웨어 주요주' }
+    ]
+  },
+  {
+    id: '2026-10-W3',
+    month: '2026-10',
+    label: '10월 3주 (10/12~16)',
+    kospiRange: '10/15 코스피 5,554.22 (-7.57%)',
+    kosdaqRange: '급락일 바이오·유통 방어 후 10/16 반도체 반등',
+    summary: '10/15 급락(-7.57%) 당시 제약·바이오와 유통·소비재가 버틴 뒤, 금요일(10/16) 반도체 111종목이 급반등하며 거래대금을 끌어올렸습니다.',
+    themeStats: [
+      { name: '🧬 제약 · 바이오', days: 2, leadStocks: '제약·바이오 주요주' },
+      { name: '💾 반도체', days: 1, leadStocks: '반도체 111종목 반등' },
+      { name: '🏗️ 건설 · 건자재', days: 1, leadStocks: '삼성E&A, 현대건설' },
+      { name: '🚢 운송 · 물류', days: 1, leadStocks: '팬오션, HMM' }
+    ]
+  },
+  {
+    id: '2026-10-W2',
+    month: '2026-10',
+    label: '10월 2주 (10/06~08)',
+    kospiRange: '한글날(10/09) 휴장 · 3거래일',
+    kosdaqRange: '소프트웨어 · 제약바이오 · 2차전지',
+    summary: '연휴 사이 3거래일 동안 소프트웨어(95종목)·제약바이오·2차전지가 하루씩 주도 테마를 맡았습니다.',
+    themeStats: [
+      { name: '💻 소프트웨어', days: 1, leadStocks: '소프트웨어 95종목' },
+      { name: '🧬 제약 · 바이오', days: 1, leadStocks: '바이오 주요주' },
+      { name: '🔋 2차전지', days: 1, leadStocks: '2차전지 주요주' }
+    ]
+  },
+  {
+    id: '2026-10-W1',
+    month: '2026-10',
+    label: '10월 1주 (10/01~02)',
+    kospiRange: '개천절 연휴 전 2거래일',
+    kosdaqRange: '반도체 · 통신장비',
+    summary: '10월 첫 두 거래일은 반도체(105종목)와 통신장비(76종목)에 자금이 집중됐습니다.',
+    themeStats: [
+      { name: '💾 반도체', days: 1, leadStocks: '반도체 105종목' },
+      { name: '📡 통신장비', days: 1, leadStocks: '통신장비 76종목' }
+    ]
+  }
+];
+
+const DAILY_DATA = [
+  // === 2026-12 (12/07~11) ===
+  {
+    date: '2026-12-11', month: '2026-12', week: '2026-12-W1', label: '12/11(금)',
+    kospi: '5,064.32', kospiPct: -5.36, kosdaq: '707.88', kosdaqPct: -3.53,
+    supply: '외인 -2조 6,909억 · 기관 -5,391억 · 매도 사이드카',
+    note: '※ 삼성전자·SK하이닉스 중복 편입 왜곡을 뺀 순수 테마별 거래대금 순입니다. (14:56 스캔)',
+    themes: [
+      {
+        rank: '1위', name: '🤖 피지컬 AI · 휴머노이드 로봇', vol: '1조 4,025억',
+        stocks: [
+          { name: '한국피아이엠', vol: '2,387억', chg: '+19.6%', dir: 'up' },
+          { name: '로보티즈', vol: '2,323억', chg: '+3.2%', dir: 'up' },
+          { name: '빅웨이브로보틱스', vol: '2,195억', chg: '+6.7%', dir: 'up' },
+          { name: '레인보우로보틱스', vol: '2,131억', chg: '0.0%', dir: '' },
+          { name: '에스피지', vol: '2,059억', chg: '+0.2%', dir: 'up' }
+        ]
+      },
+      {
+        rank: '2위', name: '🧩 반도체 기판 (FC-BGA · PCB)', vol: '1조 2,969억',
+        stocks: [
+          { name: '삼성전기', vol: '7,543억', chg: '-7.8%', dir: 'down' },
+          { name: '심텍', vol: '1,128억', chg: '-6.9%', dir: 'down' },
+          { name: '대덕전자', vol: '925억', chg: '-4.9%', dir: 'down' },
+          { name: '이수페타시스', vol: '828억', chg: '-7.1%', dir: 'down' }
+        ]
+      },
+      {
+        rank: '3위', name: '🔐 정보보안', vol: '1조 2,948억',
+        stocks: [
+          { name: '엔키화이트햇 (신규상장)', vol: '10,813억', chg: '+225.4%', dir: 'up' },
+          { name: '안랩', vol: '1,135억', chg: '+4.0%', dir: 'up' },
+          { name: '드림시큐리티', vol: '314억', chg: '-1.8%', dir: 'down' }
+        ]
+      },
+      {
+        rank: '4위', name: '💾 AI 반도체 · 메모리 대형주', vol: '7조 8,000억+',
+        stocks: [
+          { name: 'SK하이닉스', vol: '40,077억', chg: '-7.5%', dir: 'down' },
+          { name: '삼성전자', vol: '31,648억', chg: '-5.4%', dir: 'down' },
+          { name: 'SK스퀘어', vol: '3,206억', chg: '-8.3%', dir: 'down' }
+        ]
+      },
+      {
+        rank: '5위', name: '🚗 자동차 · 부품', vol: '5,375억',
+        stocks: [
+          { name: '현대모비스', vol: '2,916억', chg: '-1.7%', dir: 'down' },
+          { name: '한국피아이엠', vol: '2,387억', chg: '+19.6%', dir: 'up' },
+          { name: '화신정공', vol: '757억', chg: '+18.4%', dir: 'up' }
+        ]
+      }
+    ]
+  },
+  {
+    date: '2026-12-10', month: '2026-12', week: '2026-12-W1', label: '12/10(목)',
+    kospi: '5,351.09', kospiPct: 1.71, kosdaq: '733.78', kosdaqPct: 1.26,
+    supply: '외인 -4,634억(5일째) · 기관 +2,141억 · 동시만기일',
+    note: '※ Stock-Brain 장 마감 일지 기준 당일 주도 테마와 주요 종목 기록입니다.',
+    themes: [
+      {
+        rank: '1위', name: '🔐 정보보안', vol: '주도',
+        stocks: [
+          { name: '지니언스', vol: '4,232억', chg: '+7.77%', dir: 'up' },
+          { name: '삼성에스디에스', vol: '2,734억', chg: '+5.76%', dir: 'up' },
+          { name: '아톤', vol: '2,428억', chg: '+5.56%', dir: 'up' }
+        ]
+      },
+      {
+        rank: '2위', name: '💾 AI 반도체 · 메모리', vol: '강세',
+        stocks: [
+          { name: '삼성전자', vol: '—', chg: '장중 +3%대', dir: 'up' },
+          { name: 'SK하이닉스', vol: '—', chg: '장중 +3%대', dir: 'up' }
+        ]
+      },
+      {
+        rank: '3위', name: '🤖 로봇 · 휴머노이드', vol: '혼조',
+        stocks: [
+          { name: '레인보우로보틱스', vol: '—', chg: '+3.97%', dir: 'up' },
+          { name: '에이엘로봇', vol: '734억', chg: '-4.98%', dir: 'down' }
+        ]
+      }
+    ]
+  },
+  {
+    date: '2026-12-09', month: '2026-12', week: '2026-12-W1', label: '12/09(수)',
+    kospi: '5,260.88', kospiPct: -1.27, kosdaq: '724.63', kosdaqPct: -0.67,
+    supply: '외인 -9,208억(4일째) · 기관 -3,722억 · 개인 +3,438억',
+    note: '※ FOMC 당일 관망세 속 로봇·정보보안 순환매가 이어졌습니다.',
+    themes: [
+      {
+        rank: '1위', name: '🤖 로봇 · 휴머노이드', vol: '주도',
+        stocks: [
+          { name: '에이엘로봇', vol: '4,099억', chg: '+19.72%', dir: 'up' },
+          { name: '레인보우로보틱스', vol: '838억', chg: '—', dir: '' },
+          { name: '케이엔솔', vol: '—', chg: '장중 +16.94%', dir: 'up' }
+        ]
+      },
+      {
+        rank: '2위', name: '🔐 정보보안', vol: '강세',
+        stocks: [
+          { name: '삼성에스디에스', vol: '1,674억', chg: '—', dir: '' },
+          { name: '이글루', vol: '896억', chg: '—', dir: '' },
+          { name: '한국전자인증', vol: '—', chg: '장중 상한가', dir: 'up' }
+        ]
+      },
+      {
+        rank: '3위', name: '🔋 2차전지 · 소재', vol: '혼조',
+        stocks: [
+          { name: 'LG에너지솔루션', vol: '—', chg: '+1.99%', dir: 'up' },
+          { name: '포스코퓨처엠', vol: '—', chg: '-2.02%', dir: 'down' }
+        ]
+      }
+    ]
+  },
+  {
+    date: '2026-12-08', month: '2026-12', week: '2026-12-W1', label: '12/08(화)',
+    kospi: '5,328.41', kospiPct: 2.00, kosdaq: '729.53', kosdaqPct: 3.15,
+    supply: '외인 -1조 50억(3일째) · 기관 +3,083억 · 갭하락 후 고가 마감',
+    note: '※ LG엔솔 생산 재개·전고체 기대로 2차전지가 반등하고 보안·SW 상한가가 다수 나왔습니다.',
+    themes: [
+      {
+        rank: '1위', name: '🔋 2차전지 · 소재', vol: '주도',
+        stocks: [
+          { name: '삼성SDI', vol: '2,183억', chg: '+7.47%', dir: 'up' },
+          { name: 'LG에너지솔루션', vol: '1,294억', chg: '+7.95%', dir: 'up' },
+          { name: '포스코퓨처엠', vol: '683억', chg: '+8.99%', dir: 'up' },
+          { name: '이수스페셜티케미컬', vol: '—', chg: '+19.67%', dir: 'up' }
+        ]
+      },
+      {
+        rank: '2위', name: '🔐 정보보안 · SW', vol: '강세',
+        stocks: [
+          { name: '에스피소프트', vol: '3,390억', chg: '2연상', dir: 'up' },
+          { name: '지니언스', vol: '2,708억', chg: '—', dir: '' },
+          { name: '안랩', vol: '1,349억', chg: '—', dir: '' },
+          { name: '이글루', vol: '1,157억', chg: '2연상', dir: 'up' }
+        ]
+      }
+    ]
+  },
+  {
+    date: '2026-12-07', month: '2026-12', week: '2026-12-W1', label: '12/07(월)',
+    kospi: '5,223.94', kospiPct: -0.34, kosdaq: '707.27', kosdaqPct: -0.58,
+    supply: '외인 -5,863억 · 기관 -3,037억',
+    note: '※ 미 AI 반도체 조정 속 양자·정보보안 테마로 수급이 집중된 하루였습니다.',
+    themes: [
+      {
+        rank: '1위', name: '🔐 양자 · 정보보안', vol: '단독 주도',
+        stocks: [
+          { name: '지니언스', vol: '3,760억', chg: '+29.96%', dir: 'up' },
+          { name: '한컴위드', vol: '2,416억', chg: '+24.24%', dir: 'up' },
+          { name: '아톤', vol: '2,368억', chg: '+29.89%', dir: 'up' }
+        ]
+      }
+    ]
+  },
+  // === 2026-12 (12/01~04, 11월 5주) ===
+  {
+    date: '2026-12-04', month: '2026-12', week: '2026-11-W5', label: '12/04(금)',
+    kospi: '5,241.55', kospiPct: -5.01, kosdaq: '711.39', kosdaqPct: -5.92,
+    supply: '외인 -9,579억 · 기관 +6,796억 · 방어모드 전환',
+    note: '※ 오픈AI 성장 둔화 보도로 급락했으나 양자·정보보안 테마만 유일하게 상승했습니다.',
+    themes: [
+      {
+        rank: '1위', name: '🔐 정보보안 · 양자보안', vol: '유일 상승',
+        stocks: [
+          { name: '엑스게이트', vol: '5,496억', chg: '+22.6%', dir: 'up' },
+          { name: '한국정보인증', vol: '—', chg: '+27.6%', dir: 'up' },
+          { name: '파수AI', vol: '—', chg: '+16.1%', dir: 'up' }
+        ]
+      },
+      {
+        rank: '2위', name: '💾 AI 반도체 · 메모리', vol: '거래 1위',
+        stocks: [
+          { name: 'SK하이닉스', vol: '10조 2,723억', chg: '-6.58%', dir: 'down' },
+          { name: '삼성전자', vol: '7조 444억', chg: '-5.97%', dir: 'down' }
+        ]
+      },
+      {
+        rank: '3위', name: '⚡ 전력기기 · 전선', vol: '차익 매물',
+        stocks: [
+          { name: 'LS ELECTRIC', vol: '—', chg: '-10.00%', dir: 'down' },
+          { name: 'HD현대일렉트릭', vol: '—', chg: '-10.81%', dir: 'down' }
+        ]
+      }
+    ]
+  },
+  {
+    date: '2026-12-03', month: '2026-12', week: '2026-11-W5', label: '12/03(목)',
+    kospi: '5,518.27', kospiPct: 3.17, kosdaq: '756.13', kosdaqPct: 3.27,
+    supply: '외인 +7,391억(6일 연속) · 코스닥 외인 +2,101억',
+    note: '※ 전력기기·전선과 반도체 기판이 지수를 끌어올리며 코스피 5,500선을 탈환했습니다.',
+    themes: [
+      {
+        rank: '1위', name: '⚡ 전력기기 · 전선', vol: '급등 주도',
+        stocks: [
+          { name: 'LS ELECTRIC', vol: '4,184억', chg: '+12.99%', dir: 'up' },
+          { name: '두산에너빌리티', vol: '4,068억', chg: '+12.32%', dir: 'up' },
+          { name: '대원전선', vol: '3,535억', chg: '+6.26%', dir: 'up' },
+          { name: 'HD현대일렉트릭', vol: '—', chg: '+18.05%', dir: 'up' }
+        ]
+      },
+      {
+        rank: '2위', name: '🧩 반도체 기판 · 소부장', vol: '강세',
+        stocks: [
+          { name: '삼성전기', vol: '1조 7,679억', chg: '+6.13%', dir: 'up' },
+          { name: '심텍', vol: '—', chg: '+8%대', dir: 'up' }
+        ]
+      },
+      {
+        rank: '3위', name: '🔐 정보보안 · 양자보안', vol: '상한가',
+        stocks: [
+          { name: '엑스게이트', vol: '3,306억', chg: '+29.90%', dir: 'up' },
+          { name: '아이씨티케이', vol: '—', chg: '+29.42%', dir: 'up' }
+        ]
+      }
+    ]
+  },
+  {
+    date: '2026-12-02', month: '2026-12', week: '2026-11-W5', label: '12/02(수)',
+    kospi: '5,333.05', kospiPct: 0.92, kosdaq: '732.33', kosdaqPct: 0.08,
+    supply: '외인 +7,928억(5일 연속) · 기관 -9,849억',
+    note: '※ 삼성전기(+9.25%)가 이끄는 반도체 기판과 미 BAAJA 법안 전력·전선이 시장을 양분했습니다.',
+    themes: [
+      {
+        rank: '1위', name: '🧩 반도체 기판 · 소부장', vol: '1조 8,641억',
+        stocks: [
+          { name: '삼성전기', vol: '6,728억', chg: '+9.25%', dir: 'up' },
+          { name: '심텍', vol: '1,210억', chg: '+8.00%', dir: 'up' },
+          { name: '주성엔지니어링', vol: '—', chg: '+5.31%', dir: 'up' }
+        ]
+      },
+      {
+        rank: '2위', name: '⚡ 전력기기 · 전선', vol: '1조 6,126억',
+        stocks: [
+          { name: '가온전선', vol: '1,200억', chg: '+13.33%', dir: 'up' },
+          { name: '대원전선', vol: '—', chg: '+17.92%', dir: 'up' },
+          { name: '산일전기', vol: '—', chg: '+11.66%', dir: 'up' }
+        ]
+      },
+      {
+        rank: '3위', name: '🤖 로봇 · 휴머노이드', vol: '7,729억',
+        stocks: [
+          { name: '로보티즈', vol: '—', chg: '+2.34%', dir: 'up' },
+          { name: '삼현', vol: '—', chg: '+0.88%', dir: 'up' }
+        ]
+      }
+    ]
+  },
+  {
+    date: '2026-12-01', month: '2026-12', week: '2026-11-W5', label: '12/01(화)',
+    kospi: '5,315.95', kospiPct: 1.82, kosdaq: '740.14', kosdaqPct: 0.49,
+    supply: '외인 +6,400억(4일 연속) · 기관 -4,633억',
+    note: '※ 로봇·보안·연료전지(스페이스X 보도) 삼각 구도로 4거래일 연속 상승했습니다.',
+    themes: [
+      {
+        rank: '1위', name: '🤖 로봇 · 휴머노이드', vol: '1조 2,108억',
+        stocks: [
+          { name: '레인보우로보틱스', vol: '3,232억', chg: '+4.01%', dir: 'up' },
+          { name: '코스모로보틱스', vol: '—', chg: '+23.02%', dir: 'up' }
+        ]
+      },
+      {
+        rank: '2위', name: '🔐 정보보안 · 양자보안', vol: '8,800억',
+        stocks: [
+          { name: '엑스게이트', vol: '1,644억', chg: '+5.23%', dir: 'up' },
+          { name: '안랩', vol: '1,246억', chg: '+0.11%', dir: 'up' },
+          { name: '아이씨티케이', vol: '905억', chg: '+20.26%', dir: 'up' }
+        ]
+      },
+      {
+        rank: '3위', name: '🔥 연료전지 · SOFC', vol: '5,424억',
+        stocks: [
+          { name: '비나텍', vol: '1,114억', chg: '+24.0%', dir: 'up' },
+          { name: '두산퓨얼셀', vol: '—', chg: '+14.65%', dir: 'up' }
+        ]
+      }
+    ]
+  },
+
+  // === 2026-11 (11/02~11/30) ===
+  {
+    date: '2026-11-30', month: '2026-11', week: '2026-11-W5', label: '11/30(월)',
+    kospi: '5,221.17', kospiPct: 6.21, kosdaq: '736.55', kosdaqPct: 3.89,
+    supply: '외인 +2조 8,952억(3개월 반 최대) · 매수 사이드카',
+    note: '※ 증안펀드 기대와 미 반도체 랠리로 코스피 +6.21% 급등, 로봇·보안이 3조 넘게 몰렸습니다.',
+    themes: [
+      {
+        rank: '1위', name: '🤖 로봇 · 휴머노이드', vol: '2조 657억',
+        stocks: [
+          { name: '레인보우로보틱스', vol: '—', chg: '돌파', dir: 'up' },
+          { name: '삼현 · 로보티즈', vol: '—', chg: '돌파', dir: 'up' }
+        ]
+      },
+      {
+        rank: '2위', name: '🔐 정보보안 · 양자보안', vol: '1조 117억',
+        stocks: [
+          { name: '안랩 · 지니언스 · 엑스게이트', vol: '—', chg: '강세', dir: 'up' }
+        ]
+      },
+      {
+        rank: '3위', name: '📈 증권 · 증시안정 수혜', vol: '4,770억',
+        stocks: [
+          { name: '키움증권 · 미래에셋증권', vol: '—', chg: '강세', dir: 'up' }
+        ]
+      }
+    ]
+  },
+  {
+    date: '2026-11-27', month: '2026-11', week: '2026-11-W4', label: '11/27(금)',
+    kospi: '4,915.68', kospiPct: 4.34, kosdaq: '708.99', kosdaqPct: 8.13,
+    supply: '외인 +1조 1,299억 · 코스닥 매수 사이드카',
+    note: '※ 증안펀드 가동 기대에 코스닥 +8.13% 급등, 로봇·보안이 주도했습니다.',
+    themes: [
+      {
+        rank: '1위', name: '🤖 로봇 · 휴머노이드', vol: '1조 5,166억',
+        stocks: [
+          { name: '레인보우로보틱스', vol: '4,126억', chg: '+13.70%', dir: 'up' },
+          { name: '로보티즈', vol: '3,148억', chg: '+7.84%', dir: 'up' },
+          { name: '클로봇', vol: '1,439억', chg: '+29.87%', dir: 'up' }
+        ]
+      },
+      {
+        rank: '2위', name: '🔐 정보보안 · 사이버보안', vol: '6,994억',
+        stocks: [
+          { name: '안랩', vol: '5,032억', chg: '+6.08%', dir: 'up' },
+          { name: '라온시큐어', vol: '—', chg: '+20.34%', dir: 'up' }
+        ]
+      },
+      {
+        rank: '3위', name: '💄 K뷰티 · 화장품', vol: '4,386억',
+        stocks: [
+          { name: '에이피알 · 코스맥스', vol: '—', chg: '강세', dir: 'up' }
+        ]
+      }
+    ]
+  },
+  {
+    date: '2026-11-26', month: '2026-11', week: '2026-11-W4', label: '11/26(목)',
+    kospi: '4,711.21', kospiPct: 0.29, kosdaq: '655.71', kosdaqPct: 0.78,
+    supply: '외인 -1,137억 · 기관 +7,508억(4일 연속)',
+    note: '※ 한은 금리 인상(3.25%)으로 상승분을 반납했으나 로봇·보안·K뷰티가 버텼습니다.',
+    themes: [
+      {
+        rank: '1위', name: '🤖 로봇 · 휴머노이드', vol: '주도',
+        stocks: [
+          { name: '로보티즈', vol: '884억', chg: '강세', dir: 'up' },
+          { name: '현대오토에버 · 에스피지', vol: '—', chg: '강세', dir: 'up' }
+        ]
+      },
+      {
+        rank: '2위', name: '🔐 정보보안', vol: '강세',
+        stocks: [
+          { name: '안랩', vol: '2,584억', chg: '—', dir: '' },
+          { name: '라온시큐어', vol: '360억', chg: '—', dir: '' }
+        ]
+      }
+    ]
+  },
+  {
+    date: '2026-11-25', month: '2026-11', week: '2026-11-W4', label: '11/25(수)',
+    kospi: '4,697.51', kospiPct: -6.16, kosdaq: '650.64', kosdaqPct: -2.29,
+    supply: '외인 -1조 8,994억 · 매도 사이드카(삼성전자 -9.87%)',
+    note: '※ 지수 -6% 폭락 속에서도 정보보안·로봇·K뷰티에 역주행 매수세가 몰렸습니다.',
+    themes: [
+      {
+        rank: '1위', name: '🔐 정보보안 · 사이버보안', vol: '9,032억',
+        stocks: [
+          { name: '안랩', vol: '5,645억', chg: '+29.96%', dir: 'up' },
+          { name: '지니언스', vol: '3,387억', chg: '+17.09%', dir: 'up' },
+          { name: '파수AI', vol: '457억', chg: '+29.95%', dir: 'up' }
+        ]
+      },
+      {
+        rank: '2위', name: '🤖 로봇 · 피지컬AI', vol: '9,721억',
+        stocks: [
+          { name: '로보티즈', vol: '2,659억', chg: '-4.42%', dir: 'down' },
+          { name: '휴림로봇', vol: '2,177억', chg: '-1.88%', dir: 'down' }
+        ]
+      }
+    ]
+  },
+  {
+    date: '2026-11-24', month: '2026-11', week: '2026-11-W4', label: '11/24(화)',
+    kospi: '5,006.03', kospiPct: 6.32, kosdaq: '665.88', kosdaqPct: 4.79,
+    supply: '외인 +7,392억 · 기관 +8,682억 · 매수 사이드카',
+    note: '※ 엔비디아 젠슨 황 CEO 복귀 의결로 급등, 로봇·피지컬AI가 1위를 차지했습니다.',
+    themes: [
+      {
+        rank: '1위', name: '🤖 로봇 · 피지컬AI', vol: '7,437억',
+        stocks: [
+          { name: '휴림로봇', vol: '1,526억', chg: '+29.90%', dir: 'up' },
+          { name: '로보티즈', vol: '—', chg: '+19.51%', dir: 'up' },
+          { name: '레인보우로보틱스', vol: '—', chg: '+17.41%', dir: 'up' },
+          { name: '삼현', vol: '1,008억', chg: '+16.88%', dir: 'up' }
+        ]
+      },
+      {
+        rank: '2위', name: '💾 반도체 · AI서버/기판', vol: '4,949억',
+        stocks: [
+          { name: 'SK하이닉스', vol: '4조 900억', chg: '+6.73%', dir: 'up' },
+          { name: '삼성전자', vol: '3조 1,500억', chg: '+6.70%', dir: 'up' },
+          { name: '삼성전기', vol: '—', chg: '+10.28%', dir: 'up' }
+        ]
+      }
+    ]
+  },
+  {
+    date: '2026-11-23', month: '2026-11', week: '2026-11-W4', label: '11/23(월)',
+    kospi: '4,708.54', kospiPct: -3.31, kosdaq: '635.45', kosdaqPct: -1.58,
+    supply: 'Stock-Brain 기록 시작일',
+    note: '※ 코스피 4,700선 하락 속 보안·로봇·지배구조가 엔벨로프 상한선을 두드렸습니다.',
+    themes: [
+      {
+        rank: '1위', name: '🤖 로봇 · 휴머노이드', vol: '주도',
+        stocks: [
+          { name: '빅웨이브로보틱스', vol: '1,387억', chg: '+20.39%', dir: 'up' },
+          { name: '휴림로봇', vol: '—', chg: '상한가', dir: 'up' }
+        ]
+      },
+      {
+        rank: '2위', name: '🔐 정보보안 · 지주', vol: '강세',
+        stocks: [
+          { name: '지니언스', vol: '698억', chg: '+3.63%', dir: 'up' },
+          { name: '한진칼', vol: '811억', chg: '-8.86%', dir: 'down' }
+        ]
+      }
+    ]
+  },
+  // === 11월 1~3주 (KOSTOCK 아카이브 기준) ===
+  { date: '2026-11-20', month: '2026-11', week: '2026-11-W3', label: '11/20(금)', kospi: '—', kospiPct: 0, kosdaq: '—', kosdaqPct: 0, supply: 'KOSTOCK 아카이브 (13종목 활발)', note: '※ 거래대금 상위 기준 당일 주도 섹터 기록입니다.', themes: [{ rank: '1위', name: '🚢 운송 · 물류', vol: '당일 주도', stocks: [{ name: '해운·물류 주요주', vol: '—', chg: '주도', dir: 'up' }] }] },
+  { date: '2026-11-19', month: '2026-11', week: '2026-11-W3', label: '11/19(목)', kospi: '—', kospiPct: 0, kosdaq: '—', kosdaqPct: 0, supply: 'KOSTOCK 아카이브 (89종목 활발)', note: '※ 반도체 및 화장품(본느·삐아) 강세일입니다.', themes: [{ rank: '1위', name: '💾 반도체 · 화장품', vol: '당일 주도', stocks: [{ name: '삼성전자 · SK하이닉스 · 본느', vol: '—', chg: '강세', dir: 'up' }] }] },
+  { date: '2026-11-18', month: '2026-11', week: '2026-11-W3', label: '11/18(수)', kospi: '—', kospiPct: 0, kosdaq: '—', kosdaqPct: 0, supply: 'KOSTOCK 아카이브 (80종목 활발)', note: '※ 거래대금 상위 기준 당일 주도 섹터 기록입니다.', themes: [{ rank: '1위', name: '🤖 AI로봇', vol: '당일 주도', stocks: [{ name: 'AI로봇 · 자동화 주요주', vol: '—', chg: '강세', dir: 'up' }] }] },
+  { date: '2026-11-17', month: '2026-11', week: '2026-11-W3', label: '11/17(화)', kospi: '—', kospiPct: 0, kosdaq: '—', kosdaqPct: 0, supply: 'KOSTOCK 아카이브 (26종목 활발)', note: '※ 거래대금 상위 기준 당일 주도 섹터 기록입니다.', themes: [{ rank: '1위', name: '💾 반도체', vol: '당일 주도', stocks: [{ name: '반도체 주요주', vol: '—', chg: '주도', dir: 'up' }] }] },
+  { date: '2026-11-16', month: '2026-11', week: '2026-11-W3', label: '11/16(월)', kospi: '—', kospiPct: 0, kosdaq: '—', kosdaqPct: 0, supply: 'KOSTOCK 아카이브 (25종목 활발)', note: '※ 거래대금 상위 기준 당일 주도 섹터 기록입니다.', themes: [{ rank: '1위', name: '🧩 전자부품 · 기판', vol: '당일 주도', stocks: [{ name: '삼성전기 · 이수페타시스', vol: '—', chg: '주도', dir: 'up' }] }] },
+  { date: '2026-11-13', month: '2026-11', week: '2026-11-W2', label: '11/13(금)', kospi: '—', kospiPct: 0, kosdaq: '—', kosdaqPct: 0, supply: 'KOSTOCK 아카이브 (56종목 활발)', note: '※ 거래대금 상위 기준 당일 주도 섹터 기록입니다.', themes: [{ rank: '1위', name: '💾 반도체', vol: '당일 주도', stocks: [{ name: '반도체 장비 · 소부장', vol: '—', chg: '강세', dir: 'up' }] }] },
+  { date: '2026-11-12', month: '2026-11', week: '2026-11-W2', label: '11/12(목)', kospi: '—', kospiPct: 0, kosdaq: '—', kosdaqPct: 0, supply: 'KOSTOCK 아카이브 (39종목 활발)', note: '※ 거래대금 상위 기준 당일 주도 섹터 기록입니다.', themes: [{ rank: '1위', name: '💻 소프트웨어 · 보안', vol: '당일 주도', stocks: [{ name: '소프트웨어 주요주', vol: '—', chg: '주도', dir: 'up' }] }] },
+  {
+    date: '2026-11-11', month: '2026-11', week: '2026-11-W2', label: '11/11(수)',
+    kospi: '5,375.36', kospiPct: 2.60, kosdaq: '705.10', kosdaqPct: 5.62,
+    supply: '거래대금 23.2조 · 코어위브·앤트로픽 훈풍',
+    note: '※ 반도체 기판·장비·HBM이 11월 중 최대 상승률을 기록한 날입니다.',
+    themes: [
+      {
+        rank: '1위', name: '💾 반도체 · HBM · 기판', vol: '월중 최고 강세',
+        stocks: [
+          { name: 'SK하이닉스', vol: '4조 3,010억', chg: '+5.36%', dir: 'up' },
+          { name: '삼성전자', vol: '3조 2,901억', chg: '+3.57%', dir: 'up' },
+          { name: '코리아써키트', vol: '1,187억', chg: '+25.58%', dir: 'up' },
+          { name: '이수페타시스', vol: '1,062억', chg: '+19.36%', dir: 'up' },
+          { name: '주성엔지니어링', vol: '3,591억', chg: '+17.14%', dir: 'up' }
+        ]
+      }
+    ]
+  },
+  { date: '2026-11-10', month: '2026-11', week: '2026-11-W2', label: '11/10(화)', kospi: '—', kospiPct: 0, kosdaq: '—', kosdaqPct: 0, supply: 'KOSTOCK 아카이브 (150종목 활발)', note: '※ 제약·바이오 및 연료전지(SOFC +12%) 강세일입니다.', themes: [{ rank: '1위', name: '🧬 제약 · 바이오', vol: '당일 주도', stocks: [{ name: '바이오 · SOFC 주요주', vol: '—', chg: '강세', dir: 'up' }] }] },
+  { date: '2026-11-09', month: '2026-11', week: '2026-11-W2', label: '11/09(월)', kospi: '—', kospiPct: 0, kosdaq: '—', kosdaqPct: 0, supply: 'KOSTOCK 아카이브 (51종목 활발)', note: '※ 거래대금 상위 기준 당일 주도 섹터 기록입니다.', themes: [{ rank: '1위', name: '💾 반도체', vol: '당일 주도', stocks: [{ name: '반도체 주요주', vol: '—', chg: '주도', dir: 'up' }] }] },
+  { date: '2026-11-06', month: '2026-11', week: '2026-11-W1', label: '11/06(금)', kospi: '—', kospiPct: 0, kosdaq: '—', kosdaqPct: 0, supply: 'KOSTOCK 아카이브 (28종목 활발)', note: '※ 거래대금 상위 기준 당일 주도 섹터 기록입니다.', themes: [{ rank: '1위', name: '🚢 운송 · 물류', vol: '당일 주도', stocks: [{ name: '운송·물류 주요주', vol: '—', chg: '주도', dir: 'up' }] }] },
+  { date: '2026-11-05', month: '2026-11', week: '2026-11-W1', label: '11/05(목)', kospi: '—', kospiPct: 0, kosdaq: '—', kosdaqPct: 0, supply: 'KOSTOCK 아카이브 (56종목 활발)', note: '※ 거래대금 상위 기준 당일 주도 섹터 기록입니다.', themes: [{ rank: '1위', name: '🧬 제약 · 바이오', vol: '당일 주도', stocks: [{ name: '제약·바이오 주요주', vol: '—', chg: '주도', dir: 'up' }] }] },
+  { date: '2026-11-04', month: '2026-11', week: '2026-11-W1', label: '11/04(수)', kospi: '—', kospiPct: 0, kosdaq: '—', kosdaqPct: 0, supply: 'KOSTOCK 아카이브 (82종목 활발)', note: '※ 거래대금 상위 기준 당일 주도 섹터 기록입니다.', themes: [{ rank: '1위', name: '🔋 2차전지', vol: '당일 주도', stocks: [{ name: '2차전지 주요주', vol: '—', chg: '주도', dir: 'up' }] }] },
+  { date: '2026-11-03', month: '2026-11', week: '2026-11-W1', label: '11/03(화)', kospi: '—', kospiPct: 0, kosdaq: '—', kosdaqPct: 0, supply: 'KOSTOCK 아카이브 (17종목 활발)', note: '※ 거래대금 상위 기준 당일 주도 섹터 기록입니다.', themes: [{ rank: '1위', name: '💻 소프트웨어', vol: '당일 주도', stocks: [{ name: '소프트웨어 주요주', vol: '—', chg: '주도', dir: 'up' }] }] },
+  {
+    date: '2026-11-02', month: '2026-11', week: '2026-11-W1', label: '11/02(월)',
+    kospi: '5,859.08', kospiPct: 2.24, kosdaq: '734.36', kosdaqPct: 1.38,
+    supply: '외인 -3,875억 · 기관 +1조 2,257억',
+    note: '※ 기관 1.2조 매수로 반등, 반도체·조선·전력기기가 급등했습니다.',
+    themes: [
+      {
+        rank: '1위', name: '💾 반도체 · 조선 · 전력기기', vol: '기관 순매수 주도',
+        stocks: [
+          { name: 'SK하이닉스', vol: '3조 6,600억', chg: '+4.30%', dir: 'up' },
+          { name: '삼성전자', vol: '3조 2,200억', chg: '+2.00%', dir: 'up' },
+          { name: 'LS일렉트릭 · 효성중공업', vol: '—', chg: '강세', dir: 'up' }
+        ]
+      }
+    ]
+  },
+
+  // === 2026-10 (KOSTOCK 아카이브 20거래일) ===
+  { date: '2026-10-30', month: '2026-10', week: '2026-10-W5', label: '10/30(금)', kospi: '—', kospiPct: 0, kosdaq: '—', kosdaqPct: 0, supply: 'KOSTOCK 아카이브 (21종목 활발)', note: '※ 거래대금 상위 기준 당일 주도 섹터 기록입니다.', themes: [{ rank: '1위', name: '💻 소프트웨어', vol: '당일 주도', stocks: [{ name: '소프트웨어 주요주', vol: '—', chg: '주도', dir: 'up' }] }] },
+  {
+    date: '2026-10-29', month: '2026-10', week: '2026-10-W5', label: '10/29(목)',
+    kospi: '5,937.66', kospiPct: -1.24, kosdaq: '753.23', kosdaqPct: -2.34,
+    supply: 'KOSTOCK 아카이브 (24종목 활발)',
+    note: '※ 제약·바이오와 우주항공·은행이 상대 강세를 보였습니다.',
+    themes: [{ rank: '1위', name: '🧬 제약 · 바이오 · 우주항공', vol: '당일 주도', stocks: [{ name: '로킷헬스케어', vol: '—', chg: '+21.8%', dir: 'up' }, { name: '메쥬', vol: '—', chg: '+12.2%', dir: 'up' }, { name: '한미약품', vol: '—', chg: '+5.1%', dir: 'up' }] }]
+  },
+  { date: '2026-10-28', month: '2026-10', week: '2026-10-W5', label: '10/28(수)', kospi: '—', kospiPct: 0, kosdaq: '—', kosdaqPct: 0, supply: 'KOSTOCK 아카이브 (135종목 · 10월 최다)', note: '※ 10월 중 거래대금 상위 종목이 가장 많았던 날입니다.', themes: [{ rank: '1위', name: '💾 반도체', vol: '당일 주도', stocks: [{ name: '삼성전자 · SK하이닉스', vol: '—', chg: '주도', dir: 'up' }] }] },
+  { date: '2026-10-27', month: '2026-10', week: '2026-10-W5', label: '10/27(화)', kospi: '—', kospiPct: 0, kosdaq: '—', kosdaqPct: 0, supply: 'KOSTOCK 아카이브 (91종목 활발)', note: '※ 거래대금 상위 기준 당일 주도 섹터 기록입니다.', themes: [{ rank: '1위', name: '💾 반도체', vol: '당일 주도', stocks: [{ name: '반도체 주요주', vol: '—', chg: '주도', dir: 'up' }] }] },
+  { date: '2026-10-26', month: '2026-10', week: '2026-10-W5', label: '10/26(월)', kospi: '—', kospiPct: 0, kosdaq: '—', kosdaqPct: 0, supply: 'KOSTOCK 아카이브 (26종목 활발)', note: '※ 거래대금 상위 기준 당일 주도 섹터 기록입니다.', themes: [{ rank: '1위', name: '🧬 제약 · 바이오', vol: '당일 주도', stocks: [{ name: '제약·바이오 주요주', vol: '—', chg: '주도', dir: 'up' }] }] },
+  { date: '2026-10-23', month: '2026-10', week: '2026-10-W4', label: '10/23(금)', kospi: '—', kospiPct: 0, kosdaq: '—', kosdaqPct: 0, supply: 'KOSTOCK 아카이브 (33종목 활발)', note: '※ 거래대금 상위 기준 당일 주도 섹터 기록입니다.', themes: [{ rank: '1위', name: '🧩 전자부품', vol: '당일 주도', stocks: [{ name: '삼성전기 · 이수페타시스', vol: '—', chg: '주도', dir: 'up' }] }] },
+  { date: '2026-10-22', month: '2026-10', week: '2026-10-W4', label: '10/22(목)', kospi: '—', kospiPct: 0, kosdaq: '—', kosdaqPct: 0, supply: 'KOSTOCK 아카이브 (25종목 활발)', note: '※ 거래대금 상위 기준 당일 주도 섹터 기록입니다.', themes: [{ rank: '1위', name: '💻 소프트웨어', vol: '당일 주도', stocks: [{ name: '소프트웨어 주요주', vol: '—', chg: '주도', dir: 'up' }] }] },
+  { date: '2026-10-21', month: '2026-10', week: '2026-10-W4', label: '10/21(수)', kospi: '—', kospiPct: 0, kosdaq: '—', kosdaqPct: 0, supply: 'KOSTOCK 아카이브 (87종목 활발)', note: '※ 거래대금 상위 기준 당일 주도 섹터 기록입니다.', themes: [{ rank: '1위', name: '💾 반도체', vol: '당일 주도', stocks: [{ name: '반도체 주요주', vol: '—', chg: '주도', dir: 'up' }] }] },
+  { date: '2026-10-20', month: '2026-10', week: '2026-10-W4', label: '10/20(화)', kospi: '—', kospiPct: 0, kosdaq: '—', kosdaqPct: 0, supply: 'KOSTOCK 아카이브 (20종목 활발)', note: '※ 거래대금 상위 기준 당일 주도 섹터 기록입니다.', themes: [{ rank: '1위', name: '🧬 제약 · 바이오', vol: '당일 주도', stocks: [{ name: '제약·바이오 주요주', vol: '—', chg: '주도', dir: 'up' }] }] },
+  { date: '2026-10-19', month: '2026-10', week: '2026-10-W4', label: '10/19(월)', kospi: '—', kospiPct: 0, kosdaq: '—', kosdaqPct: 0, supply: 'KOSTOCK 아카이브 (83종목 활발)', note: '※ 거래대금 상위 기준 당일 주도 섹터 기록입니다.', themes: [{ rank: '1위', name: '🔋 2차전지', vol: '당일 주도', stocks: [{ name: 'LG에너지솔루션 · 삼성SDI · 에코프로', vol: '—', chg: '주도', dir: 'up' }] }] },
+  { date: '2026-10-16', month: '2026-10', week: '2026-10-W3', label: '10/16(금)', kospi: '—', kospiPct: 0, kosdaq: '—', kosdaqPct: 0, supply: 'KOSTOCK 아카이브 (111종목 활발)', note: '※ 전일 급락 후 반도체가 급반등했습니다.', themes: [{ rank: '1위', name: '💾 반도체', vol: '당일 주도', stocks: [{ name: '삼성전자 · SK하이닉스', vol: '—', chg: '반등', dir: 'up' }] }] },
+  {
+    date: '2026-10-15', month: '2026-10', week: '2026-10-W3', label: '10/15(목)',
+    kospi: '5,554.22', kospiPct: -7.57, kosdaq: '760.82', kosdaqPct: -7.65,
+    supply: 'KOSTOCK 아카이브 (10종목 활발)',
+    note: '※ 지수 -7.5%대 급락 속에 제약·바이오, 유통·소비재가 방어했습니다.',
+    themes: [{ rank: '1위', name: '🧬 제약 · 바이오 · 유통', vol: '급락 방어', stocks: [{ name: '에스엠벡셀', vol: '1,260억', chg: '+18.91%', dir: 'up' }] }]
+  },
+  { date: '2026-10-14', month: '2026-10', week: '2026-10-W3', label: '10/14(수)', kospi: '—', kospiPct: 0, kosdaq: '—', kosdaqPct: 0, supply: 'KOSTOCK 아카이브 (48종목 활발)', note: '※ 거래대금 상위 기준 당일 주도 섹터 기록입니다.', themes: [{ rank: '1위', name: '🚢 운송 · 물류', vol: '당일 주도', stocks: [{ name: '팬오션 · HMM · 대한항공', vol: '—', chg: '주도', dir: 'up' }] }] },
+  { date: '2026-10-13', month: '2026-10', week: '2026-10-W3', label: '10/13(화)', kospi: '—', kospiPct: 0, kosdaq: '—', kosdaqPct: 0, supply: 'KOSTOCK 아카이브 (25종목 활발)', note: '※ 거래대금 상위 기준 당일 주도 섹터 기록입니다.', themes: [{ rank: '1위', name: '🧬 제약 · 바이오', vol: '당일 주도', stocks: [{ name: '제약·바이오 주요주', vol: '—', chg: '주도', dir: 'up' }] }] },
+  { date: '2026-10-12', month: '2026-10', week: '2026-10-W3', label: '10/12(월)', kospi: '—', kospiPct: 0, kosdaq: '—', kosdaqPct: 0, supply: 'KOSTOCK 아카이브 (22종목 활발)', note: '※ 거래대금 상위 기준 당일 주도 섹터 기록입니다.', themes: [{ rank: '1위', name: '🏗️ 건설 · 건자재', vol: '당일 주도', stocks: [{ name: '삼성E&A · 현대건설', vol: '—', chg: '주도', dir: 'up' }] }] },
+  { date: '2026-10-08', month: '2026-10', week: '2026-10-W2', label: '10/08(목)', kospi: '—', kospiPct: 0, kosdaq: '—', kosdaqPct: 0, supply: 'KOSTOCK 아카이브 (40종목 활발)', note: '※ 거래대금 상위 기준 당일 주도 섹터 기록입니다.', themes: [{ rank: '1위', name: '🔋 2차전지', vol: '당일 주도', stocks: [{ name: '2차전지 주요주', vol: '—', chg: '주도', dir: 'up' }] }] },
+  { date: '2026-10-07', month: '2026-10', week: '2026-10-W2', label: '10/07(수)', kospi: '—', kospiPct: 0, kosdaq: '—', kosdaqPct: 0, supply: 'KOSTOCK 아카이브 (33종목 활발)', note: '※ 거래대금 상위 기준 당일 주도 섹터 기록입니다.', themes: [{ rank: '1위', name: '🧬 제약 · 바이오', vol: '당일 주도', stocks: [{ name: '제약·바이오 주요주', vol: '—', chg: '주도', dir: 'up' }] }] },
+  { date: '2026-10-06', month: '2026-10', week: '2026-10-W2', label: '10/06(화)', kospi: '—', kospiPct: 0, kosdaq: '—', kosdaqPct: 0, supply: 'KOSTOCK 아카이브 (95종목 활발)', note: '※ 거래대금 상위 기준 당일 주도 섹터 기록입니다.', themes: [{ rank: '1위', name: '💻 소프트웨어', vol: '당일 주도', stocks: [{ name: '소프트웨어 주요주', vol: '—', chg: '주도', dir: 'up' }] }] },
+  { date: '2026-10-02', month: '2026-10', week: '2026-10-W1', label: '10/02(금)', kospi: '—', kospiPct: 0, kosdaq: '—', kosdaqPct: 0, supply: 'KOSTOCK 아카이브 (76종목 활발)', note: '※ 거래대금 상위 기준 당일 주도 섹터 기록입니다.', themes: [{ rank: '1위', name: '📡 통신장비', vol: '당일 주도', stocks: [{ name: '통신장비 주요주', vol: '—', chg: '주도', dir: 'up' }] }] },
+  { date: '2026-10-01', month: '2026-10', week: '2026-10-W1', label: '10/01(목)', kospi: '—', kospiPct: 0, kosdaq: '—', kosdaqPct: 0, supply: 'KOSTOCK 아카이브 (105종목 활발)', note: '※ 10월 첫 거래일 반도체 주도 장세입니다.', themes: [{ rank: '1위', name: '💾 반도체', vol: '당일 주도', stocks: [{ name: '삼성전자 · SK하이닉스', vol: '—', chg: '주도', dir: 'up' }] }] }
+];
+
+const TOP_STOCKS_LATEST = [
+  { name: 'SK하이닉스', vol: '40,077억', chg: '-7.49%', dir: 'down' },
+  { name: '삼성전자', vol: '31,648억', chg: '-5.40%', dir: 'down' },
+  { name: '엔키화이트햇', vol: '10,813억', chg: '+225.45%', dir: 'up' },
+  { name: '삼성전기', vol: '7,543억', chg: '-7.79%', dir: 'down' },
+  { name: '삼성전자우', vol: '4,764억', chg: '-6.18%', dir: 'down' },
+  { name: 'SK스퀘어', vol: '3,196억', chg: '-8.33%', dir: 'down' },
+  { name: '삼성에스디에스', vol: '3,112억', chg: '-5.27%', dir: 'down' },
+  { name: '삼현', vol: '3,042억', chg: '-2.52%', dir: 'down' },
+  { name: '현대모비스', vol: '2,916억', chg: '-1.70%', dir: 'down' },
+  { name: '한국피아이엠', vol: '2,388억', chg: '+19.77%', dir: 'up' },
+  { name: '한미반도체', vol: '2,359억', chg: '-6.04%', dir: 'down' },
+  { name: '로보티즈', vol: '2,323억', chg: '+3.19%', dir: 'up' }
+];
+
+window.KR_MARKET_DATA.months = MONTHS;
+window.KR_MARKET_DATA.weeks = WEEKS;
+window.KR_MARKET_DATA.daily = DAILY_DATA;
+window.KR_MARKET_DATA.topStocks = TOP_STOCKS_LATEST;

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>키움 모의매매 내역</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --surface: #ffffff;
+      --surface-sub: #f0f2f5;
+      --border: #e2e5ea;
+      --text: #111827;
+      --text-sub: #4b5563;
+      --text-muted: #6b7280;
+      --up: #d92d20;
+      --up-bg: rgba(217, 45, 32, 0.1);
+      --down: #1570ef;
+      --down-bg: rgba(21, 112, 239, 0.1);
+      --accent: #0f172a;
+      --accent-text: #ffffff;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --warn-text: #b45309;
+      --radius: 14px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0e14;
+        --surface: #141923;
+        --surface-sub: #1c2331;
+        --border: #252e3f;
+        --text: #f3f4f6;
+        --text-sub: #cbd5e1;
+        --text-muted: #94a3b8;
+        --up: #ff5c5c;
+        --up-bg: rgba(255, 92, 92, 0.15);
+        --down: #4da3ff;
+        --down-bg: rgba(77, 163, 255, 0.15);
+        --accent: #e2e8f0;
+        --accent-text: #0f172a;
+        --warn-bg: rgba(251, 191, 36, 0.18);
+        --warn-text: #fcd34d;
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+    }
+    .container { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    header { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .acct-badge { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: var(--text-muted); background: var(--surface-sub); padding: 4px 9px; border-radius: 6px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (min-width: 680px) { .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .kpi { background: var(--surface-sub); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 4px; }
+    .kpi-label { font-size: 11.5px; font-weight: 600; color: var(--text-muted); }
+    .kpi-val { font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 700; }
+    .kpi-sub { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; }
+    .up { color: var(--up); }
+    .down { color: var(--down); }
+
+    .chart-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .chart-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; gap: 8px; flex-wrap: wrap; }
+    .chart-sub { font-size: 11.5px; color: var(--text-muted); font-weight: 500; }
+
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text-sub); font-family: inherit; font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 999px; cursor: pointer; }
+    .tab-btn.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+    .panel { display: flex; flex-direction: column; gap: 10px; }
+    .hidden { display: none !important; }
+
+    .hold-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 680px) { .hold-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .stock-name { font-size: 15px; font-weight: 700; }
+    .badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
+    .badge-new { background: var(--up-bg); color: var(--up); }
+    .badge-carry { background: var(--warn-bg); color: var(--warn-text); }
+    .card-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-sub); }
+    .mono { font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+
+    .day-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .day-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 8px; gap: 8px; flex-wrap: wrap; }
+    .day-date { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700; }
+    .day-bal { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--text-muted); }
+    .trade-line { font-size: 13px; color: var(--text-sub); display: flex; gap: 8px; align-items: baseline; }
+    .tag { font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 4px; flex-shrink: 0; }
+    .tag-buy { background: var(--surface-sub); color: var(--text-sub); }
+    .tag-win { background: var(--up-bg); color: var(--up); }
+    .tag-loss { background: var(--down-bg); color: var(--down); }
+
+    .rule-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+    .rule-title { font-size: 14.5px; font-weight: 700; }
+    .rule-desc { font-size: 13px; color: var(--text-sub); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <h1>🤖 키움 모의매매 내역</h1>
+        <span class="acct-badge" id="acct-badge"></span>
+      </div>
+      <div class="kpi-grid" id="kpi-grid"></div>
+    </header>
+
+    <div class="chart-box">
+      <div class="chart-head">
+        <span>📈 일자별 추정예탁자산 추이</span>
+        <span class="chart-sub" id="chart-sub"></span>
+      </div>
+      <svg id="asset-svg" viewBox="0 0 600 120" width="100%" height="120" style="display:block;"></svg>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="holdings" id="tab-btn-holdings"></button>
+      <button class="tab-btn" data-tab="history" id="tab-btn-history"></button>
+      <button class="tab-btn" data-tab="rules">매매 규칙 · 교훈</button>
+    </div>
+
+    <div id="tab-holdings" class="panel">
+      <div class="hold-grid" id="hold-grid"></div>
+    </div>
+
+    <div id="tab-history" class="panel hidden"></div>
+
+    <div id="tab-rules" class="panel hidden">
+      <div class="rule-item">
+        <div class="rule-title">⏱️ 일일 자동 주문 시간표</div>
+        <div class="rule-desc">• <strong>08:50</strong> 보유 종목 전량 +4% 지정가 매도<br>• <strong>09:30 / 10:30 / 11:30 / 13:00 / 14:00</strong> 장중 -5% 손절 점검 (지정가 취소 후 시장가)<br>• <strong>15:18</strong> 차트의 정석 후보 신규 매수 (15:20 이후는 현재가 +1% 지정가)</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-title">🛡️ 매수 · 비중 규칙</div>
+        <div class="rule-desc">• 기본 종목당 <strong>50만 원 · 최대 10종목</strong> / 방어모드(코스피 20일선 하회·외인 순매도) 시 <strong>25만 원 · 최대 5종목</strong><br>• 1순위: 당일 주도 테마(500억 이상) · 2순위: 비주도주 거래대금 1,000억 이상<br>• 당일 익절 매도 후 후보 재등장 시 그대로 재매수</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-title">📝 실전 운용에서 얻은 핵심 교훈</div>
+        <div class="rule-desc">• +4% 지정가는 갭상승 시 유리한 가격으로 체결(에스피지 +6.25%)<br>• 15:20 이후 시장가 불가 → 429 폴백 대비해 15:15 실행 또는 +1% 지정가 전환 검토 중<br>• 한도 계산 시 수수료까지 감안해 주수 산정 필요</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    const D = window.KIWOOM_DATA;
+    document.getElementById('acct-badge').textContent = D.acctBadge;
+    document.getElementById('kpi-grid').innerHTML = D.kpis.map((k) => `
+      <div class="kpi">
+        <span class="kpi-label">${k.label}</span>
+        <span class="kpi-val">${k.val}</span>
+        <span class="kpi-sub ${k.cls}">${k.sub}</span>
+      </div>
+    `).join('');
+    document.getElementById('chart-sub').textContent = D.chartSub;
+
+    // Draw SVG asset chart dynamically
+    const pts = D.chartPoints;
+    const vals = pts.map((p) => p.val);
+    const minV = Math.min(...vals, 10000000) - 15000;
+    const maxV = Math.max(...vals, 10000000) + 15000;
+    const toY = (v) => 92 - ((v - minV) / (maxV - minV || 1)) * 74;
+    const toX = (i) => 30 + (i / Math.max(pts.length - 1, 1)) * 540;
+    const baseLineY = toY(10000000).toFixed(1);
+    const polyPts = pts.map((p, i) => `${toX(i).toFixed(1)},${toY(p.val).toFixed(1)}`).join(' ');
+    const circles = pts.map((p, i) => `<circle cx="${toX(i).toFixed(1)}" cy="${toY(p.val).toFixed(1)}" r="3.5" fill="${p.val >= 10000000 ? '#d92d20' : '#1570ef'}" />`).join('');
+    document.getElementById('asset-svg').innerHTML = `
+      <line x1="20" y1="${baseLineY}" x2="580" y2="${baseLineY}" stroke="currentColor" stroke-opacity="0.18" stroke-dasharray="4 4" />
+      <text x="20" y="${Number(baseLineY) - 5}" fill="currentColor" opacity="0.55" font-size="10" font-family="JetBrains Mono">1,000만</text>
+      <polyline fill="none" stroke="#1570ef" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${polyPts}" />
+      ${circles}
+      <text x="22" y="112" fill="currentColor" opacity="0.55" font-size="10" font-family="JetBrains Mono">${pts[0].date}</text>
+      <text x="546" y="112" fill="currentColor" opacity="0.55" font-size="10" font-family="JetBrains Mono">${pts[pts.length - 1].date}</text>
+    `;
+
+    document.getElementById('tab-btn-holdings').textContent = `보유 현황 (${D.holdings.length})`;
+    document.getElementById('tab-btn-history').textContent = `일자별 매매일지 (${D.history.length}일)`;
+
+    document.getElementById('hold-grid').innerHTML = D.holdings.map((h) => `
+      <div class="card">
+        <div class="card-top"><span class="stock-name">${h.name}</span><span class="badge ${h.badgeCls}">${h.badge}</span></div>
+        <div class="card-row"><span>${h.row1Label}</span><span class="mono">${h.row1Val}</span></div>
+        <div class="card-row"><span>${h.row2Label}</span><span class="mono ${h.row2Cls}">${h.row2Val}</span></div>
+      </div>
+    `).join('');
+
+    document.getElementById('tab-history').innerHTML = D.history.map((d) => `
+      <div class="day-card">
+        <div class="day-top"><span class="day-date">${d.date}</span><span class="day-bal">${d.bal}</span></div>
+        ${d.lines.map((l) => `<div class="trade-line"><span class="tag ${l.cls}">${l.tag}</span><span>${l.text}</span></div>`).join('')}
+      </div>
+    `).join('');
+
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panels = {
+      holdings: document.getElementById('tab-holdings'),
+      history: document.getElementById('tab-history'),
+      rules: document.getElementById('tab-rules')
+    };
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.tab;
+        Object.entries(panels).forEach(([k, el]) => el.classList.toggle('hidden', k !== target));
+      });
+    });
+  </script>
+</body>
+</html>
