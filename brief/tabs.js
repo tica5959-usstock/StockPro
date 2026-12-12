@@ -9,5 +9,6 @@
 window.BRIEF_TABS = [
   { id: "kr",     label: "🇰🇷 한국 증시",    href: "../kr-market/" },
   { id: "ny",     label: "📊 뉴욕증시·환율", href: "../ny-market/" },
-  { id: "kiwoom", label: "🤖 키움 모의매매", href: "../kiwoom-mock/" }
+  { id: "kiwoom", label: "🤖 키움 모의매매", href: "../kiwoom-mock/" },
+  { id: "blog",   label: "📝 블로그",       href: "../blog/" }
 ];
