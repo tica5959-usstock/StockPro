@@ -1,12 +1,12 @@
 window.KIWOOM_DATA = {
-  acctBadge: "계좌 8139****11 · 2026.12.11 마감",
+  acctBadge: "계좌 8139****11 · 2026.12.14 마감",
   kpis: [
-    { label: "추정예탁자산", val: "9,935,388원", sub: "원금 대비 -0.65% (-64,612원)", cls: "down" },
-    { label: "보유 종목", val: "7종목", sub: "평가 1,686,600원 (방어모드)", cls: "" },
-    { label: "누적 청산 (11/30~12/11)", val: "18익절 · 13손절", sub: "승률 58.1%", cls: "" },
-    { label: "다음 주문 예정", val: "12/14 08:50", sub: "7종목 +4% 지정가 매도", cls: "" }
+    { label: "추정예탁자산", val: "9,987,626원", sub: "원금 대비 -0.12% (-12,374원)", cls: "down" },
+    { label: "보유 종목", val: "6종목", sub: "평가 1,506,000원 (방어모드)", cls: "" },
+    { label: "누적 청산 (11/30~12/14)", val: "22익절 · 13손절", sub: "승률 62.9%", cls: "" },
+    { label: "다음 주문 예정", val: "12/15 08:50", sub: "3종목 +4% 지정가 매도", cls: "" }
   ],
-  chartSub: "11/30 1,000만 원 시작 → 12/11 9,935,388원",
+  chartSub: "11/30 1,000만 원 시작 → 12/14 9,987,626원",
   chartPoints: [
     { date: "11/30", val: 10000000 },
     { date: "12/01", val: 9986321 },
@@ -16,18 +16,25 @@ window.KIWOOM_DATA = {
     { date: "12/08", val: 9968097 },
     { date: "12/09", val: 9965631 },
     { date: "12/10", val: 10002595 },
-    { date: "12/11", val: 9935388 }
+    { date: "12/11", val: 9935388 },
+    { date: "12/14", val: 9987626 }
   ],
   holdings: [
-    { name: "셀트리온", badge: "이월 · +4% 대기", badgeCls: "badge-carry", row1Label: "수량 · 12/11 종가", row1Val: "2주 · 217,500원 (-2.5%)", row2Label: "목표 매도가 (+4%)", row2Val: "230,500원", row2Cls: "up" },
-    { name: "포스코퓨처엠", badge: "이월 · +4% 대기", badgeCls: "badge-carry", row1Label: "수량 · 12/11 종가", row1Val: "1주 · 181,000원 (-3.7%)", row2Label: "목표 매도가 (+4%)", row2Val: "195,500원", row2Cls: "up" },
-    { name: "한국피아이엠", badge: "12/11 신규", badgeCls: "badge-new", row1Label: "수량 · 매수가", row1Val: "2주 · 84,400원", row2Label: "매수 금액", row2Val: "168,800원", row2Cls: "" },
-    { name: "빅웨이브로보틱스", badge: "12/11 신규", badgeCls: "badge-new", row1Label: "수량 · 매수가", row1Val: "8주 · 28,850원", row2Label: "매수 금액", row2Val: "230,800원", row2Cls: "" },
-    { name: "에스피지", badge: "12/11 신규", badgeCls: "badge-new", row1Label: "수량 · 매수가", row1Val: "2주 · 109,200원", row2Label: "매수 금액", row2Val: "218,400원", row2Cls: "" },
-    { name: "한라캐스트", badge: "12/11 신규", badgeCls: "badge-new", row1Label: "수량 · 매수가", row1Val: "16주 · 14,850원", row2Label: "매수 금액", row2Val: "237,600원", row2Cls: "" },
-    { name: "안랩", badge: "12/11 신규", badgeCls: "badge-new", row1Label: "수량 · 매수가", row1Val: "1주 · 215,000원", row2Label: "매수 금액", row2Val: "215,000원", row2Cls: "" }
+    { name: "셀트리온", badge: "이월 · +4% 대기", badgeCls: "badge-carry", row1Label: "수량 · 12/14 종가", row1Val: "2주 · 226,500원 (+1.4%)", row2Label: "목표 매도가 (+4%)", row2Val: "230,500원", row2Cls: "up" },
+    { name: "포스코퓨처엠", badge: "이월 · +4% 대기", badgeCls: "badge-carry", row1Label: "수량 · 12/14 종가", row1Val: "1주 · 186,400원 (-1.7%)", row2Label: "목표 매도가 (+4%)", row2Val: "195,500원", row2Cls: "up" },
+    { name: "한국피아이엠", badge: "이월 · +4% 대기", badgeCls: "badge-carry", row1Label: "수량 · 12/14 종가", row1Val: "2주 · 82,800원 (-2.8%)", row2Label: "목표 매도가 (+4%)", row2Val: "87,800원", row2Cls: "up" },
+    { name: "지니언스", badge: "12/14 신규", badgeCls: "badge-new", row1Label: "수량 · 매수가", row1Val: "3주 · 74,167원", row2Label: "매수 금액", row2Val: "222,500원", row2Cls: "" },
+    { name: "한국정보통신", badge: "12/14 신규", badgeCls: "badge-new", row1Label: "수량 · 매수가", row1Val: "20주 · 12,420원", row2Label: "매수 금액", row2Val: "248,400원", row2Cls: "" },
+    { name: "라온시큐어", badge: "12/14 신규", badgeCls: "badge-new", row1Label: "수량 · 매수가", row1Val: "8주 · 28,562원", row2Label: "매수 금액", row2Val: "228,500원", row2Cls: "" }
   ],
   history: [
+    {
+      date: "2026-12-14 (월)", bal: "자산 9,987,626원 (-0.12%) · 보유 6",
+      lines: [
+        { tag: "익절 4건", cls: "tag-win", text: "빅웨이브로보틱스 8주 30,050 · 한라캐스트 16주 15,450 · 안랩 1주 224,000 · 에스피지 2주 113,600 (순 +37,000원)" },
+        { tag: "매수 3건", cls: "tag-buy", text: "방어모드 699,400원 (지니언스 3주 74,167 · 한국정보통신 20주 12,420 · 라온시큐어 8주 28,562)" }
+      ]
+    },
     {
       date: "2026-12-11 (금)", bal: "자산 9,935,388원 (-1.77%) · 보유 7",
       lines: [
