@@ -1,11 +1,11 @@
 window.KR_MARKET_DATA = {
-  headerDate: "2026.12.11 (금) 마감 · 10월~누적",
-  topStocksTime: "12/11 14:56 기준",
+  headerDate: "2026.12.14 (월) 마감 · 10월~누적",
+  topStocksTime: "12/14 15:58 기준",
   kpis: [
-    { label: "코스피 (KOSPI)", val: "5,064.32", sub: "🔵 -5.36% (-286.77p)", cls: "down" },
-    { label: "코스닥 (KOSDAQ)", val: "707.88", sub: "🔵 -3.53% (-25.90p)", cls: "down" },
-    { label: "코스피 수급", val: "-2조 6,909억", valCls: "down", sub: "외인 6일째 순매도 · 기관 -5,391억", cls: "" },
-    { label: "시장 모드", val: "방어 모드", sub: "매도 사이드카 · 코스피 거래 12.9조", cls: "" }
+    { label: "코스피 (KOSPI)", val: "5,131.24", sub: "🔴 +1.32% (+66.92p)", cls: "up" },
+    { label: "코스닥 (KOSDAQ)", val: "734.17", sub: "🔴 +3.71% (+26.29p)", cls: "up" },
+    { label: "코스피 수급", val: "외인 -9,652억", valCls: "down", sub: "기관 +4,186억 · 개인 -3,916억", cls: "" },
+    { label: "시장 모드", val: "반등 · 순환매", sub: "코스피 12.2조 · 코스닥 6.4조 · 상한가 10개", cls: "" }
   ]
 };
 
@@ -13,15 +13,15 @@ const MONTHS = [
   {
     id: '2026-12',
     label: '2026년 12월',
-    daysCountText: '9거래일 (진행 중)',
-    summary: '12월 초(12/1~3) 외국인 순매수로 코스피 5,500선을 되찾았으나, 12/4 오픈AI 쇼크와 12/11 엔스케일 자금난·CPI 경계감으로 방어 모드가 이어졌습니다. 지수 변동성 속에서도 정보보안·로봇·전력기기·반도체 기판 순환매가 강했습니다.',
+    daysCountText: '10거래일 (진행 중)',
+    summary: '12월 초(12/1~3) 외국인 순매수로 코스피 5,500선을 되찾았으나, 12/4 오픈AI 쇼크와 12/11 엔스케일 자금난·CPI 경계감으로 방어 모드가 이어졌습니다. 12/14에는 코스피 +1.32%·코스닥 +3.71%로 반등하며 보안주(엔키화이트햇·안랩·한국전자인증 상한가권)와 2차전지·전기차가 거래대금을 끌었습니다.',
     themeStats: [
-      { name: '🔐 정보보안 · 양자보안', days: 9, metric: '9일 / 9일', leadStocks: '지니언스, 아톤, 엑스게이트, 안랩, 엔키화이트햇' },
-      { name: '🤖 피지컬 AI · 로봇·휴머노이드', days: 7, metric: '7일 / 9일', leadStocks: '한국피아이엠, 에이엘로봇, 레인보우로보틱스, 로보티즈' },
-      { name: '💾 AI 반도체 · 메모리', days: 4, metric: '4일 / 9일', leadStocks: 'SK하이닉스, 삼성전자, 한미반도체' },
-      { name: '🧩 반도체 기판 (PCB)', days: 4, metric: '4일 / 9일', leadStocks: '삼성전기, 심텍, 대덕전자, LG이노텍' },
-      { name: '⚡ 전력기기 · 전선', days: 3, metric: '3일 / 9일', leadStocks: 'LS ELECTRIC, 가온전선, 대원전선, 효성중공업' },
-      { name: '🔋 2차전지 · 소재', days: 2, metric: '2일 / 9일', leadStocks: '삼성SDI, LG에너지솔루션, 포스코퓨처엠' }
+      { name: '🔐 정보보안 · 양자보안', days: 10, metric: '10일 / 10일', leadStocks: '지니언스, 아톤, 엑스게이트, 안랩, 엔키화이트햇, 한국전자인증' },
+      { name: '🤖 피지컬 AI · 로봇·휴머노이드', days: 7, metric: '7일 / 10일', leadStocks: '한국피아이엠, 에이엘로봇, 레인보우로보틱스, 로보티즈' },
+      { name: '💾 AI 반도체 · 메모리', days: 5, metric: '5일 / 10일', leadStocks: 'SK하이닉스, 삼성전자, 한미반도체' },
+      { name: '🧩 반도체 기판 (PCB)', days: 5, metric: '5일 / 10일', leadStocks: '삼성전기, 심텍, 대덕전자, LG이노텍, 이수페타시스' },
+      { name: '⚡ 전력기기 · 전선', days: 3, metric: '3일 / 10일', leadStocks: 'LS ELECTRIC, 가온전선, 대원전선, 효성중공업' },
+      { name: '🔋 2차전지 · 소재', days: 3, metric: '3일 / 10일', leadStocks: '삼성SDI, LG에너지솔루션, LG화학, 에코프로' }
     ]
   },
   {
@@ -57,6 +57,21 @@ const MONTHS = [
 ];
 
 const WEEKS = [
+  {
+    id: '2026-12-W2',
+    month: '2026-12',
+    label: '12월 2주 (12/14~18)',
+    kospiRange: '5,064.32 → 5,131.24 (+1.32%)',
+    kosdaqRange: '707.88 → 734.17 (+3.71%)',
+    summary: '월요일(12/14) 미 엔스케일 쇼크를 하루 만에 되돌리며 코스피 +1.32%·코스닥 +3.71% 반등했습니다. 외국인은 코스피 -9,652억으로 매도를 이어갔지만 기관 +4,186억이 받았고, 정보보안(엔키화이트햇·안랩·한국전자인증 상한가권)과 2차전지·전기차(삼성SDI +6.8%)가 주도했습니다.',
+    themeStats: [
+      { name: '🔐 정보보안 · 양자보안', days: 1, leadStocks: '엔키화이트햇, 안랩, 한국전자인증, 지니언스, 엑스게이트' },
+      { name: '🔋 2차전지 · 전기차', days: 1, leadStocks: '삼성SDI, LG에너지솔루션, 현대모비스, LG화학' },
+      { name: '🧩 반도체 기판 (PCB)', days: 1, leadStocks: '삼성전기, 심텍, 대덕전자, 이수페타시스' },
+      { name: '🧬 제약 · 바이오', days: 1, leadStocks: '셀트리온, 알테오젠, 삼성바이오로직스' },
+      { name: '🖥️ 온디바이스 AI', days: 1, leadStocks: '에이디테크놀로지, 가온칩스, HPSP' }
+    ]
+  },
   {
     id: '2026-12-W1',
     month: '2026-12',
@@ -214,6 +229,65 @@ const WEEKS = [
 ];
 
 const DAILY_DATA = [
+  // === 2026-12 (12/14~) ===
+  {
+    date: '2026-12-14', month: '2026-12', week: '2026-12-W2', label: '12/14(월)',
+    kospi: '5,131.24', kospiPct: 1.32, kosdaq: '734.17', kosdaqPct: 3.71,
+    supply: '외인 -9,652억 · 기관 +4,186억 · 개인 -3,916억',
+    note: '※ 삼성전자·SK하이닉스 중복 편입을 뺀 순수 테마 거래대금 순입니다. (KRX+넥스트레이드 합산 · 15:58 마감 스냅샷)',
+    themes: [
+      {
+        rank: '1위', name: '🔋 2차전지 · 전기차', vol: '2조 1,804억',
+        stocks: [
+          { name: '삼성전기', vol: '4,608억', chg: '+2.1%', dir: 'up' },
+          { name: '삼성SDI', vol: '4,243억', chg: '+6.8%', dir: 'up' },
+          { name: '현대모비스', vol: '2,380억', chg: '+4.1%', dir: 'up' },
+          { name: 'LG에너지솔루션', vol: '1,167억', chg: '+4.9%', dir: 'up' },
+          { name: 'LG전자', vol: '938억', chg: '+4.1%', dir: 'up' }
+        ]
+      },
+      {
+        rank: '2위', name: '🔐 정보보안 · 양자보안', vol: '1조 6,129억',
+        stocks: [
+          { name: '엔키화이트햇', vol: '3,986억', chg: '+30.0%', dir: 'up' },
+          { name: '안랩', vol: '3,062억', chg: '+24.0%', dir: 'up' },
+          { name: '한국전자인증', vol: '1,780억', chg: '+29.9%', dir: 'up' },
+          { name: '지니언스', vol: '1,734억', chg: '+9.0%', dir: 'up' },
+          { name: '엑스게이트', vol: '1,454억', chg: '+9.3%', dir: 'up' }
+        ]
+      },
+      {
+        rank: '3위', name: '🧬 제약 · 바이오', vol: '8,832억',
+        stocks: [
+          { name: '셀트리온', vol: '2,050억', chg: '+4.1%', dir: 'up' },
+          { name: '알테오젠', vol: '1,254억', chg: '+8.4%', dir: 'up' },
+          { name: '삼성바이오로직스', vol: '1,047억', chg: '+5.0%', dir: 'up' },
+          { name: '한미약품', vol: '429억', chg: '+4.6%', dir: 'up' },
+          { name: '동국제약', vol: '331억', chg: '+7.7%', dir: 'up' }
+        ]
+      },
+      {
+        rank: '4위', name: '🧩 반도체 기판 (FC-BGA · PCB)', vol: '8,242억',
+        stocks: [
+          { name: '삼성전기', vol: '4,608억', chg: '+2.1%', dir: 'up' },
+          { name: '대덕전자', vol: '824억', chg: '-4.5%', dir: 'down' },
+          { name: '심텍', vol: '818억', chg: '+0.4%', dir: 'up' },
+          { name: 'LG이노텍', vol: '498억', chg: '+1.4%', dir: 'up' },
+          { name: '이수페타시스', vol: '402억', chg: '+1.4%', dir: 'up' }
+        ]
+      },
+      {
+        rank: '5위', name: '🖥️ 온디바이스 AI', vol: '7,444억',
+        stocks: [
+          { name: '삼성전기', vol: '4,608억', chg: '+2.1%', dir: 'up' },
+          { name: '에이디테크놀로지', vol: '1,084억', chg: '+11.5%', dir: 'up' },
+          { name: '가온칩스', vol: '361억', chg: '+8.1%', dir: 'up' },
+          { name: 'HPSP', vol: '292억', chg: '+4.6%', dir: 'up' },
+          { name: '노타', vol: '287억', chg: '+5.6%', dir: 'up' }
+        ]
+      }
+    ]
+  },
   // === 2026-12 (12/07~11) ===
   {
     date: '2026-12-11', month: '2026-12', week: '2026-12-W1', label: '12/11(금)',
@@ -727,18 +801,18 @@ const DAILY_DATA = [
 ];
 
 const TOP_STOCKS_LATEST = [
-  { name: 'SK하이닉스', vol: '40,077억', chg: '-7.49%', dir: 'down' },
-  { name: '삼성전자', vol: '31,648억', chg: '-5.40%', dir: 'down' },
-  { name: '엔키화이트햇', vol: '10,813억', chg: '+225.45%', dir: 'up' },
-  { name: '삼성전기', vol: '7,543억', chg: '-7.79%', dir: 'down' },
-  { name: '삼성전자우', vol: '4,764억', chg: '-6.18%', dir: 'down' },
-  { name: 'SK스퀘어', vol: '3,196억', chg: '-8.33%', dir: 'down' },
-  { name: '삼성에스디에스', vol: '3,112억', chg: '-5.27%', dir: 'down' },
-  { name: '삼현', vol: '3,042억', chg: '-2.52%', dir: 'down' },
-  { name: '현대모비스', vol: '2,916억', chg: '-1.70%', dir: 'down' },
-  { name: '한국피아이엠', vol: '2,388억', chg: '+19.77%', dir: 'up' },
-  { name: '한미반도체', vol: '2,359억', chg: '-6.04%', dir: 'down' },
-  { name: '로보티즈', vol: '2,323억', chg: '+3.19%', dir: 'up' }
+  { name: 'SK하이닉스', vol: '40,244억', chg: '+2.23%', dir: 'up' },
+  { name: '삼성전자', vol: '37,735억', chg: '-0.23%', dir: 'down' },
+  { name: '삼성전기', vol: '4,608억', chg: '+2.12%', dir: 'up' },
+  { name: '삼성SDI', vol: '4,243억', chg: '+6.84%', dir: 'up' },
+  { name: '엔키화이트햇', vol: '3,986억', chg: '+30.00%', dir: 'up' },
+  { name: '삼성전자우', vol: '3,439억', chg: '+1.22%', dir: 'up' },
+  { name: '안랩', vol: '3,062억', chg: '+23.95%', dir: 'up' },
+  { name: 'SK스퀘어', vol: '2,899억', chg: '+1.03%', dir: 'up' },
+  { name: '삼성에스디에스', vol: '2,400억', chg: '+0.36%', dir: 'up' },
+  { name: '현대모비스', vol: '2,380억', chg: '+4.14%', dir: 'up' },
+  { name: '삼현', vol: '2,302억', chg: '+0.74%', dir: 'up' },
+  { name: '셀트리온', vol: '2,050억', chg: '+4.14%', dir: 'up' }
 ];
 
 window.KR_MARKET_DATA.months = MONTHS;
