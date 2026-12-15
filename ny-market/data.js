@@ -1,30 +1,30 @@
 window.NY_MARKET_DATA = {
-  dateBadge: "2026.12.14 (월) 마감 기준",
+  dateBadge: "2026.12.15 (화) 마감 기준",
   pills: [
-    { text: "3대 지수 동반 -1%대 · SOX -3.07%", cls: "down" },
-    { text: "S&P500 7,000선 붕괴 · 다우 4거래일째↓", cls: "down" },
-    { text: "달러/원 1,322.3원(서울) · 야간 1,324.7원", cls: "" },
-    { text: "달러/엔 161.76엔 · 4개월 최고", cls: "" }
+    { text: "3대 지수 2일 연속↓ · 다우 -1.62%", cls: "down" },
+    { text: "다우·나스닥 연중 상승분 반납 · 엔비디아 52주 최저", cls: "down" },
+    { text: "달러/원 1,344.4원(서울) · 야간 1,339.1원", cls: "" },
+    { text: "달러/엔 장중 162.14엔 · 5개월 최고", cls: "" }
   ],
-  indicesSub: "12/14 정규장 종가 · 나스닥100 -1.37%",
+  indicesSub: "12/15 정규장 종가 · 나스닥100 -0.86%",
   indices: [
-    { name: "다우존스", ticker: "DJI", val: "48,499.55", chg: "🔵 -494.33 (-1.01%)", dir: "down" },
-    { name: "S&P 500", ticker: "SPX", val: "6,984.58", chg: "🔵 -81.59 (-1.15%)", dir: "down" },
-    { name: "나스닥 종합", ticker: "IXIC", val: "23,308.75", chg: "🔵 -279.21 (-1.18%)", dir: "down" },
-    { name: "필라델피아 반도체", ticker: "SOX", val: "8,886.08", chg: "🔵 -281.76 (-3.07%)", dir: "down" },
-    { name: "러셀 2000", ticker: "RUT", val: "2,620.58", chg: "🔵 -25.57 (-0.97%)", dir: "down" },
-    { name: "VIX 공포지수", ticker: "VIX", val: "24.61", chg: "🔴 +1.36 (+5.85%)", dir: "up" }
+    { name: "다우존스", ticker: "DJI", val: "47,713.51", chg: "🔵 -786.04 (-1.62%)", dir: "down" },
+    { name: "S&P 500", ticker: "SPX", val: "6,893.46", chg: "🔵 -91.12 (-1.30%)", dir: "down" },
+    { name: "나스닥 종합", ticker: "IXIC", val: "23,106.43", chg: "🔵 -202.32 (-0.87%)", dir: "down" },
+    { name: "필라델피아 반도체", ticker: "SOX", val: "8,840.19", chg: "🔵 -45.90 (-0.52%)", dir: "down" },
+    { name: "러셀 2000", ticker: "RUT", val: "2,585.55", chg: "🔵 -35.03 (-1.34%)", dir: "down" },
+    { name: "VIX 공포지수", ticker: "VIX", val: "25.40", chg: "🔴 +0.79 (+3.21%)", dir: "up" }
   ],
   drivers: [
-    { title: "AI 인프라 자금조달 불안 재점화", desc: "엔스케일 데이터센터 건설 중단 여파가 이어지며 엔비디아(-3.07%)·TSMC ADR(-2.35%)·SK하이닉스 ADR(-3.66%)이 동반 급락, SOX는 9,000선을 다시 내줬다. 메타도 -4.03%로 지난주 급등분을 반납." },
-    { title: "오라클 실적 경계 + 연준 매파 발언", desc: "장 마감 후 오라클 실적(데이터센터 자금조달·재무건전성)을 앞두고 경계감이 커졌고, 무살렘 세인트루이스 총재의 \"봄까지 몇 차례 추가 인상 필요\" 발언에 장 초반 상승분(나스닥 +1.38%까지)을 전부 반납." },
-    { title: "금융주 약세 · 채권으로 자금 이동", desc: "글로벌 금융시스템 사이버 공격 우려에 JP모건(-2.91%)·뱅크오브아메리카(-2.36%)·웰스파고(-2.18%) 하락. 10년물 금리는 4.85%로 내리고 VIX는 24.61(+5.85%)로 상승." }
+    { title: "근원 PPI 서프라이즈 → 추가 긴축 공포 재점화", desc: "11월 근원 PPI가 전월비 +0.4%(예상 +0.2%)로 예상을 웃돌며 연준 추가 인상 우려가 커졌다. 윌리엄스 뉴욕연은 총재도 \"내년에 정책 기조를 어느 정도 추가 긴축하는 게 적절할 가능성\"이라며 매파 기조를 이어갔다. 10년물 금리는 4.86% 부근에서 보합." },
+    { title: "엔비디아 52주 최저 · 다우·나스닥 연중 상승분 반납", desc: "엔비디아가 -3.56%($119.22, 장중 119.11달러)로 19개월 최저까지 밀렸고 SK하이닉스 ADR도 -5.38% 급락. 오라클은 호실적에도 AI 투자 자금조달 경계가 이어지며 다우 -0.7%·나스닥 -0.6%로 두 지수 모두 연초 대비 마이너스로 돌아섰다." },
+    { title: "달러 106 돌파 후 반락 · 유로는 21개월 최저", desc: "달러인덱스가 장중 106.108(2025년 3월 이후 최고)까지 오른 뒤 105.79로 반락. 유로/달러는 1.0722까지 밀려 2025년 3월 이후 최저를 찍은 뒤 1.076대 후반으로 회복했고, 달러/엔은 162.14엔까지 올라 7월 30일 이후 최고. WTI는 -1.9%로 4개월 최저, 금은 +1.1%." }
   ],
-  fxSub: "12/14 서울·뉴욕 마감",
+  fxSub: "12/15 서울·뉴욕 마감",
   fx: [
-    { name: "달러 / 원", ticker: "USD/KRW", val: "1,322.30원", chg: "🔵 -5.40원 (서울 15:30)", dir: "down", meta: "뉴욕 야간 마감 1,324.70원 (서울 종가 대비 +2.40원)", left: "58%", width: "10%", min: "저 1,318.5", max: "고 1,328.5" },
-    { name: "유로 / 달러", ticker: "EUR/USD", val: "1.07437", chg: "🔵 -0.00386 (-0.36%)", dir: "down", meta: "장중 1.07달러 초반까지 밀려 2025년 3월 이후 21개월 최저", left: "42%", width: "10%", min: "저 1.0710", max: "고 1.0782" },
-    { name: "달러 / 엔", ticker: "USD/JPY", val: "161.760엔", chg: "🔴 +0.366엔 (+0.23%)", dir: "up", meta: "4개월 만의 최고치 · 일본 당국 실개입 경계가 상단 제한", left: "61%", width: "10%", min: "저 161.39", max: "고 161.95" }
+    { name: "달러 / 원", ticker: "USD/KRW", val: "1,344.40원", chg: "🔴 +22.10원 (서울 15:30)", dir: "up", meta: "뉴욕 야간 마감 1,339.10원 (서울 종가 대비 -5.30원) · 외국인 2.8조원 순매도", left: "88%", width: "10%", min: "저 1,323.3", max: "고 1,345.0" },
+    { name: "유로 / 달러", ticker: "EUR/USD", val: "1.07661", chg: "🔴 +0.00224 (+0.21%)", dir: "up", meta: "장중 1.0722달러로 2025년 3월 이후 최저 → PPI 소화 후 1.076대 후반 회복", left: "70%", width: "10%", min: "저 1.0722", max: "고 1.0779" },
+    { name: "달러 / 엔", ticker: "USD/JPY", val: "161.805엔", chg: "🔴 +0.045엔 (+0.03%)", dir: "up", meta: "장중 162.14엔(7/30 이후 최고) 터치 후 반납 · BOJ·당국 개입 경계", left: "19%", width: "10%", min: "저 161.67", max: "고 162.14" }
   ],
   weeklyRecapTitle: "🗓️ 지난주(12/7~12/11) 주간 핵심 요약",
   weeklyRecap: [
@@ -33,42 +33,39 @@ window.NY_MARKET_DATA = {
   ],
   econGroups: [
     {
-      headerLeft: "✅ 지난 일정 · 발표 결과", headerRight: "12/8 ~ 12/14",
+      headerLeft: "✅ 지난 일정 · 발표 결과", headerRight: "12/8 ~ 12/15",
       events: [
         { key: "evt_past_trade", cat: "past", imp: "med", impLabel: "발표완료", time: "12/08 (화)", title: "미국 10월 무역수지 · NFIB 소기업낙관지수", desc: "무역수지 실제 -$120.3B (예상 -$119.4B · 이전 -$104.5B) · NFIB 95.2 (예상 98.4)" },
         { key: "evt_fomc", cat: "past", imp: "high", impLabel: "핵심 · 발표완료", time: "12/10 (목) 새벽 KST", title: "미국 FOMC 기준금리 25bp 인상 (4.00~4.25%)", desc: "실제 4.00~4.25% (예상 부합 · 이전 3.75~4.00%) · 2027년 말 점도표 4.625%로 상향" },
         { key: "evt_past_home", cat: "past", imp: "med", impLabel: "발표완료", time: "12/10 (목) 00:00 KST", title: "미국 11월 기존주택판매", desc: "실제 349만 건 (예상 365만 건 · 이전 372만 건) — 예상 하회" },
         { key: "evt_past_cpi", cat: "past", imp: "high", impLabel: "핵심 · 발표완료", time: "12/10 (목) 22:30 KST", title: "미국 11월 소비자물가지수(CPI) · 신규 실업수당", desc: "CPI -0.1% m/m (예상 -0.1% · 이전 +0.4%) · 근원 CPI +0.2% (연 2.9%) · 실업수당 193K (예상 191K)" },
-        { key: "evt_past_tankan", cat: "past", imp: "med", impLabel: "발표완료", time: "12/14 (월) 08:50 KST", title: "일본 4분기 단칸 대형 제조업 지수", desc: "실제 27 (예상 26 · 이전 24) — 예상 상회, BOJ 인상 여건 강화" }
+        { key: "evt_past_tankan", cat: "past", imp: "med", impLabel: "발표완료", time: "12/14 (월) 08:50 KST", title: "일본 4분기 단칸 대형 제조업 지수", desc: "실제 27 (예상 26 · 이전 24) — 예상 상회, BOJ 인상 여건 강화" },
+        { key: "evt_cn_act", cat: "past", imp: "med", impLabel: "발표완료", time: "12/15 (화) 11:00 KST", title: "중국 11월 산업생산 · 소매판매 · 고정자산투자", desc: "산업생산 +4.6% (예상 5.0% · 이전 4.8%) · 소매판매 +0.5% (예상 0.7%) · 1~11월 투자 -8.9% (예상 -8.3%) — 3개 모두 예상 하회" },
+        { key: "evt_past_zew", cat: "past", imp: "med", impLabel: "발표완료", time: "12/15 (화) 19:00 KST", title: "독일 12월 ZEW 경기기대 · 유로존 10월 산업생산", desc: "독일 ZEW 24.0 (예상 31.0 · 이전 35.6) 6개월 최저 · 유로존 ZEW 21.6 (예상 23.5) · 유로존 산업생산 +0.2% m/m (예상 -0.1%)" },
+        { key: "evt_us_ppi", cat: "past", imp: "high", impLabel: "핵심 · 발표완료", time: "12/15 (화) 22:30 KST", title: "미국 11월 PPI · 근원 PPI · 엠파이어 제조업", desc: "헤드라인 -0.1% m/m (예상 -0.2% · 연 5.7%) · 근원 +0.4% (예상 +0.2% · 연 4.9%) — 근원 서프라이즈 · 엠파이어 15.9 (예상 10.8 · 이전 7.8)" },
+        { key: "evt_g20", cat: "past", imp: "med", impLabel: "발표완료", time: "12/15 (화) 밤 (현지)", title: "G20 정상회의(마이애미) · 트럼프-시진핑 만찬", desc: "시진핑 \"미중 AI 대화 채널 구축·다른 국가와도 협력\" 발언 — 관세·기술 관련 새 합의는 전해지지 않음" }
       ]
     },
     {
-      headerLeft: "12/15 (화) · 오늘", headerRight: "중국 실물 · 미국 PPI",
+      headerLeft: "12/16 (수) · 오늘", headerRight: "영국 CPI · 미국 소매판매",
       events: [
-        { key: "evt_cn_act", cat: "all", imp: "med", impLabel: "중요", time: "12/15 (화) 11:00 KST", title: "중국 11월 산업생산 · 소매판매 · 투자", desc: "산업생산 +5.0% · 소매판매 +0.7% 예상 — 중국 경기 회복 속도 확인" },
-        { key: "evt_us_ppi", cat: "us", imp: "high", impLabel: "핵심", time: "12/15 (화) 22:30 KST", title: "미국 11월 생산자물가지수(PPI) · 엠파이어 제조업", desc: "헤드라인 -0.2% m/m · 근원 PPI +0.2% m/m 예상 · 엠파이어 9.5 예상(이전 7.8)" },
-        { key: "evt_g20", cat: "all", imp: "med", impLabel: "중요", time: "12/15 (화) 밤 (현지)", title: "G20 정상회의(마이애미) · 트럼프-시진핑 만찬", desc: "무역·기술 관련 헤드라인 주시 (환율·반도체 수급 변수)" }
-      ]
-    },
-    {
-      headerLeft: "12/16 (수)", headerRight: "미국 소비·글로벌 PMI",
-      events: [
-        { key: "evt_uk_cpi", cat: "all", imp: "med", impLabel: "중요", time: "12/16 (수) 16:00 KST", title: "영국 11월 CPI & 유로존·영국 12월 PMI 속보치", desc: "영국 CPI 연 3.7%·근원 -0.1% m/m 예상 (PMI 17:30~18:30)" },
-        { key: "evt_us_retail", cat: "us", imp: "high", impLabel: "핵심", time: "12/16 (수) 22:30 KST", title: "미국 11월 소매판매 · 산업생산 · PMI 속보치", desc: "소매판매 보합(0.0% m/m) 예상 · 산업생산 +0.1% (23:15) — 연말 소비 체력 확인 (PMI 23:45)" }
+        { key: "evt_jp_trade", cat: "all", imp: "med", impLabel: "중요", time: "12/16 (수) 08:50 KST", title: "일본 11월 무역수지 · 10월 핵심기계수주", desc: "161엔대 엔저·BOJ 앞두고 수출·설비투자 모멘텀 점검" },
+        { key: "evt_uk_cpi", cat: "all", imp: "med", impLabel: "중요", time: "12/16 (수) 16:00 KST", title: "영국 11월 CPI & 독일·영국 12월 PMI 속보치", desc: "영국 CPI 연 3.7%·근원 2.9% 예상 (이전 3.6%) — 17일 BoE 인상 여부의 마지막 변수 (PMI 17:30·18:30)" },
+        { key: "evt_us_retail", cat: "us", imp: "high", impLabel: "핵심", time: "12/16 (수) 22:30 KST", title: "미국 11월 소매판매 · 산업생산 · PMI 속보치", desc: "소매판매 보합 0.0% m/m·자동차 제외 -0.1% 예상 (이전 +0.2%) · 산업생산 +0.1% (23:15) — 연말 소비 체력 확인 (PMI 제조업 54·서비스 54.5, 23:45)" }
       ]
     },
     {
       headerLeft: "12/17 (목) · 중앙은행 슈퍼데이", headerRight: "BoE · ECB",
       events: [
-        { key: "evt_boe", cat: "cb", imp: "high", impLabel: "핵심", time: "12/17 (목) 21:00 KST", title: "영국 영란은행(BoE) 금리 결정", desc: "4.00% → 4.25% (25bp 인상) 유력 · 동결 가능성도 일부 열려 있음" },
-        { key: "evt_ecb", cat: "cb", imp: "high", impLabel: "핵심", time: "12/17 (목) 22:15 KST", title: "유럽중앙은행(ECB) 금리 결정 & 라가르드 회견", desc: "예금금리 2.75% 예상 · 내년 가이던스가 EUR/USD 핵심 분수령 (22:45 회견)" },
+        { key: "evt_boe", cat: "cb", imp: "high", impLabel: "핵심", time: "12/17 (목) 21:00 KST", title: "영국 영란은행(BoE) 금리 결정", desc: "4.00% → 4.25% (25bp 인상) 확률 80% 안팎 · 6-3 분열 예상, 표 대결과 향후 가이던스가 파운드 변수" },
+        { key: "evt_ecb", cat: "cb", imp: "high", impLabel: "핵심", time: "12/17 (목) 22:15 KST", title: "유럽중앙은행(ECB) 금리 결정 & 라가르드 회견", desc: "예금금리 2.75% 인상이 사실상 확정 · 새 경제전망과 내년 가이던스가 EUR/USD 분수령 (22:45 회견)" },
         { key: "evt_us_philly", cat: "us", imp: "med", impLabel: "중요", time: "12/17 (목) 22:30 KST", title: "미국 필라델피아 연준 지수 · 신규 실업수당 · 주택착공", desc: "필라 12 예상(이전 6.3) · 실업수당 194K · 주택착공 125.3만 건" }
       ]
     },
     {
       headerLeft: "12/18 (금)", headerRight: "BOJ · 네 마녀의 날",
       events: [
-        { key: "evt_boj", cat: "cb", imp: "high", impLabel: "핵심", time: "12/18 (금) 낮", title: "일본은행(BOJ) 통화정책 결정", desc: "161엔대 엔저·단칸 서프라이즈 속 추가 금리 인상 여부(달러/엔·엔캐리 변동성 주의)" },
+        { key: "evt_boj", cat: "cb", imp: "high", impLabel: "핵심", time: "12/18 (금) 낮", title: "일본은행(BOJ) 통화정책 결정", desc: "25bp 인상 확률 85% · 162엔대 엔저·단칸 서프라이즈 속 추가 인상 여부(달러/엔·엔캐리 변동성 주의)" },
         { key: "evt_quad", cat: "us", imp: "med", impLabel: "수급", time: "12/18 (금) 밤", title: "미국 네 마녀의 날 · 미시간대 소비심리 확정치", desc: "미국 선물·옵션 동시 만기 변동성 · 24:00 소비심리 확정치 55.8 예상" }
       ]
     }
