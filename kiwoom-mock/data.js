@@ -1,12 +1,12 @@
 window.KIWOOM_DATA = {
-  acctBadge: "계좌 8139****11 · 2026.12.14 마감",
+  acctBadge: "계좌 8139****11 · 2026.12.15 마감",
   kpis: [
-    { label: "추정예탁자산", val: "9,987,626원", sub: "원금 대비 -0.12% (-12,374원)", cls: "down" },
-    { label: "보유 종목", val: "6종목", sub: "평가 1,506,000원 (방어모드)", cls: "" },
-    { label: "누적 청산 (11/30~12/14)", val: "22익절 · 13손절", sub: "승률 62.9%", cls: "" },
-    { label: "다음 주문 예정", val: "12/15 08:50", sub: "3종목 +4% 지정가 매도", cls: "" }
+    { label: "추정예탁자산", val: "9,909,008원", sub: "원금 대비 -0.91% (-90,992원)", cls: "down" },
+    { label: "보유 종목", val: "5종목", sub: "평가 1,141,940원 (방어모드)", cls: "" },
+    { label: "누적 청산 (11/30~12/15)", val: "22익절 · 18손절", sub: "승률 55.0%", cls: "" },
+    { label: "다음 주문 예정", val: "12/16 08:50", sub: "5종목 +4% 지정가 매도", cls: "" }
   ],
-  chartSub: "11/30 1,000만 원 시작 → 12/14 9,987,626원",
+  chartSub: "11/30 1,000만 원 시작 → 12/15 9,909,008원",
   chartPoints: [
     { date: "11/30", val: 10000000 },
     { date: "12/01", val: 9986321 },
@@ -17,17 +17,24 @@ window.KIWOOM_DATA = {
     { date: "12/09", val: 9965631 },
     { date: "12/10", val: 10002595 },
     { date: "12/11", val: 9935388 },
-    { date: "12/14", val: 9987626 }
+    { date: "12/14", val: 9987626 },
+    { date: "12/15", val: 9909008 }
   ],
   holdings: [
-    { name: "셀트리온", badge: "이월 · +4% 대기", badgeCls: "badge-carry", row1Label: "수량 · 12/14 종가", row1Val: "2주 · 226,500원 (+1.4%)", row2Label: "목표 매도가 (+4%)", row2Val: "230,500원", row2Cls: "up" },
-    { name: "포스코퓨처엠", badge: "이월 · +4% 대기", badgeCls: "badge-carry", row1Label: "수량 · 12/14 종가", row1Val: "1주 · 186,400원 (-1.7%)", row2Label: "목표 매도가 (+4%)", row2Val: "195,500원", row2Cls: "up" },
-    { name: "한국피아이엠", badge: "이월 · +4% 대기", badgeCls: "badge-carry", row1Label: "수량 · 12/14 종가", row1Val: "2주 · 82,800원 (-2.8%)", row2Label: "목표 매도가 (+4%)", row2Val: "87,800원", row2Cls: "up" },
-    { name: "지니언스", badge: "12/14 신규", badgeCls: "badge-new", row1Label: "수량 · 매수가", row1Val: "3주 · 74,167원", row2Label: "매수 금액", row2Val: "222,500원", row2Cls: "" },
-    { name: "한국정보통신", badge: "12/14 신규", badgeCls: "badge-new", row1Label: "수량 · 매수가", row1Val: "20주 · 12,420원", row2Label: "매수 금액", row2Val: "248,400원", row2Cls: "" },
-    { name: "라온시큐어", badge: "12/14 신규", badgeCls: "badge-new", row1Label: "수량 · 매수가", row1Val: "8주 · 28,562원", row2Label: "매수 금액", row2Val: "228,500원", row2Cls: "" }
+    { name: "한국피아이엠", badge: "이월 · +4% 대기", badgeCls: "badge-carry", row1Label: "수량 · 12/15 종가", row1Val: "2주 · 85,500원 (+1.3%)", row2Label: "목표 매도가 (+4%)", row2Val: "87,800원", row2Cls: "up" },
+    { name: "에스피지", badge: "12/15 신규", badgeCls: "badge-new", row1Label: "수량 · 매수가", row1Val: "2주 · 116,100원", row2Label: "매수 금액", row2Val: "232,200원", row2Cls: "" },
+    { name: "코나아이", badge: "12/15 신규", badgeCls: "badge-new", row1Label: "수량 · 매수가", row1Val: "7주 · 34,700원", row2Label: "매수 금액", row2Val: "242,900원", row2Cls: "" },
+    { name: "NHN KCP", badge: "12/15 신규", badgeCls: "badge-new", row1Label: "수량 · 매수가", row1Val: "15주 · 16,480원", row2Label: "매수 금액", row2Val: "247,200원", row2Cls: "" },
+    { name: "갤럭시아머니트리", badge: "12/15 신규", badgeCls: "badge-new", row1Label: "수량 · 매수가", row1Val: "42주 · 5,920원", row2Label: "매수 금액", row2Val: "248,640원", row2Cls: "" }
   ],
   history: [
+    {
+      date: "2026-12-15 (화)", bal: "자산 9,909,008원 (-0.91%) · 보유 5",
+      lines: [
+        { tag: "손절 5건", cls: "tag-loss", text: "한국정보통신 -11,800 · 포스코퓨처엠 -8,500 · 라온시큐어 -15,300 · 지니언스 -12,500 · 셀트리온 -17,500 (순손익 -77,126원)" },
+        { tag: "매수 4건", cls: "tag-buy", text: "방어모드 970,940원 (에스피지 2주 116,100 · 코나아이 7주 34,700 · NHN KCP 15주 16,480 · 갤럭시아머니트리 42주 5,920) · 쿠콘은 상한가로 미체결" }
+      ]
+    },
     {
       date: "2026-12-14 (월)", bal: "자산 9,987,626원 (-0.12%) · 보유 6",
       lines: [
