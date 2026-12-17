@@ -1,12 +1,12 @@
 window.KIWOOM_DATA = {
-  acctBadge: "계좌 8139****11 · 2026.12.16 마감",
+  acctBadge: "계좌 8139****11 · 2026.12.17 마감",
   kpis: [
-    { label: "추정예탁자산", val: "9,924,119원", sub: "원금 대비 -0.76% (-75,881원)", cls: "down" },
-    { label: "보유 종목", val: "5종목", sub: "평가 945,350원 (방어모드)", cls: "" },
-    { label: "누적 청산 (11/30~12/16)", val: "26익절 · 19손절", sub: "승률 57.8%", cls: "" },
-    { label: "다음 주문 예정", val: "12/17 08:50", sub: "5종목 +4% 지정가 매도", cls: "" }
+    { label: "추정예탁자산", val: "9,952,355원", sub: "원금 대비 -0.48% (-47,645원)", cls: "down" },
+    { label: "보유 종목", val: "6종목", sub: "평가 1,068,610원 (방어모드)", cls: "" },
+    { label: "누적 청산 (11/30~12/17)", val: "30익절 · 19손절", sub: "승률 61.2%", cls: "" },
+    { label: "다음 주문 예정", val: "12/18 08:50", sub: "6종목 +4% 지정가 매도", cls: "" }
   ],
-  chartSub: "11/30 1,000만 원 시작 → 12/16 9,924,119원",
+  chartSub: "11/30 1,000만 원 시작 → 12/17 9,952,355원",
   chartPoints: [
     { date: "11/30", val: 10000000 },
     { date: "12/01", val: 9986321 },
@@ -19,16 +19,26 @@ window.KIWOOM_DATA = {
     { date: "12/11", val: 9935388 },
     { date: "12/14", val: 9987626 },
     { date: "12/15", val: 9909008 },
-    { date: "12/16", val: 9924119 }
+    { date: "12/16", val: 9924119 },
+    { date: "12/17", val: 9952355 }
   ],
   holdings: [
-    { name: "삼성전자", badge: "12/16 신규", badgeCls: "badge-new", row1Label: "수량 · 매수가", row1Val: "1주 · 174,000원", row2Label: "매수 금액", row2Val: "174,000원", row2Cls: "" },
-    { name: "한미반도체", badge: "12/16 신규", badgeCls: "badge-new", row1Label: "수량 · 매수가", row1Val: "1주 · 171,300원", row2Label: "매수 금액", row2Val: "171,300원", row2Cls: "" },
-    { name: "주성엔지니어링", badge: "12/16 신규", badgeCls: "badge-new", row1Label: "수량 · 매수가", row1Val: "1주 · 149,400원", row2Label: "매수 금액", row2Val: "149,400원", row2Cls: "" },
-    { name: "SFA반도체", badge: "12/16 신규", badgeCls: "badge-new", row1Label: "수량 · 매수가", row1Val: "25주 · 9,650원", row2Label: "매수 금액", row2Val: "241,250원", row2Cls: "" },
-    { name: "심텍", badge: "12/16 신규", badgeCls: "badge-new", row1Label: "수량 · 매수가", row1Val: "2주 · 104,700원", row2Label: "매수 금액", row2Val: "209,400원", row2Cls: "" }
+    { name: "LG씨엔에스", badge: "12/17 신규", badgeCls: "badge-new", row1Label: "수량 · 매수가", row1Val: "2주 · 98,500원", row2Label: "매수 금액", row2Val: "197,000원", row2Cls: "" },
+    { name: "지니언스", badge: "12/17 신규", badgeCls: "badge-new", row1Label: "수량 · 매수가", row1Val: "2주 · 64,700원", row2Label: "매수 금액", row2Val: "129,400원", row2Cls: "" },
+    { name: "윈스테크넷", badge: "12/17 신규", badgeCls: "badge-new", row1Label: "수량 · 매수가", row1Val: "7주 · 23,700원", row2Label: "매수 금액", row2Val: "165,900원", row2Cls: "" },
+    { name: "한국정보통신", badge: "12/17 신규", badgeCls: "badge-new", row1Label: "수량 · 매수가", row1Val: "14주 · 11,840원", row2Label: "매수 금액", row2Val: "165,760원", row2Cls: "" },
+    { name: "라온시큐어", badge: "12/17 신규", badgeCls: "badge-new", row1Label: "수량 · 매수가", row1Val: "6주 · 27,300원", row2Label: "매수 금액", row2Val: "163,800원", row2Cls: "" },
+    { name: "SFA반도체", badge: "12/16 이월", badgeCls: "badge-carry", row1Label: "수량 · 매수가", row1Val: "25주 · 9,650원", row2Label: "현재가 · 평가손익", row2Val: "9,870원 · +3,307원 (+1.37%)", row2Cls: "up" }
   ],
   history: [
+    {
+      date: "2026-12-17 (목)", bal: "자산 9,952,355원 (+0.28%) · 보유 6",
+      lines: [
+        { tag: "익절 4건", cls: "tag-win", text: "삼성전자 1주 181,000 (+7,000) · 주성엔지니어링 1주 155,400 (+6,000) · 한미반도체 1주 178,200 (+6,900) · 심텍 2주 109,900 (+10,400) — 08:51 +4% 지정가, 단순 +30,300원 · 순 +26,284원" },
+        { tag: "매수 5건", cls: "tag-buy", text: "방어모드 821,860원 (LG씨엔에스 2주 98,500 · 지니언스 2주 64,700 · 윈스테크넷 7주 23,700 · 한국정보통신 14주 11,840 · 라온시큐어 6주 27,300)" },
+        { tag: "이월 1건", cls: "tag-loss", text: "SFA반도체 +1.37% 보유 유지 · +4% 지정가 10,040원(25주) 마감 미체결 → 12/18 08:50 취소·재주문" }
+      ]
+    },
     {
       date: "2026-12-16 (수)", bal: "자산 9,924,119원 (-0.76%) · 보유 5",
       lines: [
