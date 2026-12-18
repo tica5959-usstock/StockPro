@@ -1,12 +1,12 @@
 window.KIWOOM_DATA = {
-  acctBadge: "계좌 8139****11 · 2026.12.17 마감",
+  acctBadge: "계좌 8139****11 · 2026.12.18 마감",
   kpis: [
-    { label: "추정예탁자산", val: "9,952,355원", sub: "원금 대비 -0.48% (-47,645원)", cls: "down" },
-    { label: "보유 종목", val: "6종목", sub: "평가 1,068,610원 (방어모드)", cls: "" },
-    { label: "누적 청산 (11/30~12/17)", val: "30익절 · 19손절", sub: "승률 61.2%", cls: "" },
-    { label: "다음 주문 예정", val: "12/18 08:50", sub: "6종목 +4% 지정가 매도", cls: "" }
+    { label: "추정예탁자산", val: "9,960,253원", sub: "원금 대비 -0.40% (-39,747원)", cls: "down" },
+    { label: "보유 종목", val: "4종목", sub: "평가 904,640원 (방어모드)", cls: "" },
+    { label: "누적 청산 (11/30~12/18)", val: "34익절 · 20손절", sub: "승률 63.0%", cls: "" },
+    { label: "다음 주문 예정", val: "12/21 08:50", sub: "4종목 +4% 지정가 매도", cls: "" }
   ],
-  chartSub: "11/30 1,000만 원 시작 → 12/17 9,952,355원",
+  chartSub: "11/30 1,000만 원 시작 → 12/18 9,960,253원",
   chartPoints: [
     { date: "11/30", val: 10000000 },
     { date: "12/01", val: 9986321 },
@@ -20,17 +20,25 @@ window.KIWOOM_DATA = {
     { date: "12/14", val: 9987626 },
     { date: "12/15", val: 9909008 },
     { date: "12/16", val: 9924119 },
-    { date: "12/17", val: 9952355 }
+    { date: "12/17", val: 9952355 },
+    { date: "12/18", val: 9960253 }
   ],
   holdings: [
-    { name: "LG씨엔에스", badge: "12/17 신규", badgeCls: "badge-new", row1Label: "수량 · 매수가", row1Val: "2주 · 98,500원", row2Label: "매수 금액", row2Val: "197,000원", row2Cls: "" },
-    { name: "지니언스", badge: "12/17 신규", badgeCls: "badge-new", row1Label: "수량 · 매수가", row1Val: "2주 · 64,700원", row2Label: "매수 금액", row2Val: "129,400원", row2Cls: "" },
-    { name: "윈스테크넷", badge: "12/17 신규", badgeCls: "badge-new", row1Label: "수량 · 매수가", row1Val: "7주 · 23,700원", row2Label: "매수 금액", row2Val: "165,900원", row2Cls: "" },
-    { name: "한국정보통신", badge: "12/17 신규", badgeCls: "badge-new", row1Label: "수량 · 매수가", row1Val: "14주 · 11,840원", row2Label: "매수 금액", row2Val: "165,760원", row2Cls: "" },
-    { name: "라온시큐어", badge: "12/17 신규", badgeCls: "badge-new", row1Label: "수량 · 매수가", row1Val: "6주 · 27,300원", row2Label: "매수 금액", row2Val: "163,800원", row2Cls: "" },
-    { name: "SFA반도체", badge: "12/16 이월", badgeCls: "badge-carry", row1Label: "수량 · 매수가", row1Val: "25주 · 9,650원", row2Label: "현재가 · 평가손익", row2Val: "9,870원 · +3,307원 (+1.37%)", row2Cls: "up" }
+    { name: "LG씨엔에스", badge: "12/17 이월", badgeCls: "badge-carry", row1Label: "수량 · 매수가", row1Val: "2주 · 98,500원", row2Label: "현재가 · 평가손익", row2Val: "97,200원 · -4,348원 (-2.21%)", row2Cls: "down" },
+    { name: "삼성E&A", badge: "12/18 신규", badgeCls: "badge-new", row1Label: "수량 · 매수가", row1Val: "3주 · 71,900원", row2Label: "현재가 · 평가손익", row2Val: "71,800원 · -2,230원 (-1.03%)", row2Cls: "down" },
+    { name: "우리넷", badge: "12/18 신규", badgeCls: "badge-new", row1Label: "수량 · 매수가", row1Val: "18주 · 13,820원", row2Label: "현재가 · 평가손익", row2Val: "13,880원 · -1,159원 (-0.47%)", row2Cls: "down" },
+    { name: "한컴위드", badge: "12/18 신규", badgeCls: "badge-new", row1Label: "수량 · 매수가", row1Val: "35주 · 6,976원", row2Label: "현재가 · 평가손익", row2Val: "7,000원 · -1,340원 (-0.55%)", row2Cls: "down" }
   ],
   history: [
+    {
+      date: "2026-12-18 (금)", bal: "자산 9,960,253원 (+0.08%) · 보유 4",
+      lines: [
+        { tag: "익절 4건", cls: "tag-win", text: "SFA반도체 25주 10,040 (+9,750) · 윈스테크넷 7주 24,650 (+6,650) · 라온시큐어 6주 28,400 (+6,600) · 지니언스 2주 67,300 (+5,200) — 08:52 +4% 지정가, 단순 +28,200원 · 순 +24,214원" },
+        { tag: "손절 1건", cls: "tag-loss", text: "한국정보통신 14주 11,311 (-7,406원, 순 -8,262원, -4.98%) — 09:30 시장가" },
+        { tag: "매수 3건", cls: "tag-buy", text: "방어모드 708,620원 (삼성E&A 3주 71,900 · 우리넷 18주 13,820 · 한컴위드 35주 6,976) · 다우데이타는 상한가(+29.85%)로 제외" },
+        { tag: "이월 1건", cls: "tag-loss", text: "LG씨엔에스 2주 -2.21% 보유 유지 · +4% 지정가 102,500원 마감 미체결 → 12/21 08:50 재주문" }
+      ]
+    },
     {
       date: "2026-12-17 (목)", bal: "자산 9,952,355원 (+0.28%) · 보유 6",
       lines: [
