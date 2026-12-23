@@ -173,6 +173,12 @@
     .w-head { font-size: 11.5px; font-weight: 700; color: var(--text-muted); padding: 4px 0; }
     .mono { font-family: 'JetBrains Mono', monospace; font-weight: 600; }
     .note { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+    .detail-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .detail-table th, .detail-table td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    .detail-table tr:last-child td { border-bottom: none; }
+    .detail-table th { width: 68px; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+    .detail-table td { color: var(--text-sub); line-height: 1.45; }
+    .detail-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 6px 14px; }
   </style>
 </head>
 <body>
@@ -246,6 +252,29 @@
     const fmtIdx = (val, pct) => val === '—' ? '—' : `${val} (${pct > 0 ? '+' : ''}${pct.toFixed(2)}%)`;
     const dirCls = (v) => (v > 0 ? 'up' : v < 0 ? 'down' : '');
 
+    function pickLabel(txt, idx) {
+      if (/^※/.test(txt) || /중복\s*편입|순수\s*테마/.test(txt)) return '기준';
+      if (/🚨|신규\s*초입|신규\s*진입|신규\s*테마/.test(txt)) return '신규초입';
+      if (/IPO|신규주|상장/.test(txt)) return '신규주';
+      if (/정보보안|양자보안|한컴위드|안랩/.test(txt)) return '보안';
+      if (/로봇|현대차|기아|피지컬/.test(txt)) return '로봇·차';
+      if (/반도체|수출통제|마이크론/.test(txt)) return '반도체';
+      if (/코스피|반등|급등|반락|공방|회복|마감/.test(txt)) return '지수';
+      return idx === 0 ? '핵심' : `요약 ${idx + 1}`;
+    }
+
+    function renderNoteTable(text, wrapCard) {
+      if (!text || !text.trim()) return '';
+      const raw = text.trim();
+      const parts = raw
+        .split(/\s*(?:\.\s+(?=[가-힣A-Za-z0-9🚨※])|,\s+(?=정보보안|신규주|제약·바이오|밸류업|반도체|2차전지))\s*/)
+        .map((p) => p.replace(/^※\s*/, '').replace(/\.$/, '').trim())
+        .filter(Boolean);
+      const rows = parts.map((p, i) => `<tr><th>${pickLabel(p, i)}</th><td>${p}</td></tr>`).join('');
+      const tbl = `<table class="detail-table"><tbody>${rows}</tbody></table>`;
+      return wrapCard ? `<div class="detail-card">${tbl}</div>` : tbl;
+    }
+
     function renderDaily() {
       const monthChips = document.getElementById('daily-month-chips');
       monthChips.innerHTML = MONTHS.map((m) =>
@@ -285,7 +314,7 @@
           </div>
           <div class="day-indices">${idxBlock}</div>
         </div>
-        <div class="note">${day.note}</div>
+        ${renderNoteTable(day.note, true)}
       `;
 
       const themeCards = day.themes.map((t) => `
@@ -336,7 +365,7 @@
               </div>
             `).join('')}
           </div>
-          <div class="note">${w.summary}</div>
+          ${renderNoteTable(w.summary, false)}
         </div>
         <div class="card">
           <div class="theme-head">
@@ -386,7 +415,7 @@
               </div>
             `).join('')}
           </div>
-          <div class="note">${m.summary}</div>
+          ${renderNoteTable(m.summary, false)}
         </div>
         <div class="card">
           <div class="theme-head"><span class="theme-name">주차별 요약</span></div>
