@@ -1,30 +1,30 @@
 window.NY_MARKET_DATA = {
-  dateBadge: "2026.12.28 (월) 마감 기준",
+  dateBadge: "2026.12.29 (화) 마감 기준",
   pills: [
-    { text: "12/28 마감 · 다우 50,481.92(-0.11%) · S&P -0.16% · 나스닥 -0.38%", cls: "down" },
-    { text: "SOX +0.84%(9,825.07) 막판 반등 · VIX 15.43(+4.12%)", cls: "up" },
-    { text: "10년물 5.04% · WTI 79.89(-1.3%) · 금 3,594.3(-1.1%)", cls: "" },
-    { text: "달러/원 1,335.8원(+1.7) · DXY 106.40(+0.25%) · 엔/달러 162.72", cls: "" }
+    { text: "12/29 마감 · 다우 50,455.94(-0.05%) · S&P -0.34% · 나스닥 -0.61%", cls: "down" },
+    { text: "SOX -1.94%(9,634.80) · VIX 15.55(+0.78%)", cls: "down" },
+    { text: "10년물 5.06% · WTI 78.94(-1.2%) · 금 3,557.1(-1.3%)", cls: "" },
+    { text: "달러/원 1,330.3원(-5.5) · DXY 106.80(+0.37%) · 엔/달러 162.76", cls: "" }
   ],
-  indicesSub: "12/28 정규장 종가 · 나스닥100 -0.28% · 러셀2000 -0.34% · 10년물 5.036% · 거래 한산",
+  indicesSub: "12/29 정규장 종가 · 나스닥100 -0.60% · 러셀2000 -0.22% · 10년물 5.064% · 2거래일 연속 하락",
   indices: [
-    { name: "다우존스", ticker: "DJI", val: "50,481.92", chg: "🔵 -57.23 (-0.11%)", dir: "down" },
-    { name: "S&P 500", ticker: "SPX", val: "7,418.97", chg: "🔵 -11.96 (-0.16%)", dir: "down" },
-    { name: "나스닥 종합", ticker: "IXIC", val: "25,090.63", chg: "🔵 -96.52 (-0.38%)", dir: "down" },
-    { name: "필라델피아 반도체", ticker: "SOX", val: "9,825.07", chg: "🔴 +81.82 (+0.84%)", dir: "up" },
-    { name: "러셀 2000", ticker: "RUT", val: "2,692.19", chg: "🔵 -9.21 (-0.34%)", dir: "down" },
-    { name: "VIX 공포지수", ticker: "VIX", val: "15.43", chg: "🔴 +0.61 (+4.12%)", dir: "up" }
+    { name: "다우존스", ticker: "DJI", val: "50,455.94", chg: "🔵 -25.98 (-0.05%)", dir: "down" },
+    { name: "S&P 500", ticker: "SPX", val: "7,393.40", chg: "🔵 -25.57 (-0.34%)", dir: "down" },
+    { name: "나스닥 종합", ticker: "IXIC", val: "24,936.33", chg: "🔵 -154.30 (-0.61%)", dir: "down" },
+    { name: "필라델피아 반도체", ticker: "SOX", val: "9,634.80", chg: "🔵 -190.28 (-1.94%)", dir: "down" },
+    { name: "러셀 2000", ticker: "RUT", val: "2,686.33", chg: "🔵 -5.86 (-0.22%)", dir: "down" },
+    { name: "VIX 공포지수", ticker: "VIX", val: "15.55", chg: "🔴 +0.12 (+0.78%)", dir: "up" }
   ],
   drivers: [
-    { title: "반도체 수출규제·쿠바 공습 → 3대 지수 약보합", desc: "수출통제법 발효 시사·미군 아바나 공습에 나스닥 -0.38%·VIX 15.43(+4.12%)." },
-    { title: "반도체 지수 막판 반등 — SOX +0.84%", desc: "CXMT 제재 제외에 마이크론 -1.81%·SK하이닉스 ADR -2.37%. 브로드컴 +1.44%·AMD +0.63%." },
-    { title: "빅테크·크립토 약세, 방어주·희토류 강세", desc: "애플 -0.55%·알파벳 -0.94%·코인베이스 -3.58%. 필수소비재↑·크리티컬메탈스 +19.39%." }
+    { title: "미 국채금리 상승·입찰 부진 → 2일째 하락", desc: "7년물 입찰 부진(4.985%)에 10년물 5.064% 상승. 나스닥 25,000선 하회." },
+    { title: "메모리주 급락 — SOX -1.94%", desc: "CXMT 제재 제외 여파에 마이크론 -4.54%·SK하이닉스 ADR -3.42%. 엔비디아 -1.23%." },
+    { title: "빅테크 전반 약세, 팔란티어·방어주 선방", desc: "알파벳 -1.59%·AMD -1.48%·브로드컴 -1.52%·MS -0.41%. 팔란티어 +0.83%." }
   ],
-  fxSub: "12/28 서울 종가(15:30) · 12/28 뉴욕 마감",
+  fxSub: "12/29 서울 종가(15:30) · 12/29 뉴욕 마감",
   fx: [
-    { name: "달러 / 원", ticker: "USD/KRW", val: "1,335.80원", chg: "🔴 +1.70원 (+0.13%)", dir: "up", meta: "배당 역송금 경계 · 수출 네고 상단 저항 · 거래량 83.7억$", left: "42%", width: "20%", min: "저 1,333.50", max: "고 1,339.00" },
-    { name: "유로 / 달러", ticker: "EUR/USD", val: "1.0668", chg: "🔵 -0.0029 (-0.27%)", dir: "down", meta: "DXY 106.40(+0.25%) · 20일 저점(1.0652) 근접", left: "18%", width: "24%", min: "저 1.0666", max: "고 1.0711" },
-    { name: "달러 / 엔", ticker: "USD/JPY", val: "162.72엔", chg: "🔴 +0.74엔 (+0.46%)", dir: "up", meta: "엔저 가속 · 162.9엔 돌파 시 개입 경계 · BOJ 의견 소화", left: "66%", width: "26%", min: "저 161.76", max: "고 162.91" }
+    { name: "달러 / 원", ticker: "USD/KRW", val: "1,330.30원", chg: "🔵 -5.50원 (-0.41%)", dir: "down", meta: "월말 네고·코스피 강세에 2주 최저 · 거래량 74.2억$", left: "16%", width: "26%", min: "저 1,328.70", max: "고 1,338.50" },
+    { name: "유로 / 달러", ticker: "EUR/USD", val: "1.0626", chg: "🔵 -0.0046 (-0.43%)", dir: "down", meta: "DXY 106.80(+0.37%) · 2025년 3월 이후 최저", left: "8%", width: "22%", min: "저 1.0621", max: "고 1.0691" },
+    { name: "달러 / 엔", ticker: "USD/JPY", val: "162.76엔", chg: "🔴 +0.04엔 (+0.02%)", dir: "up", meta: "美 주택부진 vs 국채금리 상승 · 162.8엔대 횡보", left: "68%", width: "16%", min: "저 162.55", max: "고 162.86" }
   ],
   weeklyRecapTitle: "🗓️ 지난주(12/21~12/24) 주간 핵심 요약",
   weeklyRecap: [
@@ -34,7 +34,7 @@ window.NY_MARKET_DATA = {
   ],
   econGroups: [
     {
-      headerLeft: "✅ 지난 일정 · 발표 결과", headerRight: "12/14 ~ 12/28",
+      headerLeft: "✅ 지난 일정 · 발표 결과", headerRight: "12/14 ~ 12/29",
       events: [
         { key: "evt_past_tankan", cat: "past", imp: "med", impLabel: "발표완료", time: "12/14 (월) 08:50", title: "일본 4Q 단칸 대형 제조업", desc: "실제 27 (예상 26 · 이전 24) — 상회" },
         { key: "evt_cn_act", cat: "past", imp: "med", impLabel: "발표완료", time: "12/15 (화) 11:00", title: "중국 11월 실물지표", desc: "산업 +4.6%(예상 5.0%) · 소매 +0.5%(0.7%) · 투자 -8.9%" },
@@ -80,15 +80,15 @@ window.NY_MARKET_DATA = {
         { key: "evt_jp_indprod_past", cat: "past", imp: "med", impLabel: "발표완료", time: "12/28 (월) 08:50", title: "일본 11월 산업생산 · 소매판매", desc: "산업생산 +0.2% m/m(예상 1.3%) · 소매 -0.9% m/m(예상 -0.3%)" },
         { key: "evt_us_trade_inv", cat: "past", imp: "med", impLabel: "발표완료", time: "12/28 (월) 22:30", title: "미국 11월 상품무역수지 · 도소매재고", desc: "무역적자 -1,627억$(사상 최대, 예상 -1,460억) · 도매재고 +0.2%" },
         { key: "evt_us_dallas_past", cat: "past", imp: "med", impLabel: "발표완료", time: "12/29 (화) 00:30", title: "미국 12월 댈러스 연은 제조업지수", desc: "실제 -1.9 (예상 6.5 · 이전 6.8) — 예상 대폭 하회" },
-        { key: "evt_us_auction_2y5y", cat: "past", imp: "high", impLabel: "핵심 · 완료", time: "12/29 (화) 01:30 · 03:00", title: "미 국채 2년물(690억$)·5년물(700억$) 입찰", desc: "2년 4.864%(응찰 2.47) · 5년 4.888%(응찰 2.26) — 수요 부진" }
+        { key: "evt_us_auction_2y5y", cat: "past", imp: "high", impLabel: "핵심 · 완료", time: "12/29 (화) 01:30 · 03:00", title: "미 국채 2년물(690억$)·5년물(700억$) 입찰", desc: "2년 4.864%(응찰 2.47) · 5년 4.888%(응찰 2.26) — 수요 부진" },
+        { key: "evt_kr_exdiv", cat: "past", imp: "med", impLabel: "발표완료", time: "12/29 (화) 종일", title: "한국 증시 배당락일", desc: "배당락 소화하며 코스피 5,238.44(+1.93%)·코스닥 +3.27%" },
+        { key: "evt_us_housing_tue", cat: "past", imp: "med", impLabel: "발표완료", time: "12/29 (화) 23:00", title: "미국 10월 케이스-실러 · FHFA 주택가격", desc: "CS 20도시 +2.45% y/y(예상 2.4%) · FHFA -0.6% m/m(예상 +0.1%)" },
+        { key: "evt_us_auction_7y", cat: "past", imp: "high", impLabel: "핵심 · 완료", time: "12/30 (수) 03:00", title: "미 국채 7년물(440억$) 입찰", desc: "낙찰 4.985%(응찰 2.30 · 테일 1.5bp · 간접 50.5%) — 수요 부진" }
       ]
     },
     {
-      headerLeft: "📅 연말·신년 · 12/29~1/1", headerRight: "배당락 · FOMC 의사록 · 한국 CPI · 신년 휴장",
+      headerLeft: "📅 연말·신년 · 12/30~1/1", headerRight: "한국 폐장 · FOMC 의사록 · 한국 CPI · 신년 휴장",
       events: [
-        { key: "evt_kr_exdiv", cat: "all", imp: "med", impLabel: "일정", time: "12/29 (화) 종일", title: "한국 증시 배당락일", desc: "결산배당 권리락 · 대형 배당주 변동성 주의" },
-        { key: "evt_us_housing_tue", cat: "us", imp: "med", impLabel: "일정", time: "12/29 (화) 23:00", title: "미국 10월 케이스-실러 · FHFA 주택가격", desc: "20개 도시 YoY 예상 +2.4%(전월 +2.6%)" },
-        { key: "evt_us_auction_7y", cat: "us", imp: "med", impLabel: "일정", time: "12/30 (수) 03:00", title: "미 국채 7년물(440억$) 입찰", desc: "연말 1,830억$ 입찰 마무리 · 10년물 5.04% 수준" },
         { key: "evt_kr_indprod", cat: "all", imp: "med", impLabel: "일정", time: "12/30 (수) 08:00", title: "한국 11월 산업활동동향 · 한국 폐장 · 美 시카고 PMI", desc: "국내 올해 마지막 거래일 · 시카고 PMI 전월 57.4(23:45)" },
         { key: "evt_next_minutes", cat: "us cb", imp: "high", impLabel: "핵심", time: "12/31 (목) 04:00", title: "12월 FOMC 의사록 (12/8~9 회의)", desc: "25bp 인상(4.00~4.25%) 배경 · 2027년 2회 인상 전망 단서" },
         { key: "evt_kr_cpi_cn_pmi", cat: "all", imp: "high", impLabel: "핵심", time: "12/31 (목) 08:00 · 10:30", title: "한국 12월 CPI · 중국 12월 NBS 제조업·비제조업 PMI", desc: "한국 CPI 이전 2.7% · 중국 제조업 PMI 이전 49.4 · 한국·日·獨 휴장" },
