@@ -1,36 +1,36 @@
 window.NY_MARKET_DATA = {
-  dateBadge: "2026.12.30 (수) 마감 기준",
+  dateBadge: "2026.12.31 (목) 마감 기준",
   pills: [
-    { text: "12/30 마감 · 다우 49,962.51(-0.98%) · S&P -0.84% · 나스닥 -0.83%", cls: "down" },
-    { text: "SOX -1.49%(9,491.35) · VIX 16.84(+8.30%)", cls: "down" },
-    { text: "10년물 5.06% · WTI 76.36(-3.3%) · 금 3,533.6(-0.9%)", cls: "" },
-    { text: "달러/원 1,333.0원(+2.7) · DXY 106.84(+0.37%) · 엔/달러 162.40", cls: "" }
+    { text: "12/31 마감 · 다우 49,520.78(-0.88%) · S&P -0.90% · 나스닥 -0.96%", cls: "down" },
+    { text: "SOX -1.60%(9,339.92) · VIX 17.69(+5.17%)", cls: "down" },
+    { text: "10년물 5.20%(+14bp) · WTI 80.60(+5.6%) · 금 3,585.4(+1.5%)", cls: "" },
+    { text: "달러/원 1,333.0원(12/30) · DXY 107.50(+0.47%) · 엔 162.98", cls: "" }
   ],
-  indicesSub: "12/30 정규장 종가 · 나스닥100 -0.72% · 러셀2000 -1.53% · 10년물 5.055% · 3거래일 연속 하락",
+  indicesSub: "12/31 2026년 최종 마감 · 나스닥100 -1.06% · 러셀2000 -0.90% · 연간 S&P +6.14%·나스닥 +5.38%·다우 +3.03%",
   indices: [
-    { name: "다우존스", ticker: "DJI", val: "49,962.51", chg: "🔵 -493.43 (-0.98%)", dir: "down" },
-    { name: "S&P 500", ticker: "SPX", val: "7,331.44", chg: "🔵 -61.96 (-0.84%)", dir: "down" },
-    { name: "나스닥 종합", ticker: "IXIC", val: "24,729.82", chg: "🔵 -206.51 (-0.83%)", dir: "down" },
-    { name: "필라델피아 반도체", ticker: "SOX", val: "9,491.35", chg: "🔵 -143.45 (-1.49%)", dir: "down" },
-    { name: "러셀 2000", ticker: "RUT", val: "2,645.17", chg: "🔵 -41.16 (-1.53%)", dir: "down" },
-    { name: "VIX 공포지수", ticker: "VIX", val: "16.84", chg: "🔴 +1.29 (+8.30%)", dir: "up" }
+    { name: "다우존스", ticker: "DJI", val: "49,520.78", chg: "🔵 -441.73 (-0.88%)", dir: "down" },
+    { name: "S&P 500", ticker: "SPX", val: "7,265.61", chg: "🔵 -65.83 (-0.90%)", dir: "down" },
+    { name: "나스닥 종합", ticker: "IXIC", val: "24,493.17", chg: "🔵 -236.65 (-0.96%)", dir: "down" },
+    { name: "필라델피아 반도체", ticker: "SOX", val: "9,339.92", chg: "🔵 -151.43 (-1.60%)", dir: "down" },
+    { name: "러셀 2000", ticker: "RUT", val: "2,621.44", chg: "🔵 -23.73 (-0.90%)", dir: "down" },
+    { name: "VIX 공포지수", ticker: "VIX", val: "17.69", chg: "🔴 +0.87 (+5.17%)", dir: "up" }
   ],
   drivers: [
-    { title: "FOMC 의사록 매파 충격 → 3일째 하락", desc: "거의 전원 추가 인상 적절·일부 50bp 검토까지 드러나 다우 5만선 하회." },
-    { title: "AI·반도체 약세 지속 — SOX -1.49%", desc: "오라클 157억$ 칩 조달 보도에 엔비디아 -2.46%·마이크론 -1.98%." },
-    { title: "사이버보안 역주행, 빅테크 혼조", desc: "크라우드스트라이크·팔로알토 +3%대·BUG +4%↑. 알파벳 -1.23%·테슬라 +0.86%." }
+    { title: "이란 재타격 우려 → 유가 +5.6%·금리 5.20%", desc: "트럼프 대이란 공습 검토 보도에 WTI 80.60$ 급등·10년물 25년 만 최고." },
+    { title: "구리 15% 관세·매파 연준 → 4일째 하락", desc: "S&P500 4개월 연속 하락(1941년 후 처음) · 1월 인상 확률 90%." },
+    { title: "에너지(+0.1%)만 선방 · 반도체 -1.6%", desc: "대중 수출통제법 1/1 발효 앞두고 SOX 9,339.92 · 산업재 -1.49%." }
   ],
-  fxSub: "12/30 서울 종가(15:30) · 12/30 뉴욕 마감",
+  fxSub: "12/30 서울 종가(12/31·1/1 휴장) · 12/31 뉴욕 마감",
   fx: [
-    { name: "달러 / 원", ticker: "USD/KRW", val: "1,333.00원", chg: "🔴 +2.70원 (+0.20%)", dir: "up", meta: "연말 배당 환전 경계에 소폭 상승 · 12/31 휴장", left: "20%", width: "38%", min: "저 1,330.50", max: "고 1,337.50" },
-    { name: "유로 / 달러", ticker: "EUR/USD", val: "1.0598", chg: "🔵 -0.0028 (-0.27%)", dir: "down", meta: "DXY 106.84(+0.37%) · 52주 최저치 경신", left: "8%", width: "24%", min: "저 1.0595", max: "고 1.0633" },
-    { name: "달러 / 엔", ticker: "USD/JPY", val: "162.40엔", chg: "🔵 -0.32엔 (-0.20%)", dir: "down", meta: "연말 얇은 장 속 당국 개입 경계에 엔화 반등", left: "40%", width: "30%", min: "저 162.05", max: "고 162.80" }
+    { name: "달러 / 원", ticker: "USD/KRW", val: "1,333.00원", chg: "🔴 +2.70원 (12/30)", dir: "up", meta: "연말 서울 외환시장 12/31·1/1 휴장 · 1/4 재개", left: "20%", width: "38%", min: "저 1,330.50", max: "고 1,337.50" },
+    { name: "유로 / 달러", ticker: "EUR/USD", val: "1.0536", chg: "🔵 -0.0062 (-0.58%)", dir: "down", meta: "DXY 107.50(+0.47%) · 2015년 이후 달러 최고 해", left: "6%", width: "26%", min: "저 1.0530", max: "고 1.0604" },
+    { name: "달러 / 엔", ticker: "USD/JPY", val: "162.98엔", chg: "🔴 +0.58엔 (+0.33%)", dir: "up", meta: "미 10년물 5.20% 급등에 엔화 다시 약세 전환", left: "58%", width: "30%", min: "저 162.25", max: "고 163.02" }
   ],
-  weeklyRecapTitle: "🗓️ 지난주(12/21~12/24) 주간 핵심 요약",
+  weeklyRecapTitle: "🗓️ 2026년 연말·지난주 핵심 요약",
   weeklyRecap: [
-    { title: "2주 연속 상승 — S&P +1.78% · 다우 +1.95% · 나스닥 +1.20%", desc: "다우 50,539.15·S&P 7,430.93·나스닥 25,187.15. 통신서비스 +4.1%·에너지 +3.9% 선두." },
-    { title: "미·중 무역휴전 6개월 연장 vs 반도체만 하락 — SOX -4.43%", desc: "수출통제법(S.6088) 가결·트럼프 서명 시사. 어플라이드 -9.4%·KLA -9.3%·엔비디아 +0.43%." },
-    { title: "근원 PCE 3.4%·10년물 5.03% · 달러/원 1,335.4원", desc: "1월 인상확률 86% · DXY 106.12(-0.30%) · WTI 80.93(-0.4%) · 금 3,646.7." }
+    { title: "2026년 연간 상승 — S&P +6.14% · 나스닥 +5.38% · 다우 +3.03%", desc: "2022년 이후 최소 연간 상승폭 · S&P500 9~12월 4개월 연속 하락 마감." },
+    { title: "연말 4일 연속 하락 · 미 10년물 5.20%·WTI 80.60$", desc: "12월 FOMC 매파 의사록 + 중동 유가 급등 + 정련 구리 15% 관세 겹쳐." },
+    { title: "반도체 수출통제법 1/1 발효 · 달러 강세 지속", desc: "DXY 107.50 · EUR/USD 1.0536 · USD/JPY 162.98 · 1월 연준 인상 90% 반영." }
   ],
   econGroups: [
     {
@@ -86,15 +86,21 @@ window.NY_MARKET_DATA = {
         { key: "evt_us_auction_7y", cat: "past", imp: "high", impLabel: "핵심 · 완료", time: "12/30 (수) 03:00", title: "미 국채 7년물(440억$) 입찰", desc: "낙찰 4.985%(응찰 2.30 · 테일 1.5bp · 간접 50.5%) — 수요 부진" },
         { key: "evt_kr_indprod_past", cat: "past", imp: "med", impLabel: "발표완료", time: "12/30 (수) 08:00 · 15:30", title: "한국 11월 산업활동동향 · 2026년 폐장", desc: "생산 +0.6%·소매 -1.8%·투자 -1.3% · 코스피 5,177.80(-1.16%)" },
         { key: "evt_us_chicago_pmi_past", cat: "past", imp: "med", impLabel: "발표완료", time: "12/30 (수) 23:45", title: "미국 12월 시카고 PMI", desc: "실제 53.9 (예상 56.2 · 이전 57.4) — 확장세 둔화" },
-        { key: "evt_fomc_minutes_past", cat: "past", imp: "high", impLabel: "핵심 · 완료", time: "12/31 (목) 04:00", title: "12월 FOMC 의사록 (12/8~9 회의)", desc: "거의 전원 추가 인상 적절·일부 50bp 검토 언급(매파)" }
+        { key: "evt_fomc_minutes_past", cat: "past", imp: "high", impLabel: "핵심 · 완료", time: "12/31 (목) 04:00", title: "12월 FOMC 의사록 (12/8~9 회의)", desc: "거의 전원 추가 인상 적절·일부 50bp 검토 언급(매파)" },
+        { key: "evt_kr_cpi_past", cat: "past", imp: "high", impLabel: "핵심 · 완료", time: "12/31 (목) 08:00", title: "한국 12월·연간 소비자물가(CPI)", desc: "12월 +2.9%(이전 2.7%)·근원 +3.0% · 연간 +2.7%(3년 만 최고)" },
+        { key: "evt_cn_pmi_past", cat: "past", imp: "med", impLabel: "발표완료", time: "12/31 (목) 10:30", title: "중국 12월 NBS 제조·비제조 PMI", desc: "제조 49.5(예상 49.3~49.5) · 비제조 50.0(예상 49.7)" },
+        { key: "evt_us_claims_ye_past", cat: "past", imp: "med", impLabel: "발표완료", time: "12/31 (목) 22:30", title: "미국 주간 신규 실업수당", desc: "18.8만(예상 18.8~18.9만 · 수정전주 18.2만) · 연속 163.7만" }
       ]
     },
     {
-      headerLeft: "📅 연말·신년 · 12/31~1/1", headerRight: "한국 CPI · 중국 PMI · 신년 휴장",
+      headerLeft: "📅 신년 첫 주 · 1/1~1/8", headerRight: "ISM · JOLTS · 미국 고용보고서",
       events: [
-        { key: "evt_kr_cpi_cn_pmi", cat: "all", imp: "high", impLabel: "핵심", time: "12/31 (목) 08:00 · 10:30", title: "한국 12월 CPI · 중국 12월 NBS 제조업·비제조업 PMI", desc: "한국 CPI 이전 2.7% · 중국 제조업 PMI 이전 49.4 · 한국·日·獨 휴장" },
-        { key: "evt_us_claims_ye", cat: "us", imp: "med", impLabel: "일정", time: "12/31 (목) 22:30", title: "미국 주간 신규 실업수당 · 연말 거래시간", desc: "예상 18.5~19만(전주 18.1만) · 美 주식 정상·채권 14시 조기 마감" },
-        { key: "evt_newyear", cat: "all", imp: "med", impLabel: "휴장", time: "1/1 (금) 종일", title: "신정 휴장 — 미·한·일·중 증시 · 한국 12월 수출입", desc: "美 1/4(월) 재개 · 한국 1/4(월) 10시 개장 · 12월 수출입 발표" }
+        { key: "evt_newyear", cat: "all", imp: "med", impLabel: "휴장", time: "1/1 (금) 종일", title: "신정 휴장 — 미·한·일·중 증시 · 한국 12월 수출입", desc: "美 1/4(월) 재개 · 한국 1/4(월) 10시 개장 · 수출입 발표" },
+        { key: "evt_jan4_open", cat: "us", imp: "med", impLabel: "일정", time: "1/4 (월) 23:45 · 24:00", title: "2027년 한·미 증시 개장 · 미 건설지출·S&P 제조 PMI", desc: "한국 10시 개장 · 미 11월 건설지출 · 12월 제조업 PMI 확정" },
+        { key: "evt_jan5_ism_jolts", cat: "us", imp: "high", impLabel: "핵심", time: "1/5 (화) 24:00", title: "미국 12월 ISM 제조업 PMI · 11월 JOLTS 구인건수", desc: "신년 첫 핵심 지표 · 이전 구인건수 774만건" },
+        { key: "evt_jan6_adp", cat: "us", imp: "med", impLabel: "일정", time: "1/6 (수) 22:15", title: "미국 12월 ADP 민간고용 · S&P 서비스 PMI 확정", desc: "금요일 고용보고서 선행 확인 · 댈리·바킨 연은 총재 발언" },
+        { key: "evt_jan7_ism_svc", cat: "us", imp: "high", impLabel: "핵심", time: "1/7 (목) 22:30 · 24:00", title: "미국 주간 실업수당·무역수지 · ISM 서비스업 PMI", desc: "이전 실업수당 18.8만 · 무역수지 -1,203억$" },
+        { key: "evt_jan8_nfp", cat: "us", imp: "high", impLabel: "핵심", time: "1/8 (금) 22:30 · 24:00", title: "미국 12월 고용보고서(NFP) · 미시간 소비심리", desc: "1월 FOMC(1/27) 인상 여부 분수령 · 이전 실업률 4.0%" }
       ]
     }
   ]
