@@ -34,7 +34,7 @@ window.NY_MARKET_DATA = {
   ],
   econGroups: [
     {
-      headerLeft: "✅ 지난 일정 · 발표 결과", headerRight: "12/14 ~ 12/31",
+      headerLeft: "✅ 지난 일정 · 발표 결과", headerRight: "12/14 ~ 1/1",
       events: [
         { key: "evt_past_tankan", cat: "past", imp: "med", impLabel: "발표완료", time: "12/14 (월) 08:50", title: "일본 4Q 단칸 대형 제조업", desc: "실제 27 (예상 26 · 이전 24) — 상회" },
         { key: "evt_cn_act", cat: "past", imp: "med", impLabel: "발표완료", time: "12/15 (화) 11:00", title: "중국 11월 실물지표", desc: "산업 +4.6%(예상 5.0%) · 소매 +0.5%(0.7%) · 투자 -8.9%" },
@@ -89,18 +89,19 @@ window.NY_MARKET_DATA = {
         { key: "evt_fomc_minutes_past", cat: "past", imp: "high", impLabel: "핵심 · 완료", time: "12/31 (목) 04:00", title: "12월 FOMC 의사록 (12/8~9 회의)", desc: "거의 전원 추가 인상 적절·일부 50bp 검토 언급(매파)" },
         { key: "evt_kr_cpi_past", cat: "past", imp: "high", impLabel: "핵심 · 완료", time: "12/31 (목) 08:00", title: "한국 12월·연간 소비자물가(CPI)", desc: "12월 +2.9%(이전 2.7%)·근원 +3.0% · 연간 +2.7%(3년 만 최고)" },
         { key: "evt_cn_pmi_past", cat: "past", imp: "med", impLabel: "발표완료", time: "12/31 (목) 10:30", title: "중국 12월 NBS 제조·비제조 PMI", desc: "제조 49.5(예상 49.3~49.5) · 비제조 50.0(예상 49.7)" },
-        { key: "evt_us_claims_ye_past", cat: "past", imp: "med", impLabel: "발표완료", time: "12/31 (목) 22:30", title: "미국 주간 신규 실업수당", desc: "18.8만(예상 18.8~18.9만 · 수정전주 18.2만) · 연속 163.7만" }
+        { key: "evt_us_claims_ye_past", cat: "past", imp: "med", impLabel: "발표완료", time: "12/31 (목) 22:30", title: "미국 주간 신규 실업수당", desc: "18.8만(예상 18.8~18.9만 · 수정전주 18.2만) · 연속 163.7만" },
+        { key: "evt_newyear_past", cat: "past", imp: "med", impLabel: "휴장", time: "1/1 (금) 종일", title: "신정 휴장 — 한·미·일·중 증시", desc: "정규장 휴장 · 한·미 모두 1/4(월) 거래 재개" },
+        { key: "evt_kr_export_dec_past", cat: "past", imp: "high", impLabel: "핵심 · 완료", time: "1/1 (금) 09:00", title: "한국 12월·연간 수출입 동향", desc: "12월 수출 1,413억$(+103%) · 연간 1조1,931억$(흑자 4,048억$)" }
       ]
     },
     {
-      headerLeft: "📅 신년 첫 주 · 1/1~1/8", headerRight: "ISM · JOLTS · 미국 고용보고서",
+      headerLeft: "📅 다음 주 일정 · 1/4~1/8", headerRight: "ISM · JOLTS · 미국 고용보고서",
       events: [
-        { key: "evt_newyear", cat: "all", imp: "med", impLabel: "휴장", time: "1/1 (금) 종일", title: "신정 휴장 — 미·한·일·중 증시 · 한국 12월 수출입", desc: "美 1/4(월) 재개 · 한국 1/4(월) 10시 개장 · 수출입 발표" },
-        { key: "evt_jan4_open", cat: "us", imp: "med", impLabel: "일정", time: "1/4 (월) 23:45 · 24:00", title: "2027년 한·미 증시 개장 · 미 건설지출·S&P 제조 PMI", desc: "한국 10시 개장 · 미 11월 건설지출 · 12월 제조업 PMI 확정" },
-        { key: "evt_jan5_ism_jolts", cat: "us", imp: "high", impLabel: "핵심", time: "1/5 (화) 24:00", title: "미국 12월 ISM 제조업 PMI · 11월 JOLTS 구인건수", desc: "신년 첫 핵심 지표 · 이전 구인건수 774만건" },
-        { key: "evt_jan6_adp", cat: "us", imp: "med", impLabel: "일정", time: "1/6 (수) 22:15", title: "미국 12월 ADP 민간고용 · S&P 서비스 PMI 확정", desc: "금요일 고용보고서 선행 확인 · 댈리·바킨 연은 총재 발언" },
-        { key: "evt_jan7_ism_svc", cat: "us", imp: "high", impLabel: "핵심", time: "1/7 (목) 22:30 · 24:00", title: "미국 주간 실업수당·무역수지 · ISM 서비스업 PMI", desc: "이전 실업수당 18.8만 · 무역수지 -1,203억$" },
-        { key: "evt_jan8_nfp", cat: "us", imp: "high", impLabel: "핵심", time: "1/8 (금) 22:30 · 24:00", title: "미국 12월 고용보고서(NFP) · 미시간 소비심리", desc: "1월 FOMC(1/27) 인상 여부 분수령 · 이전 실업률 4.0%" }
+        { key: "evt_jan4_open", cat: "us", imp: "med", impLabel: "일정", time: "1/4 (월) 23:45 · 24:00", title: "2027년 한·미 개장 · 미 제조 PMI·건설지출", desc: "건설지출 예상 +0.5%(이전 +1.7%) · S&P 제조 PMI 확정" },
+        { key: "evt_jan5_ism_jolts", cat: "us", imp: "high", impLabel: "핵심", time: "1/5 (화) 24:00", title: "미국 12월 ISM 제조업 · 11월 JOLTS", desc: "ISM 예상 55.1(이전 55.4) · JOLTS 예상 775만(774만)" },
+        { key: "evt_jan6_adp", cat: "us", imp: "med", impLabel: "일정", time: "1/6 (수) 22:15", title: "미국 12월 ADP 민간고용 · 서비스 PMI", desc: "ADP 예상 4.5만(이전 7.6만) · CES 2027 개막(1/6~9)" },
+        { key: "evt_jan7_ism_svc", cat: "us", imp: "high", impLabel: "핵심", time: "1/7 (목) 22:30 · 24:00", title: "미 실업수당·무역수지 · ISM 서비스업", desc: "실업수당 18.5만(18.8만) · ISM 서비스 55.3(55.8)" },
+        { key: "evt_jan8_nfp", cat: "us", imp: "high", impLabel: "핵심", time: "1/8 (금) 22:30 · 24:00", title: "미국 12월 고용보고서(NFP) · 미시간 심리", desc: "NFP 예상 +7.0만(이전 -0.6만) · 실업률 4.1%(4.0%)" }
       ]
     }
   ]
